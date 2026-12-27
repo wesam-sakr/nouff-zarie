@@ -1559,15 +1559,15 @@ footer {
   gap: 2rem;
 }
 
-.booking .form-control,
-.booking .form-select {
+:is(.booking, .form-panel) .form-control,
+:is(.booking, .form-panel) .form-select {
   min-height: 3.5rem;
   margin-top: 0.5rem;
   padding: 0.75rem 1rem;
   border-radius: 1.5rem;
 }
 
-.booking textarea.form-control {
+:is(.booking, .form-panel) textarea.form-control {
   min-height: 9.625rem;
   resize: vertical;
 }
@@ -1580,7 +1580,7 @@ footer {
   text-overflow: ellipsis;
 }
 
-.booking .form-select {
+:is(.booking, .form-panel) .form-select {
   padding-inline-end: 3rem;
 }
 
@@ -1589,7 +1589,7 @@ footer {
   box-shadow: 0 0 0 1px var(--main);
 }
 
-.booking .invalid-feedback,
+:is(.booking, .form-panel) .invalid-feedback,
 .form-help {
   margin-top: 0.5rem;
 }
@@ -1613,7 +1613,7 @@ footer {
 }
 
 /* البيانات دي بتتكتب من الشمال حتى في العربي، بس مكانها ناحية اليمين */
-[dir="rtl"] .booking :is([type="tel"], [type="email"], [autocomplete^="cc-n"], [autocomplete="cc-exp"], [autocomplete="cc-csc"]):not([autocomplete="cc-name"]) {
+[dir="rtl"] :is(.booking, .form-panel) :is([type="tel"], [type="email"], [autocomplete^="cc-n"], [autocomplete="cc-exp"], [autocomplete="cc-csc"]):not([autocomplete="cc-name"]) {
   direction: ltr;
   text-align: end;
 }
@@ -1637,14 +1637,14 @@ footer {
   background-image: radial-gradient(circle closest-side, var(--main) 68%, transparent 76%);
 }
 
-.booking .form-check {
+:is(.booking, .form-panel) .form-check {
   min-height: 0;
   margin: 0;
   padding-inline-start: 2.25rem;
   line-height: 1.625;
 }
 
-.booking .form-check .form-check-input {
+:is(.booking, .form-panel) .form-check .form-check-input {
   margin-inline-start: -2.25rem;
 }
 
@@ -2395,6 +2395,452 @@ footer {
 .explore-card .arrow-btn {
   align-self: flex-end;
   margin-top: auto;
+}
+
+/* ------------- about / aaflj / testimonials / contact --------------- */
+/* صورة بقوس من فوق */
+.arch-img {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  border-radius: 50vw 50vw 0 0;
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.essence,
+.experience,
+.who-are-you,
+.voices {
+  padding-block: clamp(2.5rem, 1.863rem + 2.614vw, 5rem);
+}
+
+.essence {
+  padding-top: 0;
+}
+
+.lead-txt {
+  margin-block: 1.5rem;
+  color: var(--darkColor);
+  font-size: clamp(1.125rem, 1.03rem + 0.392vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.lead-txt.main {
+  color: var(--main);
+}
+
+.line-top {
+  padding-top: 2rem;
+  border-top: 1px solid var(--light);
+}
+
+.essence .secDesc,
+.who-are-you .secDesc.lg {
+  max-width: none;
+  margin-block: 1.5rem;
+}
+
+.essence .lead-txt {
+  margin-bottom: 0;
+}
+
+/* سكشن غامق */
+.dark-sec {
+  background: var(--mainDark);
+  color: var(--activeMain);
+}
+
+.dark-sec .secName {
+  color: var(--gold);
+}
+
+.dark-sec .secTitle {
+  color: var(--white);
+}
+
+.main-btn.white {
+  border-color: var(--activeMain);
+  background: transparent;
+  color: var(--white);
+}
+
+.main-btn.white:hover {
+  background: var(--white);
+  color: var(--mainDark);
+}
+
+.experience-img {
+  margin-top: 1.5rem;
+}
+
+.experience-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--border-radius);
+  background: var(--activeMain);
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.framework-card {
+  margin-bottom: 1.5rem;
+  padding: var(--card-padding);
+  border-radius: var(--border-radius);
+}
+
+/* الأعمدة بتتقسم لوحدها حسب العدد والمساحة */
+.framework-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 1rem 0.5rem;
+  margin-top: 1rem;
+  color: var(--darkColor);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.framework-list .letter {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--main);
+  font-family: var(--titleFont);
+  font-size: clamp(3rem, 2.745rem + 1.046vw, 4rem);
+  line-height: 1;
+}
+
+.aaflj-head .aaflj {
+  margin-block: 2rem 0;
+}
+
+.aaflj .secName {
+  display: none;
+}
+
+.aaflj-journey .about-txt .secDesc {
+  max-width: 45rem;
+}
+
+.txt-card {
+  padding: clamp(1.5rem, 1.118rem + 1.569vw, 3rem);
+}
+
+.card.bordered {
+  --bs-card-border-width: 1px;
+  --bs-card-border-color: var(--light);
+}
+
+.txt-card .secDesc {
+  max-width: none;
+  margin-block: 1rem 0;
+}
+
+.quote-box {
+  margin: 2rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--secLine);
+  color: var(--darkColor);
+  font-size: clamp(1rem, 0.936rem + 0.261vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.quote-box .icon {
+  display: block;
+  margin-bottom: 1rem;
+  color: #cfb784;
+  font-size: 2rem;
+}
+
+.quote-box blockquote {
+  margin: 0;
+  font-size: inherit;
+}
+
+.quote-box figcaption {
+  margin-top: 1rem;
+  color: var(--secDark);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.stages-img {
+  display: block;
+  width: 100%;
+  border-radius: var(--border-radius);
+  background: var(--mainDark);
+  object-fit: cover;
+}
+
+.stage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.5rem;
+}
+
+.stage-tag {
+  padding: 0.5rem 1rem;
+  border: 1px solid #b9dee8;
+  border-radius: 3rem;
+  background: var(--lightMain);
+  color: var(--main);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.stage-tag.sec {
+  border-color: var(--secLine);
+  background: var(--lightSec);
+  color: var(--secDark);
+}
+
+/* testimonials */
+.quote-card {
+  padding: clamp(1.5rem, 0.863rem + 2.614vw, 4rem);
+}
+
+.quote-card > .icon {
+  margin-bottom: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  color: #876d3e;
+  font-size: clamp(2.25rem, 1.931rem + 1.307vw, 3.5rem);
+}
+
+.quote-card.bg-light-main > .icon {
+  color: var(--main);
+}
+
+.quote-card blockquote {
+  font-size: inherit;
+}
+
+.quote-card .lead-txt {
+  max-width: 34rem;
+  margin: 0;
+  line-height: 1.6667;
+}
+
+.quote-title {
+  margin: 0;
+  color: var(--darkColor);
+  font-family: var(--titleFont);
+  font-size: clamp(1.5rem, 1.373rem + 0.523vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.quote-title + .secDesc {
+  margin-top: 1.5rem;
+}
+
+.quote-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 1px solid var(--secLine);
+  font-size: clamp(1rem, 0.936rem + 0.261vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* الاسم والوظيفة دايمًا تحت، حتى لو الكلام اللي فوق قصير */
+.quote-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.quote-card .client-name {
+  margin: 0;
+}
+
+.voice-card {
+  --bs-card-border-width: 1px;
+  --bs-card-border-color: var(--lightGray);
+  --bs-card-border-radius: 1.5rem;
+  gap: 1rem;
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+}
+
+.voice-card .secDesc {
+  max-width: none;
+}
+
+.voice-card figcaption {
+  color: var(--gray);
+  line-height: 1.625;
+}
+
+.video-btn.story-video {
+  min-height: 15rem;
+  aspect-ratio: 1640 / 923;
+  border-radius: var(--border-radius);
+  background: var(--mainDark);
+}
+
+.story-video .play-icon {
+  width: clamp(4rem, 3.49rem + 2.092vw, 6rem);
+  background: var(--gold);
+  color: var(--darkColor);
+}
+
+.story-video .play-icon .icon {
+  width: 1em;
+  font-size: 2rem;
+}
+
+.story-video .video-txt {
+  inset-block-end: clamp(1rem, 0.745rem + 1.046vw, 2rem);
+  inset-inline-start: clamp(1rem, 0.745rem + 1.046vw, 2rem);
+  max-width: calc(100% - 2rem);
+  border-radius: 1.25rem;
+  font-size: clamp(0.875rem, 0.843rem + 0.131vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.story-modal .modal-content {
+  padding: clamp(1rem, 0.745rem + 1.046vw, 2rem);
+  border-radius: var(--border-radius);
+  background: var(--mainDark);
+  color: var(--white);
+}
+
+.story-modal .modal-header {
+  gap: 1rem;
+  padding: 0 0 1rem;
+}
+
+.story-modal .modal-title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.story-modal .btn-close {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  /* btn-close-white بيعكس الألوان، فالأسود هنا بيظهر أبيض */
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.story-modal .video-empty {
+  padding: 0 0 1rem;
+}
+
+.story-modal video {
+  border-radius: 1rem;
+}
+
+.disclaimer-txt p {
+  margin-bottom: 1rem;
+  color: var(--gray);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cta .cta-btns {
+  margin-top: 1.5rem;
+}
+
+.cta .cta-btns .main-btn {
+  margin-top: 0;
+}
+
+/* contact */
+.contact {
+  padding-bottom: clamp(2.5rem, 1.608rem + 3.66vw, 6rem);
+}
+
+.contact-side {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.contact-card {
+  align-items: flex-start;
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+}
+
+.contact-card .icon {
+  margin-bottom: 1rem;
+  color: var(--main);
+  font-size: 1.5rem;
+}
+
+.contact-card.bg-light-sec .icon {
+  color: #876d3e;
+}
+
+.contact-card .card-title {
+  margin-bottom: 0.5rem;
+}
+
+.contact-card p {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.form-panel {
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  border-radius: var(--border-radius);
+}
+
+.form-panel .secTitle {
+  margin-bottom: 1.5rem;
+}
+
+.form-panel form > .main-btn {
+  margin-top: 1.5rem;
+}
+
+.form-panel .form-select {
+  padding-inline-end: 3rem;
+}
+
+/* رسالة الغلط بأيقونة، وبتيجي مكان الملحوظة */
+.form-panel .is-invalid ~ .invalid-feedback {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-panel .form-check .invalid-feedback {
+  margin-inline-start: -2.25rem;
+}
+
+.form-panel .invalid-feedback .icon {
+  margin-top: 0.3125rem;
+}
+
+.form-panel .is-invalid ~ .form-help {
+  display: none;
+}
+
+.alert-box.success {
+  background: var(--lightMain);
+}
+
+.alert-box.success .icon {
+  color: var(--main);
+}
+
+.alert-box.success[hidden] {
+  display: none;
 }
 
 /* =========================================================
@@ -3270,8 +3716,8 @@ footer {
     border-radius: 1.75rem;
   }
 
-  .booking .form-control,
-  .booking .form-select {
+  :is(.booking, .form-panel) .form-control,
+  :is(.booking, .form-panel) .form-select {
     padding-inline-start: 1.5rem;
   }
 }
@@ -3328,7 +3774,7 @@ footer {
   }
 
   /* حدود الحقول فاتحة على الديسكتوب، وأغمق على الموبايل زي Figma */
-  .booking :is(.form-control, .form-select):not(:focus, .is-invalid) {
+  :is(.booking, .form-panel) :is(.form-control, .form-select):not(:focus, .is-invalid) {
     border-color: var(--light);
   }
 
@@ -3577,6 +4023,152 @@ footer {
 
   .explore-card {
     min-height: 15.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .form-panel .main-btn,
+  .contact-card .main-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .aaflj.lg .letter {
+    font-size: clamp(5rem, 10.417vw, 12.5rem);
+  }
+
+  .aaflj .secName {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .aaflj-head .aaflj {
+    margin-block: 3rem 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .arch-img {
+    max-width: none;
+  }
+
+  .essence .lead-txt {
+    margin-top: 2rem;
+    line-height: 1.3333;
+  }
+
+  .quote-card .lead-txt {
+    line-height: 1.6667;
+  }
+
+  .main-btn.white,
+  .main-btn.gold,
+  .stages .main-btn,
+  .who-are-you .main-btn,
+  .contact .main-btn {
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+  }
+
+  .dark-sec .btns-wrapper {
+    margin-top: 3rem;
+  }
+
+  .experience .row {
+    --bs-gutter-x: 3.75rem;
+  }
+
+  /* الصورة مش بتطوّل السكشن: بتملى طول النص بس */
+  .experience-img {
+    position: relative;
+    flex-grow: 1;
+    min-height: 25rem;
+    margin-top: 2.5rem;
+  }
+
+  .experience-img img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .aaflj-head {
+    padding-bottom: 6rem;
+  }
+
+  .aaflj-head .aaflj {
+    margin-top: 3rem;
+  }
+
+  .aaflj-head .aaflj li {
+    padding-bottom: 0;
+  }
+
+  .aaflj-journey .secTitle {
+    max-width: 32.5rem;
+  }
+
+  .txt-card .booking-title + .secDesc {
+    margin-top: 1.5rem;
+  }
+
+  .voices .sec-head {
+    margin-bottom: 2.5rem;
+  }
+
+  .stage-tags {
+    margin-block: 2rem;
+  }
+
+  .quote-card {
+    min-height: 40.5rem;
+  }
+
+  .quote-title + .secDesc,
+  .quote-list {
+    margin-top: 2rem;
+  }
+
+  .disclaimer .line-top {
+    padding-top: 3rem;
+  }
+
+  .cta .cta-btns {
+    margin-top: 2rem;
+  }
+
+  .form-panel .secTitle.sm {
+    line-height: 1.09;
+  }
+}
+
+@media (min-width: 1200px) {
+  .aaflj-journey .about-txt {
+    padding-inline-start: 0.5rem;
+  }
+
+  .my-path .row {
+    padding-inline: 3.125rem;
+  }
+
+  .experience .about-txt {
+    padding-inline-start: calc(var(--bs-gutter-x) / 2);
+  }
+
+  .intro-side {
+    width: 44.7%;
+  }
+
+  .contact-info {
+    width: 36%;
+  }
+
+  .contact-form {
+    width: 64%;
+    padding-inline-start: 3rem;
   }
 }
 

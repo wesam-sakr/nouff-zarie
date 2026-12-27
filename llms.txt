@@ -13,6 +13,10 @@
 - [Book a consultation](https://nouffzarie.com/booking.html): free phone consultation, or a paid session with date, time and payment
 - [My Services](https://nouffzarie.com/my_services.html): approach, areas of work and all services
 - [Session Preparation and Policy](https://nouffzarie.com/session_preparation.html): how to prepare, rescheduling, cancellation and payment
+- [About Me](https://nouffzarie.com/about_me.html): background, training and approach
+- [What Is AAFLJ?](https://nouffzarie.com/what_is_aaflj.html): the five-stage method
+- [Client Testimonials](https://nouffzarie.com/testimonials.html): reflections from clients and leaders
+- [Contact](https://nouffzarie.com/contact.html): message form, WhatsApp and free phone consultation
 
 ## Contact
 

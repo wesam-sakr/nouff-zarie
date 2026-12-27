@@ -1,0 +1,120 @@
+<!--
+title: Contact | Nouff Zarie
+description: Send Nouff Zarie a message, reach her on WhatsApp, or request a free phone consultation of up to 30 minutes.
+nav: more
+path: contact.html
+-->
+<!-- @section head -->
+<script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nouffzarie.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://nouffzarie.com/contact.html"}]}
+    </script>
+<!-- @section main -->
+      <!-- page title -->
+      <section class="page-head" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Contact
+              </li>
+            </ol>
+          </nav>
+          <div class="row g-4 align-items-end justify-content-between">
+            <div class="col-lg-7">
+              <p class="secName">Contact</p>
+              <h1 class="heroTitle" id="page-heading">Let’s begin <span class="main">with a conversation</span></h1>
+            </div>
+            <div class="col-lg-4">
+              <p class="heroDesc">Send a message, reach me on WhatsApp, or request a free phone consultation of up to 30 minutes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- contact -->
+      <section class="contact" id="contact" aria-labelledby="contact-heading">
+        <div class="container-fluid">
+          <div class="row g-4">
+            <div class="col-lg-4 contact-info">
+              <div class="contact-side">
+                <img class="arch-img" src="images/contact-portrait.webp" alt="Nouff Zarie smiling, in a cream jacket" width="575" height="650" fetchpriority="high" />
+                <div class="card contact-card bg-light-sec">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone-call" /></svg>
+                  <h2 class="card-title lg">Free phone consultation</h2>
+                  <p>Up to 30 minutes, no payment required.</p>
+                  <a class="main-btn" href="booking.html">Request a call</a>
+                </div>
+                <div class="card contact-card bordered">
+                  <svg class="icon" aria-hidden="true"><use href="#i-message" /></svg>
+                  <h2 class="card-title lg">WhatsApp</h2>
+                  <p>Send me a message on WhatsApp.</p>
+                  <a class="main-btn light" href="https://wa.me/966548282469" target="_blank" rel="noopener">Message on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-8 contact-form">
+              <div class="form-panel bg-light-gray h-100">
+                <!-- TODO(backend): action + CSRF. خطأ السيرفر: ضيف is-invalid على الحقل -->
+                <form action="/contact" method="POST" id="contactForm" data-validate novalidate>
+                  <h2 class="secTitle sm" id="contact-heading">Send a message</h2>
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <label class="form-label" for="contactName">Full name</label>
+                      <input class="form-control" id="contactName" name="name" type="text" autocomplete="name" aria-describedby="contactNameError" required />
+                      <p class="invalid-feedback" id="contactNameError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please enter your full name.</span></p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="contactEmail">Email address</label>
+                      <input class="form-control" id="contactEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="contactEmailError" required />
+                      <p class="invalid-feedback" id="contactEmailError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please enter a valid email address.</span></p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="contactPhone">Phone number <span class="optional">(optional)</span></label>
+                      <input class="form-control" id="contactPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[+0-9٠-٩ \(\)\-]{7,20}" aria-describedby="contactPhoneError" />
+                      <p class="invalid-feedback" id="contactPhoneError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please enter a valid phone number, or leave it empty.</span></p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="enquiryType">Enquiry type</label>
+                      <!-- TODO(backend): التصميم فيه أول اختيار بس. أكّد الباقي مع العميل -->
+                      <select class="form-select" id="enquiryType" name="enquiry_type">
+                        <option value="general" selected>General question</option>
+                        <option value="consultations">Consultations</option>
+                        <option value="courses">Courses, lectures and workshops</option>
+                        <option value="corporate">C-Suite and corporate programs</option>
+                        <option value="shop">Books and Art Shop</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="contactMessage">What would you like to work on?</label>
+                      <textarea class="form-control" id="contactMessage" name="message" rows="5" aria-describedby="contactMessageError contactMessageHelp" required></textarea>
+                      <p class="invalid-feedback" id="contactMessageError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please write a short message.</span></p>
+                      <p class="form-help" id="contactMessageHelp">Please don’t include medical or health details here.</p>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" id="contactAgree" name="agree" type="checkbox" value="1" aria-describedby="contactAgreeError" required />
+                        <label class="form-check-label" for="contactAgree">I agree that Nouff Zarie may store these details to reply to my enquiry. See the <a href="privacy.html">privacy policy</a>.</label>
+                        <p class="invalid-feedback" id="contactAgreeError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please agree so I can reply to you.</span></p>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="main-btn" type="submit">Send message</button>
+                </form>
+
+                <!-- TODO(backend): بعد تأكيد السيرفر بس: احذف الـ form وشيل hidden من هنا وحط الإيميل -->
+                <div class="alert-box success" role="status" data-form-success hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-done-circle" /></svg>
+                  <div>
+                    <p class="card-title">Thank you — your message was sent.</p>
+                    <p>I will reply to <bdi>name@example.com</bdi> as soon as I can.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

@@ -16,6 +16,10 @@
 | `sessions_package.html` | جاهزة |
 | `my_services.html` | جاهزة |
 | `session_preparation.html` | جاهزة (`#policy` = سياسة التأجيل والإلغاء) |
+| `about_me.html` | جاهزة |
+| `what_is_aaflj.html` | جاهزة |
+| `testimonials.html` | جاهزة. الفيديو لسه: `data-video-src` فاضي |
+| `contact.html` | جاهزة |
 | `booking*.html` (9 صفحات) | جاهزة. الترتيب تحت في «الحجز» |
 | باقي الصفحات | لسه. اللينكات مكتوبة بأسمائها النهائية، فهتدّي 404 لحد ما تتبني |
 
@@ -39,7 +43,7 @@
 ## الكروت (كل واحد loop في Blade)
 `stat-item` و `org-card` و `testimonial-card` و `offer-card`: الـ loop على الـ `col` كله.
 
-في صفحات الاستشارات: `service-card` و `package-item` و `price-card` و `other-card` بنفس الطريقة، ومعاهم `num-card` و `offer-item` و `explore-card`، و `info-item` و `line-list li` و `check-list li` و `tr` بتتكرر مباشرة.
+في صفحات الاستشارات: `service-card` و `package-item` و `price-card` و `other-card` بنفس الطريقة، ومعاهم `num-card` و `offer-item` و `explore-card` و `quote-card`، و `info-item` و `line-list li` و `check-list li` و `tr` بتتكرر مباشرة.
 
 - `card dark`: الكارت الغامق (الباقة المميزة).
 - الجداول: كل `td` لازم يبقى عليه `data-label` باسم العمود، لأن الجدول بيتحول كروت على الموبايل. القيمة دي بتتترجم مع النصوص.
@@ -82,10 +86,12 @@
 - عنصر مالهوش نص أو صورة: ماتطبعش التاج بتاعه خالص.
 
 ## Forms
-الاتنين: `POST /meditations/subscribe`، الحقل `email`. الـ action مبدئي.
+- التأمل والفوتر: `POST /meditations/subscribe`، الحقل `email`.
+- التواصل: `POST /contact`، الحقول `name` `email` `phone` `enquiry_type` `message` `agree`.
+- الـ action مبدئي. اختيارات `enquiry_type` محتاجة تأكيد من العميل: التصميم فيه أول اختيار بس.
 - خطأ السيرفر: `is-invalid` على الـ input، والرسالة اللي تحته بتظهر لوحدها.
 - الإرسال: `is-sending` على الـ form (الـ JS بيحطها).
-- النجاح: شيل `hidden` من `[data-form-success]`، وفي سكشن التأمل احذف الـ form من الصفحة. الـ JS مابيظهرش نجاح من نفسه.
+- النجاح: شيل `hidden` من `[data-form-success]`، وفي التأمل والتواصل احذف الـ form من الصفحة. الـ JS مابيظهرش نجاح من نفسه.
 
 ## تفعيل العربي
 1. `<html lang="ar" dir="rtl">`
@@ -97,6 +103,6 @@
 ## مفتوح
 - `grep -rn "TODO(backend)" src`
 - الدومين `nouffzarie.com` مستنتج من الإيميل: محتاج تأكيد (canonical, OG, JSON-LD, sitemap, robots, llms.txt).
-- فيديو Meet Nouff: `data-video-src` فاضي.
+- فيديو Meet Nouff وفيديو Eliza في الـ Testimonials: `data-video-src` فاضي.
 - لينكات Instagram و YouTube و LinkedIn مش موجودة في Figma.
 - الصور متاخدة من Figma بمقاس 1x. `video-poster*.webp` جواها زرار التشغيل والنص مطبوعين، ولازم تتبدل بالأصل قبل النشر.
