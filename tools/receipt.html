@@ -1,0 +1,184 @@
+<!-- قالب الإيصال (A4). TODO(backend): حوّله لـ Blade وطلّع منه الـ PDF بالبيانات الحقيقية، واحذف كلمة Sample -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Receipt NZ-B-24071 | Nouff Zarie</title>
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 100 1000;
+        src: url("../css/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Cormorant Garamond";
+        font-weight: 500;
+        src: url("../css/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+      }
+      @page {
+        size: A4;
+        margin: 18mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        color: #404040;
+        font: 400 11pt/1.55 "DM Sans", sans-serif;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      header,
+      .status,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8mm;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 4mm;
+        color: #171717;
+        font-weight: 500;
+      }
+      .brand img {
+        width: 18mm;
+        height: 18mm;
+      }
+      .sample {
+        padding: 1.5mm 4mm;
+        border: 1px solid #ddcba5;
+        border-radius: 10mm;
+        background: #faf8f2;
+        color: #66512d;
+        font-size: 9pt;
+        font-weight: 500;
+      }
+      h1 {
+        margin: 14mm 0 6mm;
+        color: #171717;
+        font: 500 34pt/1.1 "Cormorant Garamond", serif;
+      }
+      .status {
+        padding: 5mm 6mm;
+        border-radius: 5mm;
+        background: #f0f8fa;
+      }
+      .status strong {
+        color: #1f7a95;
+        font-weight: 600;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6mm 8mm;
+        margin: 9mm 0;
+      }
+      dt,
+      th {
+        color: #525252;
+        font-size: 9pt;
+        font-weight: 500;
+      }
+      dd {
+        color: #171717;
+        font-weight: 500;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 4mm 0;
+        border-bottom: 1px solid #e5e5e5;
+        text-align: start;
+        vertical-align: top;
+      }
+      td + td,
+      th + th {
+        text-align: end;
+        white-space: nowrap;
+      }
+      td small {
+        display: block;
+        color: #525252;
+        font-size: 9.5pt;
+      }
+      tfoot td {
+        border: 0;
+        color: #171717;
+        font-size: 15pt;
+        font-weight: 600;
+      }
+      tfoot td + td {
+        color: #1f7a95;
+      }
+      footer {
+        margin-top: 16mm;
+        padding-top: 5mm;
+        border-top: 1px solid #e5e5e5;
+        font-size: 9.5pt;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="brand"><img src="../images/logo.webp" alt="" />NZ Consciousness<br />Consultancy</p>
+      <p class="sample">Sample</p>
+    </header>
+
+    <h1>Receipt</h1>
+    <p class="status"><strong>Payment received</strong><span>Booking reference NZ-B-24071</span></p>
+
+    <dl>
+      <div>
+        <dt>Billed to</dt>
+        <dd>Sarah Ahmed<br />sarah.ahmed@mail.com</dd>
+      </div>
+      <div>
+        <dt>Payment method</dt>
+        <dd>mada •••• 4242</dd>
+      </div>
+      <!-- @details -->
+      <div>
+        <dt>Appointment</dt>
+        <dd>Tuesday, 22 December 2026, 12:00 (Riyadh time)</dd>
+      </div>
+      <div>
+        <dt>Format</dt>
+        <dd>Online · About 90 minutes</dd>
+      </div>
+      <!-- @enddetails -->
+    </dl>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Individual Consciousness Consultation<small>Online · First session</small></td>
+          <td>730 SAR</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Total paid</td>
+          <td>730 SAR</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <footer>
+      <span>Nouff Zarie · Kingdom of Saudi Arabia</span>
+      <span>info@nouffzarie.com · +966 54 828 2469</span>
+    </footer>
+  </body>
+</html>

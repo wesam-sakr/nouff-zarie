@@ -56,7 +56,7 @@
     else showSuccess(form);
   });
 
-  // ملفات لسه مش موجودة (الإيصال، الكتاب، التقويم): اللينك مايطلعش الصفحة لفوق
+  // ملفات لسه مش موجودة (الكتاب، التقويم): اللينك مايطلعش الصفحة لفوق
   document.addEventListener("click", (e) => {
     if (e.target.closest('a[href="#"]')) e.preventDefault();
   });

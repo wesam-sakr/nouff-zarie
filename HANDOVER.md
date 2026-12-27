@@ -138,3 +138,6 @@
 - فيديو Meet Nouff وفيديو Eliza في الـ Testimonials: `data-video-src` فاضي.
 - لينكات Instagram و YouTube و LinkedIn مش موجودة في Figma.
 - الصور متاخدة من Figma بمقاس 1x. `video-poster*.webp` جواها زرار التشغيل والنص مطبوعين، ولازم تتبدل بالأصل قبل النشر.
+
+## الإيصالات
+`files/receipt-*.pdf` عينة ببيانات المثال ومكتوب عليها Sample. القالب `tools/receipt.html`: حوّله لـ Blade وطلّع منه الـ PDF بالبيانات الحقيقية، وبدّل اللينك في `[data-receipt]`.
