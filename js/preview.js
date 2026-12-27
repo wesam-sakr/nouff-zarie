@@ -33,10 +33,40 @@
     box.scrollIntoView({ block: "center" });
   };
 
+  // السلة بتتحفظ في المتصفح: "1" فيها الكتاب، "0" اتفضّت. الحفظ ممكن يكون مقفول
+  const cart = {
+    get: () => {
+      try {
+        return localStorage.getItem("nz-cart");
+      } catch {
+        return null;
+      }
+    },
+    set: (value) => {
+      try {
+        localStorage.setItem("nz-cart", value);
+      } catch {}
+    },
+  };
+
+  const showCart = () => {
+    const state = cart.get();
+    if (!state) return;   // أول زيارة: الصفحة زي التصميم
+    const full = state === "1";
+    const cartPage = document.querySelector("[data-cart-items]");
+    document.querySelectorAll(".cart-btn").forEach((el) => {
+      el.hidden = !full && !cartPage;
+      el.setAttribute("aria-label", full ? "Shopping cart, 1 item" : "Shopping cart, empty");
+    });
+    document.querySelectorAll(".cart-count").forEach((el) => (el.hidden = !full));
+    if (!cartPage) return;
+    cartPage.hidden = !full;
+    document.querySelectorAll("[data-cart-empty]").forEach((el) => (el.hidden = full));
+  };
+
   const emptyCart = () => {
-    document.querySelectorAll("[data-cart-items], .cart-count").forEach((el) => (el.hidden = true));
-    document.querySelectorAll("[data-cart-empty]").forEach((el) => (el.hidden = false));
-    document.querySelectorAll(".cart-btn").forEach((el) => el.setAttribute("aria-label", "Shopping cart, empty"));
+    cart.set("0");
+    showCart();
     const title = document.querySelector("[data-cart-empty] h2");
     title.tabIndex = -1;
     title.focus();
@@ -50,9 +80,15 @@
     if (/^https?:/.test(action)) return;
     e.preventDefault();
 
+    if (form.elements.book && action.endsWith(".html")) cart.set("1");
+    if (action === "/orders/pay") cart.set("0");
     if (action.endsWith(".html")) location.href = action;
     else if (action === "/cart/remove") emptyCart();
     else if (nextPage[action]) setTimeout(() => (location.href = nextPage[action]), form.dataset.payModal ? 1500 : 0);
     else showSuccess(form);
   });
+
+  showCart();
+  // الرجوع بزرار الـ back بيفتح الصفحة من الذاكرة
+  window.addEventListener("pageshow", (e) => e.persisted && showCart());
 })();

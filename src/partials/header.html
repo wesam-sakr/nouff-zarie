@@ -8,10 +8,8 @@
               <span>NZ Consciousness<br />Consultancy</span>
             </a>
 
-            <!-- @if cart -->
-            <!-- TODO(backend): عدد العناصر في السلة (الرقم والـ aria-label) -->
-            <a class="cart-btn d-xl-none" href="cart.html" aria-label="Shopping cart, 1 item"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg><span class="cart-count" aria-hidden="true">1</span></a>
-            <!-- @endif -->
+            <!-- TODO(backend): شيل hidden من الاتنين لو السلة فيها حاجة، وحط العدد (الرقم والـ aria-label) -->
+            <a class="cart-btn d-xl-none" href="cart.html" {{cart|hidden}} aria-label="Shopping cart, 1 item"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg><span class="cart-count" aria-hidden="true">1</span></a>
             <button
               class="navbar-toggler"
               type="button"
@@ -73,9 +71,7 @@
                   </ul>
                 </li>
               </ul>
-              <!-- @if cart -->
-              <a class="cart-btn d-none d-xl-flex" href="cart.html" aria-label="Shopping cart, 1 item"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg></a>
-              <!-- @endif -->
+              <a class="cart-btn d-none d-xl-flex" href="cart.html" {{cart|hidden}} aria-label="Shopping cart, 1 item"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg></a>
               <a class="main-btn" href="booking.html">Book a free consultation call</a>
             </div>
           </div>

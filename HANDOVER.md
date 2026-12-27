@@ -95,7 +95,7 @@
 ## الكتب والشراء
 `book` ← `cart` ← `checkout` ← `order_confirmed`
 
-- `cart: 1` في أول ملف الصفحة بيظهر أيقونة السلة في الهيدر. العدد في `cart-count` والـ `aria-label`.
+- أيقونة السلة موجودة في هيدر كل الصفحات ومعاها `hidden`. لو السلة فيها حاجة: شيل `hidden` من الاتنين (ديسكتوب وموبايل) وحط العدد في `cart-count` والـ `aria-label`. في السلة والدفع بتظهر دايمًا (`cart:` في أول ملف الصفحة).
 - `/orders/pay`: الحقول `first_name` `last_name` `email` `phone` `method`. بيانات الكارت من غير `name` زي الحجز (`src/partials/pay-methods.html` مشترك بينهم).
 - السعر لازم يتحسب من السيرفر.
 
