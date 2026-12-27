@@ -1,0 +1,64 @@
+<!--
+title: Your request was sent | Nouff Zarie
+description: Your consultation request was sent. I will contact you to discuss the next step.
+path: booking_free_confirmation.html
+-->
+<!-- @section head -->
+<!-- خطوة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- booking: free confirmation. السيرفر بيفتحها بعد حفظ الطلب بس -->
+      <section class="booking" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="booking.html">Booking</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Request sent
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps">
+            <p class="step-now">Step 3 of 3 · Confirmation</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" done="1" -->
+              <!-- @include step name="2. Review" done="1" -->
+              <!-- @include step name="3. Confirmation" done="1" -->
+            </ol>
+          </div>
+          <div class="row booking-row">
+            <div class="col-12 booking-head">
+              <div class="row g-4 align-items-end justify-content-between">
+                <div class="col-lg-7">
+                  <p class="secName">03 · Request sent</p>
+                  <h1 class="heroTitle" id="page-heading">Your consultation request was sent</h1>
+                </div>
+              </div>
+            </div>
+          </div>
+          <img class="page-img" src="images/booking-sent.webp" srcset="images/booking-sent-820.webp 820w, images/booking-sent.webp 1640w" sizes="(min-width: 1200px) 86vw, calc(100vw - 40px)" alt="Phone and notebook on a stone window sill by the sea" width="1640" height="480" fetchpriority="high" />
+          <div class="sent-box">
+            <svg class="icon" aria-hidden="true"><use href="#i-done-circle" /></svg>
+            <h2 class="booking-title">Free phone consultation</h2>
+            <p class="heroDesc">Your request is saved. I will contact you to discuss the next step.</p>
+            <div class="alert-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+              <div>
+                <p class="card-title">Pending appointment confirmation</p>
+                <p>This is a request, not a confirmed appointment. No payment is required.</p>
+              </div>
+            </div>
+            <div class="btns-wrapper d-flex flex-wrap gap-3">
+              <a class="main-btn" href="index.html">Return home</a>
+              <a class="main-btn light" href="session_preparation.html">Session preparation</a>
+            </div>
+          </div>
+        </div>
+      </section>

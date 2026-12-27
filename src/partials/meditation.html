@@ -1,0 +1,49 @@
+      <!-- free meditation -->
+      <section class="meditation pb-5" id="meditation" aria-labelledby="meditation-heading">
+        <div class="container-fluid">
+          <div class="meditation-wrapper bg-light-main">
+            <div class="row gx-lg-5 gy-3 align-items-center">
+              <div class="col-lg">
+                <div class="title">
+                  <p class="secName">Free meditation</p>
+                  <h2 class="secTitle sm" id="meditation-heading">Heart–brain reactivation, in my own voice</h2>
+                </div>
+                <p class="secDesc mt-3 mb-0">
+                  A guided meditation of about 10 minutes, in English first, then Arabic. Sign up now and I will email it to you as soon as it is recorded.
+                </p>
+              </div>
+              <div class="col-lg-5 form-side">
+                <!-- TODO(backend): action + CSRF. خطأ السيرفر: ضيف is-invalid على الـ input -->
+                <form action="/meditations/subscribe" method="POST" id="meditationForm" data-validate novalidate>
+                  <label class="form-label" for="meditationEmail">Email address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="meditationEmail"
+                    name="email"
+                    placeholder="you@example.com"
+                    inputmode="email"
+                    autocomplete="email"
+                    spellcheck="false"
+                    pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                    aria-describedby="meditationEmailError meditationNote"
+                    required
+                  />
+                  <p class="invalid-feedback" id="meditationEmailError">Enter a valid email address, like name@example.com</p>
+                  <button class="main-btn" type="submit">Send me the meditation</button>
+                  <p class="form-note mb-0" id="meditationNote">
+                    No spam. I will only email you about meditations, and you can unsubscribe at any time. See the <a href="privacy.html">Privacy Policy</a>.
+                  </p>
+                </form>
+
+                <!-- TODO(backend): بعد تأكيد السيرفر بس: اخفي الـ form وشيل hidden من هنا وحط الإيميل -->
+                <div class="success-box" role="status" data-form-success hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                  <h3 class="card-title">You’re on the list</h3>
+                  <p class="mb-0">Thank you. I will email the meditation to <bdi>name@example.com</bdi> as soon as it is ready. You can unsubscribe at any time.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

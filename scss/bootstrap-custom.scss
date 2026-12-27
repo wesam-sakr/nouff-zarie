@@ -1,0 +1,50 @@
+// Bootstrap 5.3 — الأجزاء المستخدمة بس. الناتج نسختين: LTR و RTL (npm run build:css)
+// محتاج component جديد؟ ضيف الـ @import بتاعه هنا وابني تاني.
+$enable-dark-mode: false;
+$enable-smooth-scroll: false;
+$enable-rfs: false;
+
+@import "functions";
+
+// py-5 = مسافة سكاشن الـ Home في Figma (48 → 120px)، و py-6 = الصفحات الداخلية (40 → 96px)
+$spacers: (
+  0: 0,
+  1: .25rem,
+  2: .5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: clamp(3rem, 1.853rem + 4.706vw, 7.5rem),
+  6: clamp(2.5rem, 1.608rem + 3.66vw, 6rem),
+);
+// gx-5 = المسافة بين عمودين كبار: لحد 80px
+$gutters: (
+  0: 0,
+  1: .25rem,
+  2: .5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: clamp(2.5rem, 4.1667vw, 5rem),
+);
+
+@import "variables";
+@import "maps";
+@import "mixins";
+@import "utilities";
+
+@import "root";
+@import "reboot";
+@import "containers";
+@import "grid";
+@import "helpers";
+@import "forms";
+@import "transitions";
+@import "dropdown";
+@import "nav";
+@import "navbar";
+@import "card";
+@import "breadcrumb";
+@import "tables";
+@import "close";
+@import "modal";
+
+@import "utilities/api";

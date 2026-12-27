@@ -1,0 +1,111 @@
+    <footer>
+      <div class="container-fluid">
+        <!-- القسم العلوي من الفوتر -->
+        <div class="main-footer">
+          <div class="row g-4">
+            <!-- اللوجو والاشتراك -->
+            <div class="col-12 col-xl-3">
+              <a class="footer-brand" href="index.html" aria-label="Nouff Zarie, home">
+                <img src="images/logo.webp" alt="" width="72" height="72" loading="lazy" decoding="async" />
+              </a>
+              <p class="footer-name">Nouff Zarie</p>
+              <p class="footer-desc">Consciousness and Integrative Psychology Consultant | Executive Coach</p>
+
+              <!-- TODO(backend): action + CSRF. خطأ السيرفر: ضيف is-invalid على الـ input. النجاح: شيل hidden من data-form-success -->
+              <form class="subscribe-form" action="/meditations/subscribe" method="POST" data-validate novalidate>
+                <label class="form-label" for="footerEmail">Get my free meditation by email</label>
+                <div class="input-wrapper">
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="footerEmail"
+                    name="email"
+                    placeholder="you@example.com"
+                    inputmode="email"
+                    autocomplete="email"
+                    spellcheck="false"
+                    pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                    aria-describedby="footerEmailError"
+                    required
+                  />
+                  <p class="invalid-feedback" id="footerEmailError">Enter a valid email address, like name@example.com</p>
+                  <button class="main-btn" type="submit">Sign up</button>
+                </div>
+                <p class="form-done" role="status" data-form-success hidden>You’re on the list</p>
+              </form>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+              <h2 class="footer-heading" id="footerQuick">Quick links</h2>
+              <nav aria-labelledby="footerQuick">
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about_me.html">About Me</a></li>
+                  <li><a href="my_services.html">My Services</a></li>
+                  <li><a href="c_suite_program.html">C-Suite Leaders Assistance Program</a></li>
+                  <li><a href="testimonials.html">Client Testimonials</a></li>
+                  <li><a href="contact.html">Contact Me</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+              <h2 class="footer-heading" id="footerServices">Services</h2>
+              <nav aria-labelledby="footerServices">
+                <ul>
+                  <li><a href="consultations.html">Consultations</a></li>
+                  <li><a href="course_true_self.html">Me and My True Self</a></li>
+                  <li><a href="course_ethics.html">Ethics and Virtues As We Don’t Know Them</a></li>
+                  <li><a href="lectures.html">Lectures and Workshops</a></li>
+                  <li><a href="session_preparation.html">Session Preparation</a></li>
+                  <li><a href="sessions_package.html">Sessions Package</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+              <h2 class="footer-heading" id="footerExplore">Explore</h2>
+              <nav aria-labelledby="footerExplore">
+                <ul>
+                  <li><a href="books.html">Books</a></li>
+                  <li><a href="art_shop.html">Art Shop</a></li>
+                  <li><a href="articles.html">Articles</a></li>
+                  <li><a href="meditations.html">Meditations</a></li>
+                  <li><a href="what_is_aaflj.html">What Is AAFLJ?</a></li>
+                  <li><a href="terms.html">Terms and Conditions</a></li>
+                  <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <!-- sub footer -->
+        <div class="sub-footer">
+          <p class="copyright mb-0">© 2026 NZ Consciousness Consultancy · Nouff Zarie. All rights reserved.</p>
+          <a class="footer-mail" href="mailto:info@nouffzarie.com">info@nouffzarie.com</a>
+          <ul class="social d-flex gap-2">
+            <li>
+              <a href="https://wa.me/966548282469" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/Nouff_Zarie" target="_blank" rel="noopener" aria-label="X">
+                <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+              </a>
+            </li>
+            <!-- TODO(backend): التلاتة دول مالهمش لينك في Figma. لما يوصل: بدّل الـ span بـ a زي اللي فوق -->
+            <li aria-hidden="true">
+              <span><svg class="icon"><use href="#i-instagram" /></svg></span>
+            </li>
+            <li aria-hidden="true">
+              <span><svg class="icon"><use href="#i-youtube" /></svg></span>
+            </li>
+            <li aria-hidden="true">
+              <span><svg class="icon"><use href="#i-linkedin" /></svg></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>

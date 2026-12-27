@@ -1,0 +1,3294 @@
+/* =========================================================
+   Nouff Zarie — NZ Consciousness Consultancy
+   - الـ layout من Bootstrap (row / col / utilities) والملف ده للشكل بس
+   - المقاسات من Figma: موبايل 390 وديسكتوب 1920، وبينهم clamp بيتدرّج
+   - py-5 و gx-5 متظبطين على مسافات Figma في scss/bootstrap-custom.scss
+   - تبديل اللغة: غيّر lang و dir وملف Bootstrap بس
+   ========================================================= */
+
+:root {
+  /* Colors: */
+  --main: #1f7a95;
+  --mainDark: #19677e;
+  --secondary: #c0a46d;
+  --secDark: #66512d;
+  --secLine: #ddcba5;
+  --gold: #e9ddc3;
+  --lightMain: #f0f8fa;
+  --activeMain: #dceef3;
+  --lightSec: #faf8f2;
+  --darkColor: #171717;
+  --text: #404040;
+  --gray: #525252;
+  --light: #e5e5e5;
+  --lightGray: #f5f5f5;
+  --softGray: #fafafa;
+  --inputBorder: #737373;
+  --danger: #dc2626;
+  --dangerText: #b91c1c;
+  --white: #fff;
+  /* opacity: */
+  --mainOp: 31, 122, 149;
+  --whiteOp: 255, 255, 255;
+  --blackOp: 23, 23, 23;
+  /* fonts: */
+  --font: "DM Sans", "IBM Plex Sans Arabic", sans-serif;
+  --titleFont: "Cormorant Garamond", "IBM Plex Sans Arabic", serif;
+  /* variables: */
+  --border-radius: clamp(1.5rem, 1.373rem + 0.523vw, 2rem);
+  --card-padding: clamp(1.5rem, 1.245rem + 1.046vw, 2.5rem);
+  --page-padding: clamp(1.25rem, -0.662rem + 7.843vw, 8.75rem);
+  --nav-height: 4rem;
+  --transition: 0.2s ease;
+  /* bootstrap: */
+  --bs-body-font-family: var(--font);
+  --bs-body-color: var(--text);
+  --bs-body-bg: var(--white);
+}
+
+/* ------------- fonts --------------- */
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+/* الخط العربي بينزل بس لو في حروف عربي في الصفحة */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* ------------- Global Styles --------------- */
+html {
+  /* 16px لحد 1920، وبعدها كل حاجة بالـ rem بتكبر مع الشاشة */
+  font-size: clamp(100%, 0.5rem + 0.4166vw, 150%);
+}
+
+body {
+  font-size: clamp(0.875rem, 0.843rem + 0.131vw, 1rem);
+  line-height: 1.6;
+  /* كلمة أو لينك طويل بينزل سطر بدل ما يخرج برّه الكارت */
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.container-fluid {
+  --bs-gutter-x: calc(var(--page-padding) * 2);
+}
+
+.sprite {
+  position: absolute;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+
+[dir="rtl"] .icon.flip {
+  transform: scaleX(-1);
+}
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  inset-inline-start: 1rem;
+  z-index: 1100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 3rem;
+  background: var(--main);
+  color: var(--white);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* colors */
+.main {
+  color: var(--main);
+}
+
+.bg-light-main {
+  background: var(--lightMain);
+}
+
+.bg-light-sec {
+  background: var(--lightSec);
+}
+
+.bg-light-gray {
+  background: var(--softGray);
+}
+
+/* titles */
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.secName {
+  margin: 0;
+  color: var(--secDark);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06rem;
+}
+
+.secName.main {
+  color: var(--main);
+}
+
+.heroTitle,
+.secTitle,
+.stat-num,
+.aaflj .letter {
+  margin: 0;
+  color: var(--darkColor);
+  font-family: var(--titleFont);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+
+.heroTitle {
+  font-size: clamp(2.75rem, 2.049rem + 2.876vw, 5.5rem);
+}
+
+.secTitle {
+  font-size: clamp(2.25rem, 1.995rem + 1.046vw, 3.25rem);
+}
+
+.secTitle.lg {
+  font-size: clamp(2.25rem, 1.804rem + 1.83vw, 4rem);
+  line-height: 1.125;
+}
+
+.secTitle.xl {
+  font-size: clamp(2.25rem, 1.549rem + 2.876vw, 5rem);
+}
+
+.secTitle.sm,
+.stat-num {
+  font-size: clamp(1.875rem, 1.652rem + 0.915vw, 2.75rem);
+}
+
+.secDesc {
+  max-width: 45rem;
+  font-size: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  line-height: 1.5556;
+}
+
+.heroDesc,
+.secDesc.lg {
+  font-size: clamp(1rem, 0.936rem + 0.261vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.card-title {
+  color: var(--darkColor);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.sec-head {
+  margin-bottom: 1.25rem;
+}
+
+/* العربي: مفيش letter-spacing عشان بيفك الحروف، والسطر محتاج ارتفاع أكبر */
+:lang(ar) :is(.secName, .heroTitle, .secTitle, .stat-num, .card-title) {
+  letter-spacing: 0;
+}
+
+:lang(ar) :is(.heroTitle, .secTitle) {
+  line-height: 1.4;
+}
+
+/* main-btn */
+.main-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--main);
+  border-radius: 3rem;
+  background: var(--main);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.main-btn:hover,
+.main-btn:active {
+  border-color: var(--mainDark);
+  background: var(--mainDark);
+  color: var(--white);
+}
+
+.main-btn.outline {
+  background: transparent;
+  color: var(--main);
+}
+
+.main-btn.outline:hover {
+  background: var(--main);
+  color: var(--white);
+}
+
+.main-btn.light {
+  border-color: var(--light);
+  background: transparent;
+  color: var(--darkColor);
+}
+
+.main-btn.light:hover {
+  border-color: var(--inputBorder);
+  background: var(--white);
+}
+
+.main-btn.gold {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--darkColor);
+}
+
+.main-btn.gold:hover {
+  border-color: var(--secLine);
+  background: var(--secLine);
+}
+
+/* مجموعة زراير تحت سكشن */
+.btns-wrapper {
+  margin-top: 2.5rem;
+}
+
+.label-badge {
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--light);
+  border-radius: 3rem;
+  color: var(--main);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  color: var(--mainDark);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.arrow-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--light);
+  border-radius: 50%;
+  color: var(--darkColor);
+  font-size: 1.25rem;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.arrow-btn:hover {
+  background: var(--main);
+  color: var(--white);
+}
+
+/* card */
+.card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: var(--border-radius);
+  --bs-card-inner-border-radius: var(--border-radius);
+  --bs-card-bg: transparent;
+  --bs-card-color: var(--text);
+  --bs-card-title-color: var(--darkColor);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* forms */
+.form-label {
+  margin: 0;
+  color: var(--darkColor);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.form-control {
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--inputBorder);
+  border-radius: 3rem;
+  background-color: var(--white);
+  color: var(--darkColor);
+  font-size: 1rem;
+}
+
+.form-control::placeholder {
+  color: var(--gray);
+}
+
+.form-control:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 1px var(--main);
+  color: var(--darkColor);
+}
+
+.form-control.is-invalid,
+.form-control.is-invalid:focus {
+  border-color: var(--danger);
+  background-image: none;
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+.invalid-feedback {
+  margin: 0;
+  color: var(--dangerText);
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+form.is-sending .main-btn {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ------------- navbar --------------- */
+header {
+  position: relative;
+  z-index: 1030;
+  border-bottom: 1px solid var(--lightGray);
+  background: var(--white);
+}
+
+.navbar {
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-color: var(--text);
+  --bs-navbar-hover-color: var(--mainDark);
+  --bs-navbar-active-color: var(--mainDark);
+}
+
+.navbar-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--nav-height);
+}
+
+.navbar-brand {
+  flex-shrink: 0;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  color: var(--darkColor);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.navbar-brand:hover {
+  color: var(--darkColor);
+}
+
+.navbar-brand img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.navbar-toggler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-end: -0.5rem;
+  padding: 0;
+  border: 0;
+  color: var(--darkColor);
+  font-size: 1.375rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* ------------- heroSec --------------- */
+.heroSec {
+  padding-block: 2rem 3rem;
+}
+
+.hero-content {
+  gap: 1.25rem;
+}
+
+.hero-badge {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--lightMain);
+  border-radius: 3rem;
+  background: var(--lightMain);
+  color: var(--main);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.heroDesc {
+  margin: 0;
+}
+
+.hero-btns {
+  gap: 0.75rem;
+}
+
+.hero-img {
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  background: var(--lightMain);
+}
+
+.hero-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 350 / 420;
+  object-fit: cover;
+}
+
+.hero-info {
+  position: absolute;
+  top: -1px;
+  inset-inline-start: -1px;
+  width: min(20.125rem, 85%);
+  padding-block: 1rem;
+  padding-inline: 1rem 1.4375rem;
+  border-end-end-radius: 2rem;
+  background: var(--white);
+  color: var(--darkColor);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.hero-info .main {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.framework {
+  border-bottom: 1px solid var(--light);
+  color: var(--gray);
+  line-height: 1.625;
+}
+
+.consult-card {
+  --bs-card-bg: var(--activeMain);
+  --bs-card-border-radius: 1.5rem;
+  justify-content: flex-end;
+  min-height: 28rem;
+  padding: 0.875rem 1rem;
+}
+
+.consult-card .card-img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.consult-card .card-body {
+  flex: none;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(var(--whiteOp), 0.9);
+  z-index: 1;
+}
+
+.consult-card .card-link {
+  padding-top: 0.75rem;
+  color: var(--main);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.consult-card .icon {
+  font-size: 1rem;
+}
+
+/* ------------- statistics --------------- */
+.statistics {
+  padding-block: 0.5rem 3rem;
+}
+
+.stat-item {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--secDark);
+}
+
+.stat-txt {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.875rem, 0.811rem + 0.261vw, 1.125rem);
+}
+
+.organizations {
+  margin-block: 1.5rem;
+}
+
+.organizations .secName {
+  margin-bottom: 1.25rem;
+}
+
+.org-card {
+  --bs-card-border-width: 1px;
+  --bs-card-border-color: var(--lightGray);
+  --bs-card-border-radius: 1rem;
+  --bs-card-color: var(--gray);
+}
+
+.org-card .card-body {
+  gap: 1.25rem;
+}
+
+.org-card .card-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.org-logo {
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 6rem;
+  height: 4.5rem;
+  border-radius: 0.75rem;
+  color: var(--main);
+  font-size: 1rem;
+  font-weight: 500;
+  object-fit: contain;
+}
+
+/* testimonial card */
+.testimonial-card {
+  gap: 1.5rem;
+  padding: var(--card-padding);
+}
+
+.testimonial-card .card-body {
+  padding: 0;
+  color: var(--darkColor);
+  font-size: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  line-height: 1.5556;
+}
+
+.testimonial-card .card-footer {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.testimonial-card figure .card-footer {
+  margin-top: 1.5rem;
+}
+
+.client-name,
+.client-job {
+  display: block;
+}
+
+.client-name {
+  margin-bottom: 0.125rem;
+  color: var(--darkColor);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.client-job {
+  color: var(--gray);
+}
+
+.testimonials .testimonial-card {
+  --bs-card-border-width: 1px;
+  --bs-card-border-color: var(--lightGray);
+}
+
+.testimonials .testimonial-card.bg-light-main {
+  --bs-card-border-color: var(--lightMain);
+}
+
+/* ------------- offers --------------- */
+.offer-card {
+  --bs-card-bg: var(--white);
+}
+
+.offer-card .card-img-top {
+  aspect-ratio: 350 / 200;
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.offer-card .card-body {
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.offer-card .card-title {
+  font-size: clamp(1.25rem, 1.186rem + 0.261vw, 1.5rem);
+  line-height: 1.33;
+}
+
+.offer-card .card-text {
+  line-height: 1.5;
+}
+
+/* ------------- approach --------------- */
+.approach {
+  background: var(--lightGray);
+}
+
+.approach .secDesc.lg {
+  max-width: none;
+}
+
+/* موبايل: كل كلمة بعرضها، ولو المساحة ضاقت بتنزل سطر. من 768: أعمدة متساوية مهما كان العدد */
+.aaflj {
+  justify-content: space-between;
+  gap: 1rem 0.375rem;
+  margin-block: 1.25rem;
+  color: var(--darkColor);
+  font-size: 0.75rem;
+  overflow-wrap: normal;
+}
+
+.aaflj .letter {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--main);
+  font-size: 2.25rem;
+}
+
+/* ------------- meet --------------- */
+.video-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--activeMain);
+}
+
+.video-btn img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 350 / 240;
+  object-fit: cover;
+}
+
+.play-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(4rem, 15%);
+  height: fit-content;
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--main);
+  font-size: 1.625rem;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.play-icon .icon {
+  width: 0.875em;
+  margin-inline-start: 0.15em;
+}
+
+.video-btn:hover .play-icon {
+  background: var(--main);
+  color: var(--white);
+}
+
+.video-txt {
+  position: absolute;
+  bottom: 3.43%;
+  inset-inline-start: 3.08%;
+  padding: 0.5rem 1rem;
+  border-radius: 3rem;
+  background: var(--white);
+  color: var(--darkColor);
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.meet-btn {
+  margin-top: 1.25rem;
+}
+
+/* main-btn فيها flex فبتبلع المسافة اللي قبل الكلمة */
+.btn-extra {
+  margin-inline-start: 0.25em;
+}
+
+/* video modal */
+.modal-content {
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.5rem;
+}
+
+.modal video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-empty {
+  padding: 0.5rem 1rem 2rem;
+}
+
+/* ------------- meditation --------------- */
+.meditation-wrapper {
+  padding-block: clamp(1.75rem, 1.176rem + 2.353vw, 4rem);
+  padding-inline: clamp(1.5rem, 0.863rem + 2.614vw, 4rem);
+  border-radius: var(--border-radius);
+}
+
+.meditation form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.meditation form[hidden] {
+  display: none;
+}
+
+.form-note {
+  color: var(--gray);
+  line-height: 1.625;
+}
+
+.form-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.success-box {
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  background: var(--white);
+  line-height: 1.5;
+}
+
+.success-box .icon {
+  color: var(--main);
+  font-size: 2.5rem;
+}
+
+.success-box .card-title {
+  margin-block: 0.75rem 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.33;
+}
+
+/* ------------- footer --------------- */
+footer {
+  padding-block: 3rem 2rem;
+  border-top: 1px solid var(--lightGray);
+}
+
+.footer-brand {
+  display: inline-block;
+}
+
+.footer-brand img {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.footer-name {
+  margin: 0.75rem 0;
+  color: var(--darkColor);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.footer-desc {
+  max-width: 18.75rem;
+  margin: 0;
+  color: var(--gray);
+}
+
+.subscribe-form {
+  margin-top: 2rem;
+}
+
+.input-wrapper {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.625rem;
+}
+
+.input-wrapper .form-control,
+.input-wrapper .main-btn {
+  min-height: 3rem;
+}
+
+.form-done {
+  margin: 0.75rem 0 0;
+  color: var(--mainDark);
+}
+
+.footer-heading {
+  margin: 0 0 0.75rem;
+  color: var(--gray);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06rem;
+}
+
+/* footer links */
+.main-footer nav a {
+  display: inline-block;
+  padding-block: 0.3125rem;
+  transition: color var(--transition);
+}
+
+.main-footer nav a:hover,
+.footer-mail:hover {
+  color: var(--main);
+}
+
+/* sub footer */
+.sub-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  color: var(--gray);
+}
+
+.sub-footer .copyright {
+  order: 3;
+}
+
+.footer-mail,
+.social {
+  flex-shrink: 0;
+}
+
+.footer-mail {
+  order: 2;
+  color: var(--main);
+}
+
+.social :is(a, span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--light);
+  border-radius: 50%;
+  color: var(--gray);
+  font-size: 1.25rem;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.social a:hover {
+  background: var(--lightMain);
+  color: var(--main);
+}
+
+/* ------------- page head --------------- */
+.page-head,
+.consult-hero {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.breadcrumb {
+  --bs-breadcrumb-margin-bottom: 1rem;
+  --bs-breadcrumb-font-size: 0.75rem;
+  --bs-breadcrumb-item-padding-x: 0;
+  --bs-breadcrumb-item-active-color: var(--darkColor);
+  gap: 0.25rem 0.5rem;
+  color: var(--gray);
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: none;
+}
+
+.breadcrumb-item .icon {
+  color: var(--gray);
+  font-size: 0.875rem;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--main);
+}
+
+.page-head .secName {
+  margin-bottom: 1rem;
+}
+
+.page-img {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  aspect-ratio: 350 / 220;
+  border-radius: var(--border-radius);
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.heroTitle.main {
+  color: var(--main);
+}
+
+/* ------------- consultations page --------------- */
+.service-card .card-body {
+  align-items: flex-start;
+  padding: 1.5rem;
+}
+
+.service-card .card-img {
+  height: 100%;
+  min-height: 12.5rem;
+  max-height: 22rem;
+  border-radius: 0;
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.service-card .secTitle {
+  margin-block: 1.25rem 1rem;
+}
+
+.service-card .secDesc {
+  max-width: none;
+  margin-bottom: 2rem;
+}
+
+.service-info {
+  align-self: stretch;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--light);
+  color: var(--main);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+/* الكروت الغامقة */
+.card.dark {
+  --bs-card-bg: var(--mainDark);
+  --bs-card-color: var(--activeMain);
+}
+
+.card.dark .secTitle {
+  color: var(--white);
+}
+
+.service-card.dark .label-badge {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.service-card.dark .service-info {
+  border-color: var(--white);
+  color: var(--gold);
+}
+
+.service-card.dark .arrow-btn {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.service-card.bg-light-sec .arrow-btn {
+  border-color: var(--secLine);
+}
+
+/* tables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--darkColor);
+  --bs-table-border-color: var(--light);
+  margin: 2rem 0 0;
+}
+
+.table th {
+  font-weight: 500;
+}
+
+/* الموبايل: كل صف بيبقى كارت، واسم العمود جاي من data-label في الـ HTML */
+@media (max-width: 767.98px) {
+  .table thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    padding-block: 1rem;
+    border-top: 1px solid var(--light);
+  }
+
+  .table > :not(caption) > * > * {
+    padding: 0;
+    border: 0;
+  }
+
+  .table td {
+    margin-top: 0.5rem;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--gray);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+}
+
+/* ------------- consultation details --------------- */
+.consult-hero .label-badge {
+  display: inline-block;
+  border-color: #b9dee8;
+  background: var(--lightMain);
+}
+
+.consult-content .heroTitle {
+  margin-top: 1rem;
+}
+
+.consult-kicker {
+  margin-top: 1rem;
+}
+
+.consult-kicker + .heroTitle {
+  margin-top: 0;
+}
+
+.consult-content .heroDesc {
+  max-width: 48.75rem;
+  margin-top: 1rem;
+}
+
+.consult-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.info-box {
+  border: 1px solid var(--light);
+  border-radius: 1.5rem;
+}
+
+.info-box dl .info-item {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--light);
+}
+
+.info-box dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gray);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.info-box dt .icon {
+  font-size: 1rem;
+}
+
+.info-box dd {
+  margin: 0.5rem 0 0;
+  color: var(--darkColor);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.info-box dd.main {
+  color: var(--main);
+}
+
+.info-note {
+  margin: 0;
+  padding: 1rem 1rem 0;
+  color: var(--darkColor);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.info-note a {
+  color: var(--main);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.info-btns {
+  padding: 1rem;
+}
+
+.about-consult {
+  background: var(--lightMain);
+}
+
+.about-txt .secDesc {
+  max-width: none;
+  margin-bottom: 1.5rem;
+}
+
+.about-txt > :last-child {
+  margin-bottom: 0;
+}
+
+.note-box {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--secLine);
+  border-radius: 1.75rem;
+  background: var(--white);
+  color: var(--darkColor);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.note-box strong {
+  font-weight: 600;
+}
+
+.small-txt {
+  color: var(--gray);
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+/* الـ gutter بتاع Bootstrap بيضيف margin سالب، فبنحسبه */
+.online-packages .row,
+.other-consultations .row {
+  margin-top: calc(1.25rem - var(--bs-gutter-y));
+}
+
+/* الموبايل: السعر جنب الاسم في سطر واحد */
+.package-item {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) auto;
+  align-items: center;
+  gap: 0.125rem 1rem;
+  padding: 1rem;
+  --bs-card-border-radius: 1rem;
+}
+
+.package-name {
+  margin: 0;
+  color: var(--darkColor);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.package-price {
+  grid-area: 1 / 2 / 3 / 3;
+  margin: 0;
+  color: var(--main);
+  font-weight: 600;
+}
+
+.package-note {
+  margin: 0;
+  color: var(--gray);
+}
+
+.preparing {
+  background: var(--lightMain);
+}
+
+.list-title {
+  margin: 0;
+  color: var(--main);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.check-list li {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--light);
+  font-size: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  line-height: 1.5556;
+}
+
+.check-list .icon {
+  margin-top: 0.375rem;
+  color: #876d3e;
+  font-size: 1rem;
+}
+
+.preparing .more-link {
+  margin-top: 1rem;
+  color: var(--main);
+  font-size: 0.875rem;
+}
+
+.other-consultations {
+  padding-block: clamp(2.5rem, 1.863rem + 2.614vw, 5rem);
+}
+
+.other-card {
+  --bs-card-bg: var(--white);
+}
+
+.other-card .card-body {
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+}
+
+.other-card .card-title {
+  margin-block: 0.75rem 2rem;
+  font-size: clamp(1.25rem, 1.186rem + 0.261vw, 1.5rem);
+  line-height: 1.333;
+}
+
+.price-txt {
+  color: var(--gray);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+/* ------------- packages page --------------- */
+.price-card {
+  padding: var(--card-padding);
+}
+
+.price-num {
+  margin: 1rem 0 0;
+  color: var(--darkColor);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.price-num span {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--main);
+  font-family: var(--titleFont);
+  font-size: clamp(5rem, 4.235rem + 3.137vw, 8rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.price-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--light);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.price-list div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.price-list dt {
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.price-list dd {
+  margin: 0;
+  margin-inline-start: auto;
+  color: var(--darkColor);
+  font-weight: 500;
+  text-align: end;
+}
+
+.price-card.dark :is(.price-num, .price-num span, dd) {
+  color: var(--white);
+}
+
+.price-card.dark .secName {
+  color: var(--gold);
+}
+
+.price-card.dark .price-list dt {
+  color: var(--activeMain);
+}
+
+.how-txt {
+  margin-top: 1.5rem;
+}
+
+.how-txt .secDesc {
+  max-width: 41rem;
+  margin-bottom: 1rem;
+}
+
+.how-packages .btns-wrapper {
+  margin-top: 1rem;
+}
+
+.compare-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.186rem + 0.261vw, 1.5rem);
+  line-height: 1.333;
+}
+
+/* ------------- cta --------------- */
+.cta-wrapper {
+  padding: clamp(2rem, 0.853rem + 4.706vw, 6.5rem) clamp(1.5rem, 0.608rem + 3.66vw, 5rem);
+  border-radius: var(--border-radius);
+  background: var(--mainDark);
+  color: var(--activeMain);
+}
+
+.cta .secName {
+  color: var(--gold);
+}
+
+.cta .secTitle {
+  color: var(--white);
+}
+
+.cta .main-btn {
+  margin-top: 1.5rem;
+}
+
+/* ------------- booking --------------- */
+.booking {
+  padding-block: 1.5rem 2.5rem;
+}
+
+/* الفورم 7 أعمدة والملخص 5، والمسافة بينهم 40px زي Figma */
+.booking-row {
+  --bs-gutter-x: 2.5rem;
+}
+
+.booking fieldset {
+  min-width: 0;
+}
+
+.booking legend {
+  float: none;
+}
+
+.booking-title {
+  margin: 0;
+  color: var(--darkColor);
+  font-family: var(--titleFont);
+  font-size: clamp(1.75rem, 1.622rem + 0.523vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.card-title.lg {
+  font-size: clamp(1.25rem, 1.186rem + 0.261vw, 1.5rem);
+  line-height: 1.333;
+}
+
+.booking-head {
+  margin-bottom: 2rem;
+}
+
+.booking-head .secName {
+  margin-bottom: 1rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  color: var(--main);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.text-link .icon {
+  font-size: 1rem;
+}
+
+/* steps: على الموبايل شرايط، وعلى الديسكتوب كبسولات */
+.booking-steps {
+  margin-bottom: 1.5rem;
+}
+
+.booking-steps ol {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-now {
+  margin: 0 0 0.75rem;
+  color: var(--main);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.step {
+  flex: 1;
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--activeMain);
+  color: transparent;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.step.done,
+.step.active {
+  background: var(--main);
+}
+
+/* form fields */
+.booking-fields {
+  display: grid;
+  gap: 2rem;
+}
+
+.booking .form-control,
+.booking .form-select {
+  min-height: 3.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1.5rem;
+}
+
+.booking textarea.form-control {
+  min-height: 9.625rem;
+  resize: vertical;
+}
+
+.form-select {
+  border-color: var(--inputBorder);
+  background-color: var(--white);
+  color: var(--darkColor);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+
+.booking .form-select {
+  padding-inline-end: 3rem;
+}
+
+.form-select:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 1px var(--main);
+}
+
+.booking .invalid-feedback,
+.form-help {
+  margin-top: 0.5rem;
+}
+
+.form-help {
+  margin-bottom: 0;
+  color: var(--gray);
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--dangerText);
+  line-height: 1.625;
+}
+
+.optional {
+  color: var(--gray);
+  font-weight: 400;
+}
+
+/* البيانات دي بتتكتب من الشمال حتى في العربي، بس مكانها ناحية اليمين */
+[dir="rtl"] .booking :is([type="tel"], [type="email"], [autocomplete^="cc-n"], [autocomplete="cc-exp"], [autocomplete="cc-csc"]):not([autocomplete="cc-name"]) {
+  direction: ltr;
+  text-align: end;
+}
+
+.form-check-input {
+  border-color: #767676;
+}
+
+.form-check-input:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 0.1875rem rgba(var(--mainOp), 0.25);
+}
+
+.form-check-input:checked {
+  border-color: var(--main);
+  background-color: var(--main);
+}
+
+.form-check-input[type="radio"]:checked {
+  background-color: var(--white);
+  background-image: radial-gradient(circle closest-side, var(--main) 68%, transparent 76%);
+}
+
+.booking .form-check {
+  min-height: 0;
+  margin: 0;
+  padding-inline-start: 2.25rem;
+  line-height: 1.625;
+}
+
+.booking .form-check .form-check-input {
+  margin-inline-start: -2.25rem;
+}
+
+.form-check-input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1875rem;
+  border-radius: 0.125rem;
+}
+
+.form-check-label a,
+.pay-terms a {
+  color: var(--main);
+  text-decoration: underline;
+}
+
+.form-check-input.is-invalid ~ .form-check-label {
+  color: inherit;
+}
+
+.form-check-input.is-invalid {
+  border-color: var(--danger);
+}
+
+.booking .form-check-inline {
+  margin-inline-end: 1rem;
+  padding-block: 0.5rem;
+  padding-inline-start: 1.5rem;
+}
+
+.booking .form-check-inline .form-check-input {
+  margin-inline-start: -1.5rem;
+}
+
+/* choices: الكارت كله label للـ radio */
+.choices {
+  margin-bottom: 2rem;
+}
+
+.booking legend:not(.form-label, .visually-hidden),
+[role="radiogroup"] .booking-title {
+  margin-bottom: 1.25rem;
+}
+
+.choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  padding-inline-start: 3.125rem;
+  border: 1px solid var(--light);
+  border-radius: 1.25rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.choice-card .form-check-input {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: 1.125rem;
+  margin: 0;
+}
+
+.choice-card:has(:checked) {
+  border-color: var(--main);
+  background: var(--lightMain);
+}
+
+.choice-card.sec:has(:checked) {
+  background: var(--lightSec);
+}
+
+.choice-card:has(:focus-visible) {
+  outline: 2px solid var(--main);
+  outline-offset: 2px;
+}
+
+.choice-card:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.choice-card > .icon {
+  color: var(--main);
+  font-size: 1.75rem;
+}
+
+.choice-title {
+  color: var(--darkColor);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.choice-txt {
+  color: var(--gray);
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.choice-price {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--main);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.choice-card.lg > .icon {
+  margin-bottom: 0.75rem;
+}
+
+.choice-card.lg .choice-title {
+  font-size: clamp(1.125rem, 1.03rem + 0.392vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.333;
+}
+
+.choice-card.sm {
+  padding-block: 1rem;
+  border-radius: 1rem;
+}
+
+/* الموبايل: المواعيد من غير دايرة زي Figma، والاختيار باين باللون */
+.choice-card.slot {
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.625rem;
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.choice-card.slot .form-check-input {
+  opacity: 0;
+}
+
+.choice-card.slot:has(:checked) {
+  background: var(--activeMain);
+}
+
+.choice-card.slot:has(:disabled) > span {
+  opacity: 0.5;
+}
+
+.choice-card.slot .choice-txt {
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+
+/* info box */
+.alert-box {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 1.75rem;
+  background: var(--lightSec);
+  overflow-wrap: anywhere;
+}
+
+.alert-box .icon {
+  color: #876d3e;
+  font-size: 1.5rem;
+}
+
+.alert-box .card-title {
+  margin-bottom: 0.25rem;
+}
+
+.alert-box p:not(.card-title) {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.alert-box.danger {
+  border-color: #fecdca;
+  background: #fef3f2;
+}
+
+.alert-box.danger .icon {
+  color: var(--text);
+}
+
+.booking .btns-wrapper {
+  margin-top: 0;
+}
+
+.booking [data-booking] .btns-wrapper {
+  margin-top: 2rem;
+}
+
+/* summary */
+.booking-summary {
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--lightMain);
+  overflow-wrap: anywhere;
+}
+
+.booking-summary .secName {
+  color: var(--main);
+}
+
+.booking-summary.receipt .secName {
+  color: var(--secDark);
+}
+
+.summary-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 612 / 287;
+  border-radius: 1.25rem;
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.summary-icon {
+  display: block;
+  margin-block: 1.5rem;
+  color: var(--main);
+  font-size: 2rem;
+}
+
+.summary-time {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  line-height: 1.625;
+}
+
+.summary-time .icon {
+  position: relative;
+  top: 0.125rem;
+  font-size: 1rem;
+}
+
+.summary-list {
+  display: grid;
+  gap: 0.875rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #b9dee8;
+}
+
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  line-height: 1.625;
+}
+
+.summary-row dt {
+  font-weight: 400;
+}
+
+.summary-row dd {
+  margin: 0;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.summary-row.stacked {
+  flex-direction: column;
+}
+
+.summary-row.stacked dt {
+  color: var(--gray);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.summary-row.stacked dd {
+  margin: 0.25rem 0 0;
+  text-align: start;
+}
+
+.summary-row.total dd {
+  color: var(--main);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.333;
+}
+
+.summary-note {
+  margin: 1.5rem 0 0;
+  color: var(--gray);
+  line-height: 1.625;
+}
+
+.summary-note a {
+  color: var(--main);
+  text-decoration: underline;
+}
+
+/* review */
+.details-list {
+  display: grid;
+  margin: 1.5rem 0 1rem;
+}
+
+.details-list > div {
+  padding-block: 1rem;
+  border-top: 1px solid var(--light);
+}
+
+.details-list dt,
+.confirm-card dt {
+  color: var(--gray);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.details-list dd {
+  margin: 0.5rem 0 0;
+  color: var(--darkColor);
+  line-height: 1.5;
+}
+
+.review-form {
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--light);
+}
+
+/* payment */
+.choice-card.method {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+}
+
+.choice-card.method .form-check-input {
+  position: static;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.choice-card.method > .icon {
+  font-size: 1.5rem;
+}
+
+.choice-card.method:has(:checked) {
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--main);
+}
+
+.method-txt {
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+}
+
+.method-txt .choice-title {
+  font-weight: 600;
+}
+
+.method-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.method-tags span {
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid var(--light);
+  border-radius: 0.375rem;
+  background: var(--white);
+  color: var(--darkColor);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.333;
+}
+
+.secure-note {
+  display: flex;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  color: var(--gray);
+  line-height: 1.625;
+}
+
+.secure-note .icon {
+  position: relative;
+  top: 0.25rem;
+  color: var(--main);
+  font-size: 1.125rem;
+}
+
+.pay-terms {
+  max-width: 43rem;
+  margin: 0;
+  line-height: 1.625;
+}
+
+.booking .main-btn {
+  gap: 0.5rem;
+}
+
+.booking .main-btn .icon {
+  font-size: 1.125rem;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: var(--mainDark);
+  --bs-backdrop-opacity: 0.72;
+}
+
+.pay-modal {
+  --bs-modal-width: 35rem;
+}
+
+.pay-modal .modal-content {
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(2rem, 1.745rem + 1.046vw, 3rem);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.pay-modal p {
+  margin: 0;
+  line-height: 1.625;
+}
+
+.pay-modal .pay-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gray);
+}
+
+.pay-spinner {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0.25rem solid var(--activeMain);
+  border-top-color: var(--main);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* confirmation */
+.confirm-card {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--light);
+  border-radius: var(--border-radius);
+  overflow-wrap: anywhere;
+}
+
+.confirm-card.bg-light-main {
+  border-color: var(--activeMain);
+}
+
+.confirm-card .secName {
+  margin-bottom: 0.75rem;
+}
+
+.confirm-card p:not(.secName) {
+  max-width: 43rem;
+  margin-block: 0.75rem 1.5rem;
+  line-height: 1.5;
+}
+
+.confirm-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.confirm-head .icon {
+  color: var(--main);
+  font-size: 2rem;
+}
+
+.confirm-card .confirm-head p {
+  margin: 0.25rem 0 0;
+  color: var(--gray);
+}
+
+.confirm-card dl {
+  margin-bottom: 2rem;
+}
+
+.confirm-card dd {
+  margin: 0.25rem 0 0;
+  color: var(--darkColor);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.next-title {
+  margin-block: 2.5rem 1.5rem;
+}
+
+.next-list {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.next-list li {
+  display: flex;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--light);
+}
+
+.next-num {
+  flex-shrink: 0;
+  width: 3.5rem;
+  color: var(--secDark);
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.next-list p {
+  margin: 0.25rem 0 0;
+  line-height: 1.5;
+}
+
+.next-list a {
+  color: var(--main);
+  text-decoration: underline;
+}
+
+.sent-box {
+  max-width: 55rem;
+  padding-top: 2.5rem;
+}
+
+.sent-box > .icon {
+  margin-bottom: 1.5rem;
+  color: var(--main);
+  font-size: 3rem;
+}
+
+.sent-box .heroDesc {
+  margin-block: 1rem 2rem;
+}
+
+.sent-box .btns-wrapper {
+  margin-top: 2.5rem;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* القايمة تحت 1200: شاشة كاملة تحت الهيدر، وكل اللينكات قايمة واحدة زي Figma */
+@media (max-width: 1199.98px) {
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: calc(100% + 1px);
+    inset-inline: 0;
+    padding: 0 var(--page-padding);
+    overflow-y: auto;
+    background: var(--white);
+  }
+
+  .navbar-collapse.show {
+    height: calc(100dvh - var(--nav-height) - 1px);
+  }
+
+  .navbar-nav {
+    padding-top: 1rem;
+  }
+
+  .navbar .dropdown-btn,
+  .services-menu li:not(:first-child) {
+    display: none;
+  }
+
+  .navbar .dropdown-menu {
+    position: static;
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .navbar a.nav-link,
+  .navbar .dropdown-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--lightGray);
+    background: transparent;
+    color: var(--darkColor);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    white-space: normal;
+  }
+
+  .navbar a.nav-link.active {
+    color: var(--main);
+  }
+
+  .navbar-collapse .main-btn {
+    width: 100%;
+    margin-block: 1.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* الموبايل: النص، بعده الصورة، بعدها بيانات الاستشارة (زي Figma) */
+  .consult-hero .row.align-items-center {
+    gap: 1.25rem;
+  }
+
+  .consult-side {
+    display: contents;
+  }
+
+  .consult-side > *,
+  .consult-img {
+    width: 100%;
+  }
+
+  .consult-hero .info-box {
+    order: 3;
+  }
+
+  /* في فريم الموبايل زرار Meet Nouff بيبقى outline وبعرض الشاشة */
+  .meet-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--main);
+  }
+}
+
+/* mobile responsive */
+@media (max-width: 575.98px) {
+  .hero-btns .main-btn,
+  .info-btns .main-btn,
+  .btns-wrapper .main-btn,
+  .cta .main-btn {
+    width: 100%;
+  }
+}
+
+/* أصغر الموبايلات: الأرقام أصغر سنة عشان الكلمة ماتتقسمش */
+@media (max-width: 359.98px) {
+  .stat-num {
+    font-size: 1.625rem;
+  }
+}
+
+/* tablet responsive */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .hero-img img {
+    aspect-ratio: 1;
+    object-position: top;
+  }
+}
+
+@media (min-width: 768px) {
+  .org-card {
+    --bs-card-border-radius: 1.25rem;
+    --bs-card-spacer-y: 1.5rem;
+    --bs-card-spacer-x: 1.5rem;
+  }
+
+  .org-card .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .aaflj {
+    gap: 0;
+    margin-block: 2.5rem 1.5rem;
+    border-top: 1px solid var(--secLine);
+    font-size: clamp(1rem, 0.784rem + 0.449vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .aaflj li {
+    padding: 2rem clamp(0.75rem, 1.25vw, 1.5rem);
+    border-inline-end: 1px solid var(--secLine);
+  }
+
+  .aaflj li:first-child {
+    padding-inline-start: 0;
+  }
+
+  .aaflj li:last-child {
+    border: 0;
+  }
+
+  .aaflj .letter {
+    margin-bottom: 1rem;
+    font-size: clamp(4rem, 8.333vw, 10rem);
+    line-height: 1;
+  }
+
+  .subscribe-form {
+    max-width: 26rem;
+  }
+}
+
+/* الكارت بالعرض على التابلت */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .offer-card {
+    flex-direction: row;
+  }
+
+  .offer-card .card-img-top {
+    width: 42%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .offer-card .card-body {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .secName,
+  .footer-heading {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+  }
+
+  .sec-head {
+    margin-bottom: 3.5rem;
+  }
+
+  .sec-head .secDesc {
+    max-width: 32.3rem;
+    margin-inline-start: auto;
+  }
+
+  .heroSec {
+    padding-block: 5rem;
+  }
+
+  .hero-content {
+    gap: 1.5rem;
+    padding-inline-end: 0.4375rem;
+  }
+
+  .hero-badges {
+    margin-bottom: -0.5rem;
+  }
+
+  .hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-color: var(--main);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+  }
+
+  .hero-badge::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--main);
+  }
+
+  .hero-badge.sec {
+    border-color: var(--secondary);
+    background: var(--lightSec);
+    color: var(--secDark);
+  }
+
+  .hero-badge.sec::before {
+    background: var(--secondary);
+  }
+
+  .hero-btns {
+    gap: 0.5rem;
+  }
+
+  .hero-btns .main-btn {
+    min-height: 3rem;
+    font-size: 0.875rem;
+  }
+
+  /* الركن ده مغطيه صندوق الاسم الأبيض */
+  .hero-img {
+    border-start-start-radius: 0;
+  }
+
+  .hero-img img {
+    height: 100%;
+    aspect-ratio: 661 / 780;
+  }
+
+  .statistics {
+    padding-block: 5rem 6rem;
+    border-top: 1px solid var(--lightGray);
+  }
+
+  .stat-item {
+    padding-inline-start: 1.5rem;
+  }
+
+  .stat-txt {
+    margin-top: 0.5rem;
+  }
+
+  .organizations {
+    margin-block: 4rem;
+  }
+
+  .organizations .secName {
+    margin-bottom: 1.5rem;
+  }
+
+  .approach {
+    background: var(--lightSec);
+  }
+
+  .approach .main-btn {
+    min-height: 3.625rem;
+    margin-top: 2rem;
+    padding-inline: 2rem;
+  }
+
+  .aaflj {
+    margin-block: 5rem 0;
+  }
+
+  .video-btn {
+    border-radius: 50vw 50vw 0 0;
+  }
+
+  .video-btn img {
+    aspect-ratio: 780 / 700;
+  }
+
+  .play-icon {
+    width: max(4rem, 11.4%);
+    font-size: 2rem;
+  }
+
+  .meet-btn {
+    min-height: 3.5rem;
+    margin-top: 2.5rem;
+    padding-inline: 2rem;
+  }
+
+  .btn-extra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .form-side {
+    width: 45.226%;
+  }
+
+  .meditation .form-control {
+    min-height: 3.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .meditation .main-btn {
+    justify-self: start;
+    min-height: 3.5rem;
+    margin-top: 1rem;
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --nav-height: 6rem;
+  }
+
+  .navbar > .container-fluid {
+    --bs-gutter-x: calc(clamp(2.5rem, -7.5rem + 13.333vw, 8.75rem) * 2);
+  }
+
+  .navbar-brand {
+    gap: 0.75rem;
+    line-height: 1.333;
+  }
+
+  .navbar-brand img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .navbar-collapse {
+    flex-grow: 1;
+    justify-content: flex-end;
+  }
+
+  .navbar-nav {
+    gap: 0.25rem;
+    margin-inline: auto;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--lightGray);
+    border-radius: 3rem;
+    background: var(--lightGray);
+  }
+
+  .navbar-expand-xl .navbar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.625rem;
+    border-radius: 3rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.43;
+    text-align: center;
+  }
+
+  .navbar-nav .nav-link.active {
+    background: var(--activeMain);
+  }
+
+  .navbar-nav .nav-link.show {
+    background: var(--white);
+    color: var(--text);
+  }
+
+  .navbar-nav .icon {
+    font-size: 1rem;
+  }
+
+  .navbar .dropdown-menu {
+    --bs-dropdown-padding-x: 0.5rem;
+    --bs-dropdown-padding-y: 0.4375rem;
+    --bs-dropdown-border-color: var(--lightGray);
+    --bs-dropdown-border-radius: 1rem;
+    --bs-dropdown-font-size: 1rem;
+    --bs-dropdown-link-color: var(--text);
+    --bs-dropdown-link-hover-color: var(--mainDark);
+    --bs-dropdown-link-hover-bg: var(--lightMain);
+    --bs-dropdown-link-active-color: var(--mainDark);
+    --bs-dropdown-link-active-bg: var(--activeMain);
+    --bs-dropdown-item-padding-x: 1rem;
+    --bs-dropdown-item-padding-y: 0.8125rem;
+    top: calc(100% + 0.875rem);
+    inset-inline-start: -0.25rem;
+    width: 20rem;
+    box-shadow: 0 1rem 2.5rem rgba(var(--blackOp), 0.1);
+  }
+
+  .navbar .dropdown-menu-end {
+    inset-inline: auto 0.25rem;
+  }
+
+  .navbar .dropdown-item {
+    border-radius: 0.625rem;
+    line-height: 1.625;
+    white-space: normal;
+  }
+
+  /* لو الكلام طول، المنيو والزرار بينزلوا سطرين بدل ما يزقوا الهيدر */
+  .navbar .main-btn {
+    min-height: 3.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .navbar-nav,
+  .navbar .main-btn {
+    overflow-wrap: normal;
+  }
+
+  .offer-card .card-img-top {
+    aspect-ratio: 528 / 320;
+  }
+
+  .offer-card .card-body {
+    gap: 0.75rem;
+    padding: 2rem;
+  }
+
+  footer {
+    padding-block: 5rem 2.5rem;
+  }
+
+  .footer-brand img {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .footer-name {
+    margin-block: 1rem;
+  }
+
+  .footer-heading {
+    margin-bottom: 0.6875rem;
+  }
+
+  .main-footer nav a {
+    padding-block: 0.5rem;
+    line-height: 1.625;
+  }
+
+  /* الحقل والزرار جوه كبسولة واحدة، والخطأ تحتهم.
+     الإطار مرسوم على ::before، والحقل بياخد المساحة اللي الزرار بيسيبها مهما كانت كلمته */
+  .input-wrapper {
+    grid-template-columns: minmax(8rem, 1fr) auto;
+    column-gap: 0;
+  }
+
+  .input-wrapper::before {
+    content: "";
+    grid-area: 1 / 1 / 2 / 3;
+    border: 1px solid var(--inputBorder);
+    border-radius: 3rem;
+  }
+
+  .input-wrapper:focus-within::before {
+    border-color: var(--main);
+    box-shadow: 0 0 0 1px var(--main);
+  }
+
+  .input-wrapper:has(.is-invalid)::before {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px var(--danger);
+  }
+
+  .input-wrapper .form-control,
+  .input-wrapper .form-control:focus {
+    grid-area: 1 / 1;
+    min-height: 3.375rem;
+    padding-inline: 1.25rem 0.5rem;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+
+  .input-wrapper .main-btn {
+    grid-area: 1 / 2;
+    align-self: center;
+    min-height: 2.5rem;
+    margin-block: 0.4375rem;
+    margin-inline-end: 0.4375rem;
+    padding: 0.5rem 1.1875rem;
+    font-size: 0.875rem;
+    z-index: 1;
+  }
+
+  .input-wrapper .invalid-feedback {
+    grid-column: 1 / -1;
+  }
+
+  .sub-footer {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--lightGray);
+    font-size: 0.875rem;
+  }
+
+  .sub-footer .copyright {
+    order: 0;
+    margin-inline-end: auto;
+  }
+
+  .footer-mail {
+    order: 0;
+    color: var(--text);
+  }
+}
+
+@media (min-width: 768px) {
+  .table > :not(caption) > * > * {
+    padding: 0;
+    border: 0;
+  }
+
+  .table thead th {
+    padding-bottom: 1rem;
+    color: var(--gray);
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 1.333;
+  }
+
+  .table tbody :is(th, td) {
+    padding-block: 1.25rem;
+    padding-inline-end: 1.5rem;
+    border-top: 1px solid var(--light);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .prices-table th:first-child {
+    width: 27.3%;
+  }
+
+  .prices-table th:nth-child(2) {
+    width: 33.8%;
+  }
+
+  .compare-table tbody :is(th, td) {
+    padding-block: 1rem;
+  }
+
+  /* عشان كلمة sessions متتكسرش لما السعر يطول */
+  .compare-table :is(th:first-child, td:last-child) {
+    min-width: 6.5rem;
+  }
+
+  .info-box {
+    padding: 2rem;
+    border-radius: 2rem;
+  }
+
+  .info-box dl .info-item {
+    padding: 0 0.75rem;
+    border: 0;
+  }
+
+  .info-note {
+    padding: 1rem 0 0;
+  }
+
+  .info-btns {
+    margin-top: 2rem;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--light);
+  }
+
+  .info-btns .main-btn,
+  .btns-wrapper .main-btn {
+    min-height: 3.625rem;
+    padding-inline: 2rem;
+  }
+
+  .service-card .card-body {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .page-head {
+    padding-block: 3.5rem 5.3rem;
+  }
+
+  .consult-hero {
+    padding-block: 3.5rem 6rem;
+  }
+
+  .breadcrumb {
+    --bs-breadcrumb-margin-bottom: 3rem;
+  }
+
+  .page-head .secName {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-img {
+    margin-top: 5.25rem;
+    aspect-ratio: 1640 / 677;
+  }
+
+  .page-head:has(.page-img) {
+    padding-bottom: 0;
+  }
+
+  .service-card .card-img {
+    max-height: none;
+  }
+
+  .service-card.dark {
+    min-height: 27.8125rem;
+  }
+
+  .service-card:not(.dark) {
+    min-height: 23.4375rem;
+  }
+
+  .consult-content .heroTitle,
+  .consult-content .heroDesc {
+    margin-top: 1.5rem;
+  }
+
+  .consult-kicker + .heroTitle {
+    margin-top: 0;
+  }
+
+  .consult-img img {
+    aspect-ratio: 780 / 837;
+    border-radius: 50vw 50vw 0 0;
+  }
+
+  .info-box {
+    margin-top: 1.5rem;
+  }
+
+  .about-consult {
+    border-block: 1px solid var(--light);
+    background: var(--lightSec);
+  }
+
+  .preparing {
+    background: transparent;
+  }
+
+  .preparing .secTitle,
+  .about-consult .secTitle {
+    max-width: 31.5rem;
+  }
+
+  .preparing .more-link {
+    margin-top: 1.5rem;
+  }
+
+  .page-head .heroDesc {
+    margin-bottom: 0.8rem;
+  }
+
+  .how-packages {
+    border-block: 1px solid var(--light);
+  }
+
+  .cta .title {
+    gap: 1.5rem;
+  }
+
+  .online-packages .row,
+  .other-consultations .row {
+    margin-top: calc(2.5rem - var(--bs-gutter-y));
+  }
+
+  .package-item {
+    --bs-card-border-radius: var(--border-radius);
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    padding: 2rem;
+  }
+
+  .package-name {
+    color: var(--gray);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .package-num {
+    color: var(--darkColor);
+    font-family: var(--titleFont);
+    margin-inline-end: 0.25rem;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .package-price {
+    margin-block: 1rem 0.25rem;
+    font-size: 1.5rem;
+    line-height: 1.333;
+  }
+
+  .other-card .card-title {
+    margin-top: 1rem;
+  }
+
+  .cta .main-btn {
+    min-height: 3.5rem;
+    margin-top: 2rem;
+    padding-inline: 2rem;
+  }
+
+  .price-card .main-btn {
+    min-height: 3.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .about-txt {
+    padding-inline-start: 2.5rem;
+  }
+}
+
+@media (min-width: 1500px) {
+  .navbar-expand-xl .navbar-nav .nav-link {
+    padding-inline: 1rem;
+  }
+
+  .navbar .main-btn {
+    padding-inline: 1.75rem;
+  }
+}
+
+/* الموبايل: ملخص مختصر فوق العنوان (الاسم، المدة أو الميعاد، السعر) */
+@media (max-width: 991.98px) {
+  .booking-summary:not(.compact) .summary-img,
+  .booking-summary .summary-icon,
+  .compact :is(.summary-img, .secName, .summary-note, .summary-row:not(.total, .stacked)),
+  .compact .summary-time .icon {
+    display: none;
+  }
+
+  .booking-row > aside {
+    margin-bottom: 2rem;
+  }
+
+  /* في صفحة التأكيد الملخص آخر حاجة */
+  .booking-row > aside.order-1 {
+    margin-block: 2rem 0;
+  }
+
+  .booking-summary:not(.compact) {
+    padding: 1.25rem;
+  }
+
+  .booking-summary:not(.compact) .booking-title {
+    margin-top: 0.75rem;
+  }
+
+  .compact .summary-body {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) auto;
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .compact .booking-title {
+    font-family: var(--font);
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+
+  .compact .summary-time {
+    margin: 0.125rem 0 0;
+    color: var(--gray);
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+
+  .compact .summary-list {
+    display: contents;
+  }
+
+  .compact .summary-row.total {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .compact .summary-row dt,
+  .compact:has(.stacked) .summary-time {
+    display: none;
+  }
+
+  .compact .summary-row.stacked dd {
+    margin-top: 0.125rem;
+    color: var(--gray);
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+
+  .compact .summary-row.total dd {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+@media (min-width: 768px) {
+  .details-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
+  .choice-card {
+    padding: 1.5rem;
+    padding-inline-start: 3.5rem;
+  }
+
+  .choice-card .form-check-input {
+    inset-block-start: 1.75rem;
+    inset-inline-start: 1.5rem;
+  }
+
+  .choice-card.sm .form-check-input {
+    inset-block-start: 1.25rem;
+    inset-inline-start: 1rem;
+  }
+
+  .choice-card.sm {
+    padding: 1rem;
+    padding-inline-start: 3rem;
+  }
+
+  .choice-card.sec .choice-title {
+    margin-bottom: 1rem;
+  }
+
+  .choice-card.sec {
+    min-height: 12.25rem;
+  }
+
+  .choice-card.method {
+    padding: 1.5rem;
+  }
+
+  .confirm-card,
+  .card-panel {
+    padding: 2rem;
+  }
+
+  .card-panel {
+    margin-top: -0.5rem;
+    border: 1px solid var(--light);
+    border-radius: 1.75rem;
+  }
+
+  .booking .form-control,
+  .booking .form-select {
+    padding-inline-start: 1.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .booking {
+    padding-block: 3.5rem 6rem;
+  }
+
+  .booking-steps {
+    margin-bottom: 3rem;
+  }
+
+  .booking-steps ol {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .step-now {
+    display: none;
+  }
+
+  .step {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.375rem;
+    height: auto;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--light);
+    border-radius: 3rem;
+    white-space: normal;
+    background: transparent;
+    color: var(--darkColor);
+  }
+
+  .step.done {
+    border-color: var(--activeMain);
+    background: var(--activeMain);
+    color: var(--mainDark);
+  }
+
+  .step.active {
+    border-color: var(--main);
+    color: var(--white);
+  }
+
+  .booking-head {
+    margin-bottom: 5.1875rem;
+  }
+
+  .booking-head .secName {
+    margin-bottom: 1.5rem;
+  }
+
+  /* حدود الحقول فاتحة على الديسكتوب، وأغمق على الموبايل زي Figma */
+  .booking :is(.form-control, .form-select):not(:focus, .is-invalid) {
+    border-color: var(--light);
+  }
+
+  .choices {
+    margin-bottom: 3rem;
+  }
+
+  .choices[data-panel] {
+    margin-bottom: 4rem;
+  }
+
+  .booking legend:not(.form-label, .visually-hidden),
+  [role="radiogroup"] .booking-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .choice-card.lg {
+    padding: 2rem;
+  }
+
+  .choice-card.lg > .icon {
+    margin-bottom: 1.5rem;
+  }
+
+  .choice-card.lg .choice-txt {
+    margin-top: 0.25rem;
+  }
+
+  .choice-card.lg .form-check-input {
+    inset-block-start: 2rem;
+    inset-inline: auto 2rem;
+  }
+
+  .choice-card.slot {
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    gap: 0 1rem;
+    padding: 1rem;
+    padding-inline-start: 3rem;
+    border-radius: 1.25rem;
+    text-align: start;
+  }
+
+  .choice-card.slot .form-check-input {
+    inset-block-start: 50%;
+    inset-inline-start: 1rem;
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+
+  .choice-card.slot:has(:checked) {
+    background: var(--lightMain);
+  }
+
+  .method-txt .choice-title {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .booking-summary {
+    padding: 1.5rem;
+    border-radius: 2rem;
+  }
+
+  .booking-summary .secName {
+    margin-top: 1.5rem;
+  }
+
+  .booking-summary.receipt {
+    background: var(--softGray);
+  }
+
+  .receipt .booking-title {
+    margin-top: 1rem;
+  }
+
+  .receipt .summary-time {
+    margin-top: 0.5rem;
+    color: var(--gray);
+  }
+
+  .receipt .summary-time .icon {
+    display: none;
+  }
+
+  .receipt .summary-list {
+    gap: 1rem;
+    margin-top: 1.25rem;
+    border-color: var(--light);
+  }
+
+  .receipt .summary-row:not(.total) {
+    flex-direction: column;
+  }
+
+  .receipt .summary-row:not(.total) dt {
+    color: var(--gray);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.333;
+  }
+
+  .receipt .summary-row:not(.total) dd {
+    margin: 0.25rem 0 0;
+    color: var(--darkColor);
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: start;
+  }
+
+  .receipt .summary-row.total {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--light);
+    color: var(--darkColor);
+    font-size: 1.5rem;
+    line-height: 1.333;
+  }
+
+  .receipt .summary-row.total dt {
+    font-weight: 600;
+  }
+
+  .receipt .summary-note {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+
+  .details-list {
+    margin-top: 2rem;
+  }
+
+  .next-title {
+    margin-top: 3rem;
+  }
+
+  .booking .page-img {
+    margin-top: -3rem;
+    aspect-ratio: 1640 / 480;
+  }
+
+  .sent-box {
+    padding-top: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* لازم important عشان يغلب حركات Bootstrap */
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}

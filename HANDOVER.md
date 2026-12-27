@@ -1,0 +1,100 @@
+# Nouff Zarie: تسليم الفرونت
+
+## التشغيل
+- `npm install` ثم `npm run build` (أو `npm run watch:html` وقت الشغل).
+- التعديل في `src/` بس. ملفات الـ HTML اللي بره `src/` متولّدة.
+- Bootstrap: المستخدم بس في `scss/bootstrap-custom.scss`، والناتج `css/bootstrap.ltr.min.css` و `css/bootstrap.rtl.min.css`.
+
+## الصفحات
+| الصفحة | الحالة |
+|---|---|
+| `index.html` | جاهزة |
+| `consultations.html` | جاهزة |
+| `consultation_individual.html` | جاهزة |
+| `consultation_fetal.html` | جاهزة |
+| `consultation_coaching.html` | جاهزة |
+| `sessions_package.html` | جاهزة |
+| `booking*.html` (9 صفحات) | جاهزة. الترتيب تحت في «الحجز» |
+| باقي الصفحات | لسه. اللينكات مكتوبة بأسمائها النهائية، فهتدّي 404 لحد ما تتبني |
+
+## الأسلوب
+- الـ layout كله Bootstrap: `container-fluid` و `row` و `col-*` والـ utilities. `css/style.css` للشكل بس.
+- `py-5` و `py-6` (الصفحات الداخلية) و `gx-5` متظبطين على مسافات Figma في `scss/bootstrap-custom.scss`.
+- العناوين: `title` جواها `secName` و `secTitle` (ومعاها `lg` أو `sm`)، والوصف `secDesc`.
+- الزراير: `main-btn`، ومعاها `outline` أو `light` أو `gold`.
+- الألوان: `--main` و `--secondary` و `--mainOp` في أول `style.css`.
+
+## الملفات المشتركة
+| الملف | المحتوى |
+|---|---|
+| `src/partials/header.html` | الـ navbar. الصفحة الحالية من `nav:` في أول ملف الصفحة |
+| `src/partials/footer.html` | الفوتر وفورم الاشتراك |
+| `src/partials/meditation.html` | سكشن التأمل المجاني بكل حالاته |
+| `src/partials/cta.html` | سكشن Begin today |
+| `src/partials/preparing.html` | سكشن Preparing for your consultation |
+| `src/partials/sprite.html` | الأيقونات |
+
+## الكروت (كل واحد loop في Blade)
+`stat-item` و `org-card` و `testimonial-card` و `offer-card`: الـ loop على الـ `col` كله.
+
+في صفحات الاستشارات: `service-card` و `package-item` و `price-card` و `other-card` بنفس الطريقة، و `info-item` و `check-list li` و `tr` بتتكرر مباشرة.
+
+- `card dark`: الكارت الغامق (الباقة المميزة).
+- الجداول: كل `td` لازم يبقى عليه `data-label` باسم العمود، لأن الجدول بيتحول كروت على الموبايل. القيمة دي بتتترجم مع النصوص.
+
+## الحجز
+**المجاني:** `booking` ← `booking_free_review` ← `booking_free_confirmation`
+**المدفوع:** `booking` ← (`booking_intake` للـ Fetal بس) ← `booking_appointment` ← `booking_details` ← `booking_review` ← `booking_payment` ← `booking_confirmation`
+
+- الفتح على خدمة معينة: `booking.html?service=individual|fetal|coaching|package`، ومع الباقات `&sessions=5|6|8`.
+- كل الـ forms `POST`. الـ action في الخطوات الأولى هو الصفحة اللي بعدها عشان المعاينة. الإرسال النهائي على `/bookings/free` و `/bookings/pay` (مبدئي): صفحات التأكيد السيرفر بس اللي يفتحها.
+- الأسعار والمدد في الـ HTML: `data-total` و `data-duration` على الاختيارات، و `data-online` و `data-person` على الـ `option`. الـ JS بيعرضها بس، والسيرفر لازم يحسب السعر من عنده.
+- `data-panel="..."`: الجزء بيظهر مع اختياره. المخفي `disabled`، فمش بيتبعت.
+- حقول الكارت من غير `name` عن قصد: لازم تتبدل بحقول بوابة الدفع، وبيانات الكارت ماتعديش على السيرفر.
+- إجابات `booking_intake` بيانات صحية: تخزين مشفّر، ومن غير logs.
+
+| الحالة | تتفعّل إزاي |
+|---|---|
+| ميعاد محجوز | `disabled` على الـ radio ومعاه كلمة Unavailable |
+| يوم من غير مواعيد | شيل `hidden` من الرسالة اللي تحت المواعيد |
+| غلط في حقل | `is-invalid` على الحقل |
+| الدفع اترفض | شيل `hidden` من كل `[data-declined]`، وحطها على `[data-pay-label]`، و `is-invalid` على رقم الكارت |
+| جاري تأكيد الدفع | بتظهر لوحدها وقت الإرسال |
+| استبيان AAFLJ في التأكيد | مع الـ Coaching بس، احذف الكارت في الباقي |
+
+| الصفحة | أسماء الحقول |
+|---|---|
+| `booking` | `type` `service` `format` `session` `agreed` `payment_option`، والمجاني: `name` `email` `phone` `preferred_time` `topic` |
+| `booking_intake` | `topic` `therapy` `medication` `confirm` |
+| `booking_appointment` | `date` `time` |
+| `booking_details` | `name` `email` `phone` `notes` |
+| `booking_review` | `store_details` `accept_terms` |
+| `booking_payment` | `method` |
+
+الصفحات دي `noindex` ما عدا `booking.html`، فـ SEO في Lighthouse بيقل فيها وده مقصود.
+
+## لو المحتوى اتغير
+الصفحات متجربة بنصوص أطول وأقصر، وكلمة طويلة، وصور ناقصة، و 1 و 2 و 7 عناصر في كل صف، وعربي، على 7 مقاسات.
+- الكارت أو العنصر اللي جوه `col` ياخد `h-100` عشان الصف يفضل متساوي.
+- في AAFLJ: `col-auto col-md` بيقسّم الأعمدة لوحده حسب العدد.
+- عنصر مالهوش نص أو صورة: ماتطبعش التاج بتاعه خالص.
+
+## Forms
+الاتنين: `POST /meditations/subscribe`، الحقل `email`. الـ action مبدئي.
+- خطأ السيرفر: `is-invalid` على الـ input، والرسالة اللي تحته بتظهر لوحدها.
+- الإرسال: `is-sending` على الـ form (الـ JS بيحطها).
+- النجاح: شيل `hidden` من `[data-form-success]`، وفي سكشن التأمل احذف الـ form من الصفحة. الـ JS مابيظهرش نجاح من نفسه.
+
+## تفعيل العربي
+1. `<html lang="ar" dir="rtl">`
+2. `bootstrap.ltr.min.css` ← `bootstrap.rtl.min.css`، والـ preload للخط العربي بدل اللاتيني.
+3. النصوص المترجمة (كلها في الـ HTML، ومنها `aria-label` و `placeholder`).
+
+الخط العربي (IBM Plex Sans Arabic) اختيار مبدئي لأن التصميم مافيهوش عربي.
+
+## مفتوح
+- `grep -rn "TODO(backend)" src`
+- الدومين `nouffzarie.com` مستنتج من الإيميل: محتاج تأكيد (canonical, OG, JSON-LD, sitemap, robots, llms.txt).
+- فيديو Meet Nouff: `data-video-src` فاضي.
+- لينكات Instagram و YouTube و LinkedIn مش موجودة في Figma.
+- الصور متاخدة من Figma بمقاس 1x. `video-poster*.webp` جواها زرار التشغيل والنص مطبوعين، ولازم تتبدل بالأصل قبل النشر.

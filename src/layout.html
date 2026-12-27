@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- ⚠️ ملف متولّد من src/ — عدّل في src/pages/{{page}} أو src/partials ثم: npm run build:html -->
+<!-- TODO(backend): لغة تانية = غيّر lang و dir، وبدّل bootstrap.ltr بـ bootstrap.rtl -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- TODO(backend): أكّد الدومين، وضيف hreflang (ar / en / x-default) لما اللغة التانية تتفعّل -->
+    <link rel="canonical" href="https://nouffzarie.com/{{path}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="NZ Consciousness Consultancy" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="https://nouffzarie.com/{{path}}" />
+    <meta property="og:image" content="https://nouffzarie.com/images/og-portrait.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="images/icon.png" />
+    <link rel="apple-touch-icon" href="images/icon.png" />
+    <link rel="preload" href="css/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="css/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/bootstrap.ltr.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    {{head}}
+  </head>
+  <body>
+<!-- @include sprite -->
+    <a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header -->
+    <main id="main" tabindex="-1">
+      {{main}}
+    </main>
+<!-- @include footer -->
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

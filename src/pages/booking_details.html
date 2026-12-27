@@ -1,0 +1,83 @@
+<!--
+title: Your contact details | Nouff Zarie
+description: Add your contact details to complete your booking.
+path: booking_details.html
+-->
+<!-- @section head -->
+<!-- خطوة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- booking: details -->
+      <section class="booking" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="booking.html">Booking</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Personal details
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps">
+            <p class="step-now">Step 3 of 6 · Details</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" done="1" -->
+              <!-- @include step name="2. Appointment" done="1" -->
+              <!-- @include step name="3. Details" active="1" -->
+              <!-- @include step name="4. Review" -->
+              <!-- @include step name="5. Payment" -->
+              <!-- @include step name="6. Confirmation" -->
+            </ol>
+          </div>
+          <div class="row booking-row">
+            <div class="col-12 booking-head order-1 order-lg-0">
+              <div class="row g-4 align-items-end justify-content-between">
+                <div class="col-lg-7">
+                  <p class="secName">03 · Personal details</p>
+                  <h1 class="heroTitle" id="page-heading">Your contact <span class="main">details</span></h1>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 order-1 order-lg-0">
+              <!-- TODO(backend): action + CSRF. خطأ السيرفر: ضيف is-invalid على الحقل -->
+              <form class="booking-fields" action="booking_review.html" method="POST" data-validate novalidate>
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <label class="form-label" for="fullName">Full name</label>
+                    <input class="form-control" id="fullName" name="name" type="text" autocomplete="name" aria-describedby="fullNameError" required />
+                    <p class="invalid-feedback" id="fullNameError">Enter your full name</p>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="email">Email address</label>
+                    <input class="form-control" id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="emailError" required />
+                    <p class="invalid-feedback" id="emailError">Enter a valid email address, like name@example.com</p>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="phone">Phone number</label>
+                    <input class="form-control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[+0-9٠-٩ \(\)\-]{7,20}" aria-describedby="phoneError" required />
+                    <p class="invalid-feedback" id="phoneError">Enter your phone number with the country code, like +966 50 123 4567</p>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="notes">Anything you would like me to know <span class="optional">(optional)</span></label>
+                    <textarea class="form-control" id="notes" name="notes" rows="5" aria-describedby="notesHelp"></textarea>
+                    <p class="form-help" id="notesHelp">Please don’t include medical or health details.</p>
+                  </div>
+                </div>
+                <div class="btns-wrapper d-flex flex-wrap gap-3">
+                  <button class="main-btn" type="submit">Review request</button>
+                  <a class="main-btn light" href="booking_appointment.html">Back</a>
+                </div>
+              </form>
+            </div>
+
+            <!-- @include booking-summary mode="compact" img="booking-room" icon="i-video" name="Individual Consciousness Consultation" duration="About 90 minutes" selection="Online · First session" total="730 SAR" note="1" appointment="Tuesday, 22 December 2026, 12:00 (Riyadh time)" -->
+          </div>
+        </div>
+      </section>

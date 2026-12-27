@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO(backend): أكّد الدومين وضيف باقي الصفحات -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nouffzarie.com/</loc></url>
+  <url><loc>https://nouffzarie.com/consultations.html</loc></url>
+  <url><loc>https://nouffzarie.com/consultation_individual.html</loc></url>
+  <url><loc>https://nouffzarie.com/consultation_fetal.html</loc></url>
+  <url><loc>https://nouffzarie.com/consultation_coaching.html</loc></url>
+  <url><loc>https://nouffzarie.com/sessions_package.html</loc></url>
+  <url><loc>https://nouffzarie.com/booking.html</loc></url>
+</urlset>

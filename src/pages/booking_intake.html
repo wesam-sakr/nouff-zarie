@@ -1,0 +1,102 @@
+<!--
+title: Intake | Nouff Zarie
+description: A short, confidential intake before your Fetal Integration Bioregenesis session.
+path: booking_intake.html
+-->
+<!-- @section head -->
+<!-- خطوة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- booking: fetal intake -->
+      <section class="booking" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="booking.html">Booking</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Intake
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps">
+            <p class="step-now">Step 1 of 6 · Selection</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" active="1" -->
+              <!-- @include step name="2. Appointment" -->
+              <!-- @include step name="3. Details" -->
+              <!-- @include step name="4. Review" -->
+              <!-- @include step name="5. Payment" -->
+              <!-- @include step name="6. Confirmation" -->
+            </ol>
+          </div>
+          <div class="row booking-row">
+            <div class="col-12 booking-head order-1 order-lg-0">
+              <div class="row g-4 align-items-end justify-content-between">
+                <div class="col-lg-7">
+                  <p class="secName">01 · Intake</p>
+                  <h1 class="heroTitle" id="page-heading">Before your <span class="main">session</span></h1>
+                </div>
+                <div class="col-lg-4">
+                  <p class="heroDesc">Fetal Integration Bioregenesis starts with a short intake and reserves a full 150-minute appointment.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 order-1 order-lg-0">
+              <!-- TODO(backend): action + CSRF. الإجابات بيانات صحية: تتخزن مشفّرة وماتتكتبش في الـ logs -->
+              <form class="booking-fields" action="booking_appointment.html" method="POST" data-validate novalidate>
+                <div class="alert-box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+                  <div>
+                    <p class="card-title">Confidential intake</p>
+                    <p>Your answers are confidential and are read only by me to prepare your session.</p>
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label" for="topic">What would you like to work on?</label>
+                  <textarea class="form-control" id="topic" name="topic" rows="5" required></textarea>
+                </div>
+                <fieldset>
+                  <legend class="form-label">Are you currently receiving therapy?</legend>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="therapy" id="therapy_yes" value="yes" required />
+                      <label class="form-check-label" for="therapy_yes">Yes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="therapy" id="therapy_no" value="no" required />
+                      <label class="form-check-label" for="therapy_no">No</label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                  <legend class="form-label">Are you currently taking medication?</legend>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="medication" id="medication_yes" value="yes" required />
+                      <label class="form-check-label" for="medication_yes">Yes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="medication" id="medication_no" value="no" required />
+                      <label class="form-check-label" for="medication_no">No</label>
+                    </div>
+                </fieldset>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="confirm" name="confirm" value="1" required />
+                  <label class="form-check-label" for="confirm">I confirm this information is accurate, and I have read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Disclaimer</a>.</label>
+                </div>
+                <p class="form-error" role="alert" data-form-error hidden>Please complete each question and consent before continuing.</p>
+                <div class="btns-wrapper d-flex flex-wrap gap-3">
+                  <button class="main-btn" type="submit">Continue to appointment</button>
+                  <a class="main-btn light" href="booking.html?service=fetal">Back</a>
+                </div>
+              </form>
+            </div>
+
+            <!-- @include booking-summary mode="compact" img="booking-fetal" icon="i-video" name="Fetal Integration Bioregenesis" duration="2 to 2.5 hours" total="1,500 SAR" note="1" -->
+          </div>
+        </div>
+      </section>

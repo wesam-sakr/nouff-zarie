@@ -1,0 +1,117 @@
+<!--
+title: Choose a date and time | Nouff Zarie
+description: Choose an available date and time for your session. All times are shown in Riyadh time.
+path: booking_appointment.html
+-->
+<!-- @section head -->
+<!-- خطوة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- booking: appointment -->
+      <section class="booking" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="booking.html">Booking</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Appointment
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps">
+            <p class="step-now">Step 2 of 6 · Appointment</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" done="1" -->
+              <!-- @include step name="2. Appointment" active="1" -->
+              <!-- @include step name="3. Details" -->
+              <!-- @include step name="4. Review" -->
+              <!-- @include step name="5. Payment" -->
+              <!-- @include step name="6. Confirmation" -->
+            </ol>
+          </div>
+          <div class="row booking-row">
+            <div class="col-12 booking-head order-1 order-lg-0">
+              <div class="row g-4 align-items-end justify-content-between">
+                <div class="col-lg-7">
+                  <p class="secName">02 · Appointment</p>
+                  <h1 class="heroTitle" id="page-heading">Choose a <span class="main">date and time</span></h1>
+                </div>
+                <div class="col-lg-4">
+                  <p class="heroDesc">All times are shown in Riyadh time (UTC+3).</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 order-1 order-lg-0">
+              <!-- TODO(backend): action + CSRF. خطأ السيرفر: ضيف is-invalid على الحقل -->
+              <form class="booking-fields" action="booking_details.html" method="POST" data-validate novalidate>
+                <div class="alert-box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+                  <div>
+                    <p class="card-title">Live availability</p>
+                    <p>Choose an available time. Your appointment is confirmed as soon as payment is complete.</p>
+                  </div>
+                </div>
+                <div>
+                  <!-- TODO(backend): min = أول يوم متاح -->
+                  <label class="form-label" for="date">Preferred date</label>
+                  <input class="form-control" type="date" id="date" name="date" aria-describedby="dateError" required />
+                  <p class="invalid-feedback" id="dateError">Choose a date for your session</p>
+                </div>
+                <fieldset>
+                  <legend class="card-title lg">Available times · Riyadh (UTC+3)</legend>
+                  <!-- TODO(backend): loop على مواعيد اليوم المختار. المحجوز: disabled ومعاه كلمة Unavailable -->
+                  <div class="row g-3" data-slots>
+                    <div class="col-6 col-xl-4">
+                      <label class="choice-card slot h-100">
+                        <input class="form-check-input" type="radio" name="time" value="10:00" required />
+                        <span class="choice-title">10:00</span>
+                      </label>
+                    </div>
+                    <div class="col-6 col-xl-4">
+                      <label class="choice-card slot h-100">
+                        <input class="form-check-input" type="radio" name="time" value="12:00" checked required />
+                        <span class="choice-title">12:00</span>
+                      </label>
+                    </div>
+                    <div class="col-6 col-xl-4">
+                      <label class="choice-card slot h-100">
+                        <input class="form-check-input" type="radio" name="time" value="14:00" disabled />
+                        <span class="choice-title">14:00</span>
+                        <span class="choice-txt">Unavailable</span>
+                      </label>
+                    </div>
+                    <div class="col-6 col-xl-4">
+                      <label class="choice-card slot h-100">
+                        <input class="form-check-input" type="radio" name="time" value="16:00" required />
+                        <span class="choice-title">16:00</span>
+                      </label>
+                    </div>
+                    <div class="col-6 col-xl-4">
+                      <label class="choice-card slot h-100">
+                        <input class="form-check-input" type="radio" name="time" value="18:00" required />
+                        <span class="choice-title">18:00</span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- لو اليوم مفيهوش مواعيد: شيل hidden واخفي الـ row -->
+                  <p class="form-help mb-0" hidden>No times are available on this date. Please choose another date.</p>
+                </fieldset>
+                <p class="form-error" role="alert" data-form-error hidden>Please choose a date and an available time before continuing.</p>
+                <div class="btns-wrapper d-flex flex-wrap gap-3">
+                  <button class="main-btn" type="submit">Continue to personal details</button>
+                  <a class="main-btn light" href="booking.html?service=individual">Back</a>
+                </div>
+              </form>
+            </div>
+
+            <!-- @include booking-summary mode="compact" img="booking-room" icon="i-video" name="Individual Consciousness Consultation" duration="About 90 minutes" selection="Online · First session" total="730 SAR" note="1" -->
+          </div>
+        </div>
+      </section>

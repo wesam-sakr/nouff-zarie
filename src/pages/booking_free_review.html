@@ -1,0 +1,86 @@
+<!--
+title: Review your request | Nouff Zarie
+description: Check your details before sending. No payment is required.
+path: booking_free_review.html
+-->
+<!-- @section head -->
+<!-- خطوة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- booking: free review -->
+      <section class="booking" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="booking.html">Booking</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Review
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps">
+            <p class="step-now">Step 2 of 3 · Review</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" done="1" -->
+              <!-- @include step name="2. Review" active="1" -->
+              <!-- @include step name="3. Confirmation" -->
+            </ol>
+          </div>
+          <div class="row booking-row">
+            <div class="col-12 booking-head">
+              <div class="row g-4 align-items-end justify-content-between">
+                <div class="col-lg-7">
+                  <p class="secName">02 · Review</p>
+                  <h1 class="heroTitle" id="page-heading">Review your <span class="main">request</span></h1>
+                </div>
+                <div class="col-lg-4">
+                  <p class="heroDesc">Check your details before sending. No payment is required.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 order-1 order-lg-0">
+              <h2 class="secTitle sm">Your details</h2>
+              <dl class="details-list">
+                <div>
+                  <dt>Full name</dt>
+                  <dd>Sarah Ahmed</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd><bdi>sarah.ahmed@mail.com</bdi></dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd><bdi>+966 50 123 4567</bdi></dd>
+                </div>
+                <div>
+                  <dt>Preferred time</dt>
+                  <dd>Weekday afternoons, Riyadh time</dd>
+                </div>
+              </dl>
+              <a class="text-link" href="booking.html"><svg class="icon flip" aria-hidden="true"><use href="#i-arrow-left" /></svg>Edit your details</a>
+              <!-- TODO(backend): action + CSRF. بعد الحفظ بس: redirect على booking_free_confirmation -->
+              <form class="booking-fields review-form" action="/bookings/free" method="POST" data-validate novalidate>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="store" name="store_details" value="1" aria-describedby="storeError" required />
+                  <label class="form-check-label" for="store">I agree that Nouff Zarie may store these contact details to respond to my request. See the <a href="privacy.html">privacy policy</a>.</label>
+                  <p class="invalid-feedback" id="storeError">Please agree before continuing.</p>
+                </div>
+                <div class="btns-wrapper d-flex flex-wrap gap-3">
+                  <button class="main-btn" type="submit">Send consultation request</button>
+                  <a class="main-btn light" href="https://wa.me/966548282469" target="_blank" rel="noopener">WhatsApp alternative</a>
+                </div>
+              </form>
+            </div>
+
+            <!-- @include booking-summary img="booking-phone" imgh="295" icon="i-phone" name="Free phone consultation" duration="Up to 30 minutes" appointmentLabel="Preferred appointment (not confirmed)" appointment="Weekday afternoons, Riyadh time" total="Free" -->
+          </div>
+        </div>
+      </section>

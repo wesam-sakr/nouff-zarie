@@ -1,0 +1,249 @@
+<!--
+title: Book a consultation | Nouff Zarie
+description: Book a free phone consultation of up to 30 minutes, or choose an individual consultation, Fetal Integration Bioregenesis or a coaching package.
+path: booking.html
+-->
+<!-- @section main -->
+      <!-- booking: selection -->
+      <section class="booking" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Booking
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps" data-panel="free">
+            <p class="step-now">Step 1 of 3 · Selection</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" active="1" -->
+              <!-- @include step name="2. Review" -->
+              <!-- @include step name="3. Confirmation" -->
+            </ol>
+          </div>
+          <div class="booking-steps" data-panel="paid" hidden>
+            <p class="step-now">Step 1 of 6 · Selection</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" active="1" -->
+              <!-- @include step name="2. Appointment" -->
+              <!-- @include step name="3. Details" -->
+              <!-- @include step name="4. Review" -->
+              <!-- @include step name="5. Payment" -->
+              <!-- @include step name="6. Confirmation" -->
+            </ol>
+          </div>
+          <div class="row booking-row">
+            <div class="col-12 booking-head">
+              <div class="row g-4 align-items-end justify-content-between">
+                <div class="col-lg-7">
+                  <p class="secName">01 · Your selection</p>
+                  <h1 class="heroTitle" id="page-heading">Choose your <span class="main">next step</span></h1>
+                </div>
+                <div class="col-lg-4">
+                  <p class="heroDesc">Start with a free conversation, or choose your consultation. Looking for support for an organization? <a class="main text-decoration-underline" href="contact.html">Send a corporate enquiry</a>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- TODO(backend): action + CSRF. الزرار الظاهر بس هو اللي بيتبعت، والأقسام المخفية disabled فمش بتوصل للسيرفر.
+               عشان تفتح على خدمة معينة من السيرفر: حط checked على الـ radio بتاعها -->
+          <form action="booking_appointment.html" method="POST" data-booking data-validate novalidate>
+            <fieldset class="choices">
+              <legend class="visually-hidden">Consultation type</legend>
+              <div class="row g-3 g-lg-4">
+                <div class="col-lg-6">
+                  <label class="choice-card lg h-100">
+                    <input class="form-check-input" type="radio" name="type" value="free" data-name="Free phone consultation" data-duration="Up to 30 minutes" data-total="Free" checked />
+                    <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                    <span class="choice-title">Free phone consultation</span>
+                    <span class="choice-txt">Up to 30 minutes · Free</span>
+                  </label>
+                </div>
+                <div class="col-lg-6">
+                  <label class="choice-card lg h-100">
+                    <input class="form-check-input" type="radio" name="type" value="paid"  />
+                    <svg class="icon" aria-hidden="true"><use href="#i-video" /></svg>
+                    <span class="choice-title">Individual consultation</span>
+                    <span class="choice-txt">Single session or package</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="choices" data-panel="paid" hidden disabled>
+              <legend class="card-title lg">Select a consultation</legend>
+                <div class="row g-3">
+                  <div class="col-lg-4">
+                    <label class="choice-card sec h-100">
+                      <input class="form-check-input" type="radio" name="service" value="individual" data-name="Individual Consciousness Consultation" data-duration="" data-total="" checked />
+                      <span class="choice-title">Individual Consciousness Consultation</span>
+                      <span class="choice-txt">60 minutes (first session about 90 minutes)</span>
+                      <span class="choice-price">730 SAR online · 1,000 SAR in person</span>
+                    </label>
+                  </div>
+                  <div class="col-lg-4">
+                    <label class="choice-card sec h-100">
+                      <input class="form-check-input" type="radio" name="service" value="fetal" data-name="Fetal Integration Bioregenesis" data-duration="2 to 2.5 hours" data-total="1,500 SAR" />
+                      <span class="choice-title">Fetal Integration Bioregenesis</span>
+                      <span class="choice-txt">2 to 2.5 hours</span>
+                      <span class="choice-price">1,500 SAR</span>
+                    </label>
+                  </div>
+                  <div class="col-lg-4">
+                    <label class="choice-card sec h-100">
+                      <input class="form-check-input" type="radio" name="service" value="coaching" data-name="Advanced Consciousness Coaching" data-duration="8 weekly sessions; the first session (Fetal Integration Bioregenesis) is about 2 to 2.5 hours, the others 1 h 45 min each" data-total="8,800 SAR" />
+                      <span class="choice-title">Advanced Consciousness Coaching</span>
+                      <span class="choice-txt">8 weekly sessions; the first session (Fetal Integration Bioregenesis) is about 2 to 2.5 hours, the others 1 h 45 min each</span>
+                      <span class="choice-price">8,800 SAR for the 8-session package (instead of 9,600 SAR)</span>
+                    </label>
+                  </div>
+                </div>
+            </fieldset>
+
+            <div class="row booking-row">
+              <div class="col-lg-7 order-1 order-lg-0">
+                <!-- المكالمة المجانية -->
+                <fieldset data-panel="free">
+                  <legend class="secTitle sm">Your contact details</legend>
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <label class="form-label" for="freeName">Full name</label>
+                      <input class="form-control" id="freeName" name="name" type="text" autocomplete="name" aria-describedby="freeNameError" required />
+                      <p class="invalid-feedback" id="freeNameError">Enter your full name</p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="freeEmail">Email address</label>
+                      <input class="form-control" id="freeEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="freeEmailError" required />
+                      <p class="invalid-feedback" id="freeEmailError">Enter a valid email address, like name@example.com</p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="freePhone">Phone number</label>
+                      <input class="form-control" id="freePhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[+0-9٠-٩ \(\)\-]{7,20}" aria-describedby="freePhoneError" required />
+                      <p class="invalid-feedback" id="freePhoneError">Enter your phone number with the country code, like +966 50 123 4567</p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="freeTime">Preferred date / time <span class="optional">(optional)</span></label>
+                      <input class="form-control" id="freeTime" name="preferred_time" type="text" placeholder="e.g. Weekday afternoons, Riyadh time" autocomplete="off" aria-describedby="freeTimeHelp" />
+                      <p class="form-help" id="freeTimeHelp">This is a preference, not a confirmed appointment.</p>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="freeTopic">What would you like to work on? <span class="optional">(optional)</span></label>
+                      <textarea class="form-control" id="freeTopic" name="topic" rows="5" aria-describedby="freeTopicHelp"></textarea>
+                      <p class="form-help" id="freeTopicHelp">Please don’t include medical or health details.</p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="booking-fields">
+                  <!-- الاستشارة الفردية -->
+                  <fieldset class="booking-fields" data-panel="individual" hidden disabled>
+                    <div role="radiogroup" aria-labelledby="formatTitle">
+                      <h2 class="booking-title" id="formatTitle">Session format</h2>
+                      <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label class="choice-card h-100">
+                        <input class="form-check-input" type="radio" name="format" value="online" data-label="Online" checked />
+                        <span class="choice-title">Online</span>
+                        <span class="choice-txt">730 SAR per session</span>
+                      </label>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="choice-card h-100">
+                        <input class="form-check-input" type="radio" name="format" value="person" data-label="In person" />
+                        <span class="choice-title">In person</span>
+                        <span class="choice-txt">1,000 SAR per session</span>
+                      </label>
+                    </div>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="form-label" for="session">Session or package</label>
+                      <select class="form-select" id="session" name="session" required>
+                      <option value="first" data-label="First session" data-duration="About 90 minutes" data-online="730 SAR" data-person="1,000 SAR">First session — about 90 minutes</option>
+                      <option value="follow_up" data-label="Follow-up session" data-duration="60 minutes" data-online="730 SAR" data-person="1,000 SAR">Follow-up session — 60 minutes</option>
+                      <option value="5" data-label="5-session package (10% off)" data-duration="5 sessions, to be used within 6 weeks" data-online="3,285 SAR" data-person="4,500 SAR" data-package="5-session package · 10% off">5-session package · 10% off · 3,285 SAR</option>
+                      <option value="6" data-label="6-session package (15% off)" data-duration="6 sessions, to be used within 7 weeks" data-online="3,730 SAR" data-person="5,100 SAR" data-package="6-session package · 15% off">6-session package · 15% off · 3,730 SAR</option>
+                      <option value="8" data-label="8-session package (20% off)" data-duration="8 sessions, to be used within 9 weeks" data-online="4,672 SAR" data-person="6,400 SAR" data-package="8-session package · 20% off">8-session package · 20% off · 4,672 SAR</option>
+                      </select>
+                    </div>
+                    <fieldset data-panel="package" hidden disabled>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="agreed" name="agreed" value="1" aria-describedby="agreedError" required />
+                        <label class="form-check-label" for="agreed">I have agreed this package with Nouff during my free consultation or first session.</label>
+                        <p class="invalid-feedback" id="agreedError">Please confirm that you agreed this package with Nouff.</p>
+                      </div>
+                      <a class="text-link mt-3" href="booking.html">Start with a free phone consultation instead</a>
+                    </fieldset>
+                  </fieldset>
+
+                  <!-- الباقات والـ Coaching -->
+                  <fieldset data-panel="coaching package" hidden disabled>
+                    <legend class="booking-title">Payment option</legend>
+                    <div class="d-flex flex-wrap gap-3">
+                    <div class="">
+                      <label class="choice-card sm h-100">
+                        <input class="form-check-input" type="radio" name="payment_option" value="full" data-label="Paid in full" checked />
+                        <span class="choice-title">Pay in full</span>
+                      </label>
+                    </div>
+                    <div class="">
+                      <label class="choice-card sm h-100">
+                        <input class="form-check-input" type="radio" name="payment_option" value="installments" data-label="Two installments" />
+                        <span class="choice-title">Two installments</span>
+                      </label>
+                    </div>
+                    </div>
+                    <p class="form-help mt-3">Installment arrangements are agreed with me. No amount or date is assumed here.</p>
+                  </fieldset>
+
+                  <div class="alert-box" data-panel="paid" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+                    <div>
+                      <p class="card-title">Secure online booking</p>
+                      <p>Choose your appointment, then pay securely online with card, mada or Apple Pay. Your session is confirmed as soon as payment is complete.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="btns-wrapper d-flex flex-wrap gap-3">
+                  <button class="main-btn" type="submit" formaction="booking_free_review.html" data-panel="free">Review request</button>
+                  <button class="main-btn" type="submit" formaction="booking_appointment.html" data-panel="individual coaching" hidden disabled>Choose an appointment</button>
+                  <button class="main-btn" type="submit" formaction="booking_intake.html" data-panel="fetal" hidden disabled>Continue to intake</button>
+                  <a class="main-btn light" href="consultations.html">Back to consultations</a>
+                </div>
+              </div>
+
+              <!-- ملخص الاختيار: القيم بتيجي من الـ data-* اللي على الاختيارات -->
+              <aside class="col-lg-5" aria-label="Your selection">
+                <div class="booking-summary compact" data-summary>
+                  <img class="summary-img" src="images/booking-phone.webp" alt="" width="612" height="295" data-panel="free" />
+                  <img class="summary-img" src="images/booking-room.webp" alt="" width="612" height="287" loading="lazy" data-panel="paid" hidden />
+                  <div class="summary-body">
+                    <p class="secName">Your selection</p>
+                    <svg class="icon summary-icon" aria-hidden="true" data-panel="free"><use href="#i-phone" /></svg>
+                    <svg class="icon summary-icon" aria-hidden="true" data-panel="paid" hidden><use href="#i-video" /></svg>
+                    <h2 class="booking-title" data-sum="name">Free phone consultation</h2>
+                    <p class="summary-time"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span data-sum="duration">Up to 30 minutes</span></p>
+                    <dl class="summary-list" aria-live="polite">
+                      <div class="summary-row" hidden>
+                        <dt>Selection</dt>
+                        <dd data-sum="selection"></dd>
+                      </div>
+                      <div class="summary-row total">
+                        <dt>Total</dt>
+                        <dd data-sum="total">Free</dd>
+                      </div>
+                    </dl>
+                    <p class="summary-note" data-panel="paid" hidden>Your appointment is confirmed as soon as payment is complete.</p>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </form>
+        </div>
+      </section>

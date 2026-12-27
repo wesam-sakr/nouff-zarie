@@ -1,0 +1,153 @@
+/* Nouff Zarie — القوايم والـ modal من Bootstrap (data-bs-*). هنا: الفورمز والـ navbar والفيديو بس.
+   مفيش نصوص هنا: كل الرسايل في الـ HTML عشان تتترجم من Blade. */
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ---------- Forms ---------- */
+  const setValidity = (field) => {
+    const ok = field.checkValidity();
+    field.classList.toggle("is-invalid", !ok);
+    field.setAttribute("aria-invalid", String(!ok));
+    return ok;
+  };
+
+  $$("form[data-validate]").forEach((form) => {
+    const fields = $$("input, select, textarea", form);
+    form.addEventListener("submit", (e) => {
+      const invalid = fields.filter((f) => !setValidity(f));
+      const formError = $("[data-form-error]", form);
+      if (formError) formError.hidden = !invalid.length;
+      if (invalid.length) {
+        e.preventDefault();
+        invalid[0].focus();
+        return;
+      }
+      // الإرسال عادي للسيرفر. رسالة النجاح السيرفر هو اللي بيظهرها، مش الـ JS
+      form.classList.add("is-sending");
+      (e.submitter || $("[type=submit]", form)).setAttribute("aria-disabled", "true");
+      if (form.dataset.payModal) bootstrap.Modal.getOrCreateInstance(form.dataset.payModal).show();
+    });
+    // بعد أول غلطة بس: التصحيح بيبان وهو بيكتب
+    fields.forEach((f) =>
+      f.addEventListener("input", () => {
+        if (!f.classList.contains("is-invalid")) return;
+        // الـ radio: اختيار واحد بيصلّح المجموعة كلها
+        fields.filter((x) => x === f || (f.type === "radio" && x.name === f.name)).forEach(setValidity);
+      })
+    );
+  });
+
+  // رجوع بزرار الـ back: المتصفح بيرجّع الصفحة من الذاكرة والزرار لسه مقفول
+  window.addEventListener("pageshow", () => {
+    $$("form.is-sending").forEach((form) => {
+      form.classList.remove("is-sending");
+      $$("[type=submit]", form).forEach((btn) => btn.removeAttribute("aria-disabled"));
+      if (form.dataset.payModal) bootstrap.Modal.getOrCreateInstance(form.dataset.payModal).hide();
+    });
+  });
+
+  /* ---------- Booking ---------- */
+  // data-panel="a b": الجزء بيظهر لو اختيار منهم متفعّل. المخفي بيبقى disabled عشان مايتبعتش ومايتفحصش
+  const showPanels = (active) => {
+    $$("[data-panel]").forEach((el) => {
+      const on = el.dataset.panel.split(" ").some((name) => active.includes(name));
+      el.toggleAttribute("hidden", !on);
+      if ("disabled" in el) el.disabled = !on;
+    });
+  };
+
+  const booking = $("[data-booking]");
+  if (booking) {
+    const picked = (name) => $(`input[name="${name}"]:checked`, booking);
+    const session = $("#session");
+    const setSum = (key, text) => {
+      const el = $(`[data-sum="${key}"]`);
+      if (el.textContent !== text) el.textContent = text;
+    };
+
+    // اللينكات اللي جاية من صفحات الخدمات: booking.html?service=package&sessions=6
+    const params = new URLSearchParams(location.search);
+    const isPackage = params.get("service") === "package";
+    const service = $$('input[name="service"]', booking).find((el) => el.value === (isPackage ? "individual" : params.get("service")));
+    if (service) {
+      service.checked = true;
+      $('input[name="type"][value="paid"]', booking).checked = true;
+      const wanted = [...session.options].find((opt) => opt.value === params.get("sessions"));
+      if (isPackage && wanted) wanted.selected = true;
+    }
+
+    const update = () => {
+      const type = picked("type");
+      const free = type.value === "free";
+      const card = free ? type : picked("service");
+      const individual = card.value === "individual";
+      const format = picked("format");
+      // السعر جوه القايمة بيتغير مع أونلاين / حضوري
+      [...session.options].forEach((opt) => {
+        if (opt.dataset.package) opt.textContent = `${opt.dataset.package} · ${opt.dataset[format.value]}`;
+      });
+      const option = session.selectedOptions[0];
+      const hasPackage = individual && Boolean(option.dataset.package);
+      showPanels([type.value, card.value, hasPackage && "package"]);
+
+      const paysOnce = hasPackage || card.value === "coaching";
+      const parts = [individual && format.dataset.label, individual && option.dataset.label, paysOnce && picked("payment_option").dataset.label];
+      const selection = parts.filter(Boolean).join(" · ");
+      const data = individual ? option.dataset : card.dataset;
+      setSum("name", card.dataset.name);
+      setSum("duration", data.duration);
+      setSum("total", individual ? option.dataset[format.value] : card.dataset.total);
+      setSum("selection", selection);
+      $('[data-sum="selection"]').closest(".summary-row").hidden = !selection;
+    };
+    booking.addEventListener("change", update);
+    window.addEventListener("pageshow", update);
+    update();
+  }
+
+  // الدفع: بيانات الكارت مع اختيار الكارت بس
+  const payMethods = $$('input[name="method"]');
+  if (payMethods.length) {
+    const update = () => showPanels(payMethods.filter((el) => el.checked).map((el) => el.value));
+    payMethods.forEach((el) => el.addEventListener("change", update));
+    window.addEventListener("pageshow", update);
+  }
+
+  /* ---------- Navbar (mobile) ---------- */
+  const navContent = $("#navbarContent");
+  if (navContent) {
+    // القايمة مفتوحة: الصفحة اللي وراها ماتتحركش
+    navContent.addEventListener("show.bs.collapse", () => document.body.classList.add("nav-open"));
+    navContent.addEventListener("hidden.bs.collapse", () => document.body.classList.remove("nav-open"));
+
+    const closeNav = () => navContent.classList.contains("show") && bootstrap.Collapse.getOrCreateInstance(navContent).hide();
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !navContent.classList.contains("show")) return;
+      closeNav();
+      $(".navbar-toggler").focus();
+    });
+    // لو الشاشة كبرت والقايمة مفتوحة (لف التابلت مثلًا) نقفلها
+    window.matchMedia("(min-width: 1200px)").addEventListener("change", closeNav);
+  }
+
+  /* ---------- Video ---------- */
+  const modal = $("#videoModal");
+  if (modal) {
+    const video = $("video", modal);
+    const empty = $("[data-video-empty]", modal);
+    modal.addEventListener("shown.bs.modal", (e) => {
+      const src = e.relatedTarget?.dataset.videoSrc;
+      video.hidden = !src;
+      empty.hidden = Boolean(src);
+      if (!src) return;
+      video.src = src;
+      video.play().catch(() => {});   // لو المتصفح منع التشغيل، الـ controls موجودة
+    });
+    modal.addEventListener("hidden.bs.modal", () => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    });
+  }
+});

@@ -1,0 +1,133 @@
+<!--
+title: Your session is booked | Nouff Zarie
+description: Your payment was received and your appointment is confirmed.
+path: booking_confirmation.html
+-->
+<!-- @section head -->
+<!-- خطوة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- booking: confirmation. السيرفر بيفتحها بعد تأكيد الدفع بس -->
+      <section class="booking" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="booking.html">Booking</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Confirmation
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps">
+            <p class="step-now">Step 6 of 6 · Confirmation</p>
+            <ol aria-label="Booking steps">
+              <!-- @include step name="1. Selection" done="1" -->
+              <!-- @include step name="2. Appointment" done="1" -->
+              <!-- @include step name="3. Details" done="1" -->
+              <!-- @include step name="4. Review" done="1" -->
+              <!-- @include step name="5. Payment" done="1" -->
+              <!-- @include step name="6. Confirmation" done="1" -->
+            </ol>
+          </div>
+          <div class="row booking-row">
+            <div class="col-12 booking-head">
+              <div class="row g-4 align-items-end justify-content-between">
+                <div class="col-lg-7">
+                  <p class="secName">06 · Confirmed</p>
+                  <h1 class="heroTitle" id="page-heading">Thank you — your session is booked</h1>
+                </div>
+                <div class="col-lg-4">
+                  <p class="heroDesc">I look forward to meeting you. Everything you need is in your confirmation email.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 order-1 order-lg-0">
+              <div class="confirm-card">
+                <div class="confirm-head">
+                  <svg class="icon" aria-hidden="true"><use href="#i-done-circle" /></svg>
+                  <div>
+                    <h2 class="card-title lg">Payment received · Appointment confirmed</h2>
+                    <p>Booking reference <bdi>NZ-B-24071</bdi></p>
+                  </div>
+                </div>
+                <dl class="row g-4">
+                  <div class="col-md-6">
+                    <dt>Session</dt>
+                    <dd>Individual Consciousness Consultation</dd>
+                  </div>
+                  <div class="col-md-6">
+                    <dt>Date &amp; time</dt>
+                    <dd>Tuesday, 22 December 2026, 12:00 (Riyadh time)</dd>
+                  </div>
+                  <div class="col-md-6">
+                    <dt>Format</dt>
+                    <dd>Online · First session · About 90 minutes</dd>
+                  </div>
+                  <div class="col-md-6">
+                    <dt>Paid</dt>
+                    <dd>730 SAR · mada <bdi>•••• 4242</bdi></dd>
+                  </div>
+                </dl>
+                <!-- TODO(backend): لينك ملف .ics ولينك الإيصال -->
+                <div class="btns-wrapper d-flex flex-wrap gap-3">
+                  <a class="main-btn" href="#" data-calendar><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>Add to Calendar</a>
+                  <a class="main-btn light" href="#" data-receipt>Download Receipt</a>
+                </div>
+              </div>
+
+              <!-- TODO(backend): الكارت ده بيظهر مع الـ Coaching بس -->
+              <div class="confirm-card bg-light-main">
+                <p class="secName">Before your first session</p>
+                <h2 class="card-title lg">Complete your AAFLJ questionnaire</h2>
+                <p>This short questionnaire is based on my AAFLJ framework. It helps me prepare for your first session, so please complete it before we meet. The link is also in your confirmation email.</p>
+                <a class="main-btn" href="aaflj_questionnaire.html">Start the questionnaire</a>
+              </div>
+
+              <h2 class="booking-title next-title">What happens next</h2>
+              <ol class="next-list">
+                <li>
+                  <span class="next-num" aria-hidden="true">01</span>
+                  <div>
+                    <h3 class="card-title">Confirmation email</h3>
+                    <p>Your receipt and appointment details are on their way to <bdi>sarah.ahmed@mail.com</bdi>.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="next-num" aria-hidden="true">02</span>
+                  <div>
+                    <h3 class="card-title">Calendar invitation</h3>
+                    <p>Add the session to your calendar. The online meeting link is sent before your session.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="next-num" aria-hidden="true">03</span>
+                  <div>
+                    <h3 class="card-title">Prepare for your session</h3>
+                    <p>Join from a laptop with a headset, in a quiet private space. Read the full <a href="session_preparation.html">preparation guide</a>.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="next-num" aria-hidden="true">04</span>
+                  <div>
+                    <h3 class="card-title">Need to reschedule?</h3>
+                    <p>Please give at least 48 hours’ notice, and no less than 24 hours before your appointment.</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="btns-wrapper d-flex flex-wrap gap-3">
+                <a class="main-btn" href="session_preparation.html">Session Preparation</a>
+                <a class="main-btn light" href="index.html">Return Home</a>
+              </div>
+            </div>
+
+            <!-- @include booking-summary img="booking-sunset" name="Individual Consciousness Consultation" duration="About 90 minutes" selection="Online · First session" total="730 SAR" mode="receipt" order="order-1" appointment="Tuesday, 22 December 2026, 12:00 (Riyadh time)" notePaid="1" -->
+          </div>
+        </div>
+      </section>
