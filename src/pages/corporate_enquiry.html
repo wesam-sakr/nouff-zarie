@@ -1,0 +1,139 @@
+<!--
+title: Corporate Enquiry | Nouff Zarie
+description: Ask Nouff Zarie for a quotation for a corporate program, workshop, lecture or executive coaching, tailored to your organization.
+nav: csuite
+path: corporate_enquiry.html
+-->
+<!-- @section head -->
+<script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nouffzarie.com/"}, {"@type": "ListItem", "position": 2, "name": "C-Suite Program", "item": "https://nouffzarie.com/c_suite_program.html"}, {"@type": "ListItem", "position": 3, "name": "Corporate Enquiry", "item": "https://nouffzarie.com/corporate_enquiry.html"}]}
+    </script>
+<!-- @section main -->
+      <!-- page title -->
+      <section class="page-head tinted enquiry-head" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="c_suite_program.html">C-Suite Program</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Corporate Enquiry
+              </li>
+            </ol>
+          </nav>
+          <div class="row g-4 align-items-end justify-content-between">
+            <div class="col-lg-7">
+              <p class="secName">For organizations</p>
+              <h1 class="heroTitle" id="page-heading">Ask for a <span class="main">quotation</span></h1>
+            </div>
+            <div class="col-lg-4">
+              <p class="heroDesc">Tell me about your organization and what you have in mind. Corporate programs, workshops, lectures and executive coaching are tailored to you and agreed in a separate written agreement. No payment is taken here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- corporate enquiry -->
+      <section class="contact interest py-6" id="enquiry" aria-labelledby="enquiry-heading">
+        <div class="container-fluid">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="form-panel bg-light-gray">
+                <!-- TODO(backend): action + CSRF. خطأ السيرفر: ضيف is-invalid على الحقل -->
+                <form action="/corporate-enquiry" method="POST" id="enquiryForm" data-validate novalidate>
+                  <h2 class="secTitle sm" id="enquiry-heading">Your organization</h2>
+                  <div class="row g-4">
+                    <div class="col-12">
+                      <label class="form-label" for="about">What is your enquiry about?</label>
+                      <!-- الاختيار بييجي جاهز من اللينك: corporate_enquiry.html?about=lecture -->
+                      <!-- TODO(backend): التصميم فيه أول اختيار بس. أكّد الباقي مع العميل -->
+                      <select class="form-select" id="about" name="about" data-summary-select>
+                        <option value="cla" data-name="C-Suite Leaders Assistance Program" selected>C-Suite Leaders Assistance Program</option>
+                        <option value="workshop" data-name="Course or workshop for your team">Course or workshop for your team</option>
+                        <option value="lecture" data-name="Lecture for your organization">Lecture for your organization</option>
+                        <option value="coaching" data-name="Executive coaching">Executive coaching</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="orgName">Organization name</label>
+                      <input class="form-control" id="orgName" name="organization" type="text" autocomplete="organization" aria-describedby="orgNameError" required />
+                      <p class="invalid-feedback" id="orgNameError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please enter your organization’s name.</span></p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="enquiryName">Full name</label>
+                      <input class="form-control" id="enquiryName" name="name" type="text" autocomplete="name" aria-describedby="enquiryNameError" required />
+                      <p class="invalid-feedback" id="enquiryNameError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please enter your full name.</span></p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="jobTitle">Job title <span class="optional">(optional)</span></label>
+                      <input class="form-control" id="jobTitle" name="job_title" type="text" autocomplete="organization-title" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="workEmail">Work email</label>
+                      <input class="form-control" id="workEmail" name="email" type="email" autocomplete="work email" inputmode="email" spellcheck="false" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="workEmailError" required />
+                      <p class="invalid-feedback" id="workEmailError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please enter a valid work email address.</span></p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="enquiryPhone">Phone number</label>
+                      <input class="form-control" id="enquiryPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9٠-٩ \(\)\-]{7,20}" aria-describedby="enquiryPhoneError" required />
+                      <p class="invalid-feedback" id="enquiryPhoneError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please enter a phone number.</span></p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="participants">Approximate number of participants <span class="optional">(optional)</span></label>
+                      <input class="form-control" id="participants" name="participants" type="text" inputmode="numeric" maxlength="20" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="enquiryText">Your enquiry</label>
+                      <textarea class="form-control tall" id="enquiryText" name="message" rows="5" aria-describedby="enquiryTextError" required></textarea>
+                      <p class="invalid-feedback" id="enquiryTextError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please tell me briefly what you are looking for.</span></p>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" id="enquiryAgree" name="agree" type="checkbox" value="1" aria-describedby="enquiryAgreeError" required />
+                        <label class="form-check-label" for="enquiryAgree">I agree that NZ Consciousness Consultancy may store these details to reply to my enquiry. See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Disclaimer</a>.</label>
+                        <p class="invalid-feedback" id="enquiryAgreeError"><svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg><span>Please agree so I can reply to your enquiry.</span></p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="btns-wrapper">
+                    <button class="main-btn" type="submit">Send Enquiry</button>
+                  </div>
+                </form>
+
+                <!-- TODO(backend): بعد تأكيد السيرفر بس: احذف الـ form وشيل hidden من هنا وحط الإيميل وموضوع الطلب -->
+                <div data-form-success hidden>
+                  <div class="alert-box success" role="status">
+                    <svg class="icon" aria-hidden="true"><use href="#i-done-circle" /></svg>
+                    <div>
+                      <p class="card-title">Thank you — your enquiry was sent.</p>
+                      <p>I will reply to <bdi>name@example.com</bdi> about “C-Suite Leaders Assistance Program”. This is an enquiry, not a booking: nothing is scheduled or charged until we agree the details in writing.</p>
+                    </div>
+                  </div>
+                  <div class="btns-wrapper d-flex flex-wrap gap-3">
+                    <a class="main-btn" href="c_suite_program.html">Back to the C-Suite Program</a>
+                    <a class="main-btn light" href="lectures.html">Lectures and workshops</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="col-lg-5" aria-label="Your enquiry">
+              <div class="booking-summary">
+                <svg class="icon enquiry-icon" aria-hidden="true"><use href="#i-building" /></svg>
+                <p class="secName">Your enquiry</p>
+                <h2 class="booking-title" data-summary-title="C-Suite Leaders Assistance Program" aria-live="polite">C-Suite Leaders Assistance Program</h2>
+                <dl class="summary-list">
+                  <div class="summary-row"><dt>Fees</dt><dd>Tailored proposal</dd></div>
+                  <div class="summary-row"><dt>Payment now</dt><dd>None</dd></div>
+                </dl>
+                <p class="summary-note">Looking for private one-to-one support for yourself? <a href="booking.html?service=individual">Book a private consultation</a>.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>

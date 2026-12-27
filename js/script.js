@@ -114,19 +114,19 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pageshow", update);
   }
 
-  /* ---------- Register interest ---------- */
-  const program = $("#program");
-  if (program) {
-    // register_interest.html?program=ethics
-    const wanted = new URLSearchParams(location.search).get("program");
-    const option = [...program.options].find((opt) => opt.value && opt.value === wanted);
+  /* ---------- Register interest / corporate enquiry ---------- */
+  // القايمة بتتحدد من اللينك باسم الحقل: ?program=ethics أو ?about=lecture، والملخص بيتغير معاها
+  const summarySelect = $("[data-summary-select]");
+  if (summarySelect) {
+    const wanted = new URLSearchParams(location.search).get(summarySelect.name);
+    const option = [...summarySelect.options].find((opt) => opt.value && opt.value === wanted);
     if (option) option.selected = true;
 
-    const title = $("[data-program-name]");
+    const title = $("[data-summary-title]");
     const update = () => {
-      title.textContent = program.selectedOptions[0].dataset.name || title.dataset.programName;
+      title.textContent = summarySelect.selectedOptions[0].dataset.name || title.dataset.summaryTitle;
     };
-    program.addEventListener("change", update);
+    summarySelect.addEventListener("change", update);
     window.addEventListener("pageshow", update);
     update();
   }

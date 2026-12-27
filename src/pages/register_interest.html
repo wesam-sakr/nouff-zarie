@@ -48,7 +48,7 @@ path: register_interest.html
                     <div class="col-12">
                       <label class="form-label" for="program">Program</label>
                       <!-- الاختيار بييجي جاهز من اللينك: register_interest.html?program=ethics -->
-                      <select class="form-select" id="program" name="program" aria-describedby="programError" required>
+                      <select class="form-select" id="program" name="program" data-summary-select aria-describedby="programError" required>
                         <option value="" selected>Choose a course, lecture or workshop</option>
                         <option value="true-self" data-name="Me and My True Self">Me and My True Self (workshop)</option>
                         <option value="ethics" data-name="Ethics and Virtues As We Don’t Know Them">Ethics and Virtues As We Don’t Know Them (course)</option>
@@ -116,13 +116,13 @@ path: register_interest.html
             <aside class="col-lg-5" aria-label="Your selection">
               <div class="booking-summary">
                 <p class="secName">Your selection</p>
-                <h2 class="booking-title" data-program-name="No program chosen yet" aria-live="polite">No program chosen yet</h2>
+                <h2 class="booking-title" data-summary-title="No program chosen yet" aria-live="polite">No program chosen yet</h2>
                 <dl class="summary-list">
                   <div class="summary-row"><dt>Dates</dt><dd>To be announced</dd></div>
                   <div class="summary-row"><dt>Fees</dt><dd>On request</dd></div>
                   <div class="summary-row"><dt>Payment now</dt><dd>None</dd></div>
                 </dl>
-                <p class="summary-note">Booking for a company or team? <a href="corporate_enquiry.html">Send a corporate enquiry</a>.</p>
+                <p class="summary-note">Booking for a company or team? <a href="corporate_enquiry.html?about=workshop">Send a corporate enquiry</a>.</p>
               </div>
             </aside>
           </div>
