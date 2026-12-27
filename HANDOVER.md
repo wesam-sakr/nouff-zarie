@@ -14,6 +14,8 @@
 | `consultation_fetal.html` | جاهزة |
 | `consultation_coaching.html` | جاهزة |
 | `sessions_package.html` | جاهزة |
+| `my_services.html` | جاهزة |
+| `session_preparation.html` | جاهزة (`#policy` = سياسة التأجيل والإلغاء) |
 | `booking*.html` (9 صفحات) | جاهزة. الترتيب تحت في «الحجز» |
 | باقي الصفحات | لسه. اللينكات مكتوبة بأسمائها النهائية، فهتدّي 404 لحد ما تتبني |
 
@@ -37,7 +39,7 @@
 ## الكروت (كل واحد loop في Blade)
 `stat-item` و `org-card` و `testimonial-card` و `offer-card`: الـ loop على الـ `col` كله.
 
-في صفحات الاستشارات: `service-card` و `package-item` و `price-card` و `other-card` بنفس الطريقة، و `info-item` و `check-list li` و `tr` بتتكرر مباشرة.
+في صفحات الاستشارات: `service-card` و `package-item` و `price-card` و `other-card` بنفس الطريقة، ومعاهم `num-card` و `offer-item` و `explore-card`، و `info-item` و `line-list li` و `check-list li` و `tr` بتتكرر مباشرة.
 
 - `card dark`: الكارت الغامق (الباقة المميزة).
 - الجداول: كل `td` لازم يبقى عليه `data-label` باسم العمود، لأن الجدول بيتحول كروت على الموبايل. القيمة دي بتتترجم مع النصوص.

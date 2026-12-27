@@ -2205,6 +2205,198 @@ footer {
   margin-top: 2.5rem;
 }
 
+/* ------------- services --------------- */
+/* نص وقايمة جنب بعض: المسافة بينهم 40px */
+.split-row {
+  --bs-gutter-x: 2.5rem;
+}
+
+.page-head.tinted {
+  padding-bottom: 2rem;
+  background: var(--lightMain);
+}
+
+.guidelines,
+.reasons {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.guidelines .page-img {
+  margin-block: 0 2rem;
+}
+
+.guidelines .list-title {
+  margin-bottom: 1rem;
+}
+
+.num-card {
+  --bs-card-bg: var(--white);
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  border: 1px solid var(--light);
+}
+
+.num-card .secName {
+  margin-bottom: 1rem;
+}
+
+.num-card .card-title {
+  margin-bottom: 1rem;
+}
+
+.num-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.num-top .icon {
+  color: var(--main);
+  font-size: 1.75rem;
+}
+
+.num-top .secName {
+  margin: 0;
+}
+
+.num-txt {
+  margin: 0;
+  color: var(--darkColor);
+  font-size: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  line-height: 1.5556;
+}
+
+.note-title {
+  margin-bottom: 1rem;
+  color: var(--darkColor);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* قايمة بخط فوق كل عنصر */
+.line-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line-list li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--light);
+  font-size: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  line-height: 1.5556;
+}
+
+.line-list.last li {
+  padding-block: 1.5rem;
+}
+
+.line-list.last li:last-child {
+  border-bottom: 1px solid var(--light);
+}
+
+.line-list .card-title {
+  margin-bottom: 0.5rem;
+}
+
+.line-list .secDesc {
+  max-width: none;
+}
+
+.policy .card-title {
+  margin-block: 2.5rem 1rem;
+}
+
+.policy .secDesc {
+  margin-bottom: 1rem;
+}
+
+.policy .secDesc.lg {
+  margin-bottom: 2rem;
+}
+
+.policy .secDesc a {
+  color: var(--main);
+  text-decoration: underline;
+}
+
+.same-day {
+  padding-top: 2.5rem;
+}
+
+.same-day-wrapper {
+  padding: clamp(1.5rem, 0.99rem + 2.092vw, 3.5rem);
+  border-radius: var(--border-radius);
+}
+
+.same-day .title {
+  margin-bottom: 1rem;
+}
+
+.info-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  border-radius: var(--border-radius);
+}
+
+.info-band .secDesc {
+  flex: 1 1 16rem;
+  color: var(--darkColor);
+}
+
+.techniques .check-list {
+  margin-block: 1.5rem;
+}
+
+.what-offer .row,
+.areas .row,
+.explore .row {
+  margin-top: calc(1.5rem - var(--bs-gutter-y));
+}
+
+.offer-item {
+  padding: var(--card-padding);
+}
+
+.offer-item .card-title {
+  margin-bottom: 1rem;
+}
+
+.offer-item.dark .card-title {
+  color: var(--white);
+}
+
+.offer-item.dark .secDesc {
+  color: var(--activeMain);
+}
+
+.believe-txt {
+  max-width: 41.25rem;
+}
+
+.believe-txt .secDesc {
+  margin-block: 1.5rem 2rem;
+}
+
+.explore-card {
+  --bs-card-bg: var(--white);
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+}
+
+.explore-card .card-title {
+  margin-bottom: 1rem;
+}
+
+.explore-card .arrow-btn {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
 /* =========================================================
    Responsive
    ========================================================= */
@@ -3281,6 +3473,110 @@ footer {
 
   .sent-box {
     padding-top: 6rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .same-day .main-btn,
+  .info-band .main-btn,
+  .techniques .main-btn,
+  .believe .main-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .page-head.tinted {
+    padding-bottom: 2.375rem;
+  }
+
+  .tinted .heroDesc {
+    margin-bottom: 0;
+  }
+
+  .services-head .page-img {
+    margin-top: 3.25rem;
+    aspect-ratio: 1640 / 703;
+  }
+
+  .guidelines {
+    padding-block: 5rem 6rem;
+  }
+
+  .guidelines .page-img {
+    margin-bottom: 6rem;
+    aspect-ratio: 1640 / 716;
+  }
+
+  .guidelines .list-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .num-top {
+    margin-bottom: 2rem;
+  }
+
+  .num-card .secName {
+    margin-bottom: 1.5rem;
+  }
+
+  .num-top .secName {
+    margin: 0;
+  }
+
+  .reasons {
+    padding-block: 2.9rem 6rem;
+  }
+
+  .info-band {
+    margin-top: 2.5rem;
+  }
+
+  .info-band .secDesc {
+    max-width: 45rem;
+  }
+
+  .info-band .main-btn,
+  .same-day .main-btn,
+  .techniques .main-btn,
+  .believe .main-btn {
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+  }
+
+  .same-day {
+    padding-top: 6rem;
+  }
+
+  .policy .secTitle {
+    max-width: 32.25rem;
+  }
+
+  .line-list li {
+    max-width: none;
+    padding-inline-end: min(10%, 6.75rem);
+  }
+
+  .line-list.last li {
+    padding-inline-end: 0;
+  }
+
+  .techniques .check-list {
+    margin-block: 2rem;
+  }
+
+  .what-offer .row,
+  .areas .row,
+  .explore .row {
+    margin-top: calc(3rem - var(--bs-gutter-y));
+  }
+
+  .what-offer .offer-item {
+    min-height: 13.5rem;
+  }
+
+  .explore-card {
+    min-height: 15.5rem;
   }
 }
 
