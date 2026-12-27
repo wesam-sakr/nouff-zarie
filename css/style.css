@@ -2809,6 +2809,11 @@ footer {
   margin-top: 1.5rem;
 }
 
+.form-select.is-invalid {
+  --bs-form-select-bg-icon: none;
+  border-color: var(--danger);
+}
+
 .form-panel .form-select {
   padding-inline-end: 3rem;
 }
@@ -2841,6 +2846,198 @@ footer {
 
 .alert-box.success[hidden] {
   display: none;
+}
+
+/* ------------- courses / lectures --------------- */
+.consult-hero .label-badge.sec {
+  border-color: var(--secLine);
+  background: var(--lightSec);
+  color: var(--secDark);
+}
+
+.course-hero .heroTitle {
+  margin-block: 1rem;
+}
+
+.course-hero .heroDesc {
+  max-width: 45rem;
+  margin-top: 1rem;
+}
+
+.course-hero .lead-txt {
+  margin-block: 1rem;
+  line-height: 1.3333;
+}
+
+.course-hero .btns-wrapper {
+  margin-top: 2rem;
+}
+
+.num-list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  line-height: 1.5556;
+}
+
+.num-list li {
+  display: flex;
+  padding-block: 1rem;
+  border-top: 1px solid var(--light);
+}
+
+.num-list .secName {
+  flex: 0 0 2.5rem;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.num-list.lg {
+  color: var(--darkColor);
+  font-size: clamp(1rem, 0.936rem + 0.261vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.num-list.lg li {
+  border-color: #b9dee8;
+}
+
+.gain-card {
+  padding: var(--card-padding);
+  color: var(--activeMain);
+}
+
+.gain-card .card-title {
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+
+.gain-card .check-list .icon {
+  color: var(--secLine);
+}
+
+.gain-card .check-list li:last-child {
+  padding-bottom: 0;
+}
+
+.speaker-img {
+  max-width: 23.5rem;
+  aspect-ratio: 375 / 468;
+}
+
+.details-list.sec {
+  margin-block: 2rem 1.5rem;
+}
+
+.details-list.sec > div {
+  border-color: var(--secLine);
+}
+
+.details-list.sec dd,
+.reg-list dd {
+  font-weight: 500;
+}
+
+.reg-card {
+  --bs-card-bg: var(--white);
+  padding: var(--card-padding);
+}
+
+.reg-card .card-title {
+  margin-bottom: 1.5rem;
+}
+
+.reg-list {
+  margin-bottom: 1rem;
+}
+
+.reg-list > div {
+  padding-block: 1rem;
+  border-top: 1px solid var(--light);
+}
+
+.reg-list dt {
+  color: var(--gray);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.reg-list dd {
+  margin: 0.25rem 0 0;
+  color: var(--darkColor);
+  line-height: 1.5;
+}
+
+.speaker-job {
+  margin-block: 1rem 1.25rem;
+  color: var(--main);
+  font-weight: 500;
+}
+
+.more-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.lecture-card .card-img-top {
+  aspect-ratio: 390 / 293;
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.lecture-card .card-body {
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+}
+
+.lecture-card .secName {
+  font-size: 0.75rem;
+  text-transform: none;
+}
+
+.lecture-card .card-title {
+  margin-block: 1rem;
+}
+
+/* الوصف الطويل بيقف عند 5 سطور عشان الكروت تفضل متساوية */
+.lecture-card .card-text {
+  display: -webkit-box;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.lectures .info-band {
+  margin-top: 2rem;
+}
+
+.interest .booking-summary {
+  padding: clamp(1.25rem, 0.932rem + 1.307vw, 2.5rem);
+  border-radius: var(--border-radius);
+}
+
+.interest form .btns-wrapper {
+  margin-top: 1.5rem;
+}
+
+.form-panel .btns-wrapper .main-btn {
+  min-height: 3.5rem;
+}
+
+.interest textarea.form-control {
+  min-height: 8.125rem;
+}
+
+.interest .booking-title {
+  margin-top: 1.5rem;
 }
 
 /* =========================================================
@@ -4169,6 +4366,107 @@ footer {
   .contact-form {
     width: 64%;
     padding-inline-start: 3rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .form-panel .btns-wrapper .main-btn,
+  .info-band .main-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .course-hero .row {
+    --bs-gutter-y: 0;
+  }
+
+  .course-hero .heroTitle {
+    margin-block: 1.5rem;
+  }
+
+  .lecture-hero .heroTitle {
+    font-size: clamp(3rem, 1.608rem + 2.826vw, 5rem);
+  }
+
+  .course-hero .btns-wrapper {
+    margin-top: 2.5rem;
+  }
+
+  .num-list {
+    margin-top: 2rem;
+  }
+
+  .num-list li {
+    padding-block: 1.5rem;
+  }
+
+  .num-list .secName {
+    flex-basis: 3.5rem;
+  }
+
+  .arch-img.speaker-img {
+    max-width: min(23.5rem, 85%);
+    margin-inline: 0;
+  }
+
+  .details-list.sec {
+    column-gap: 2.5rem;
+  }
+
+  .details-list.sec > div {
+    padding-block: 1.5rem;
+  }
+
+  .course-details .btns-wrapper {
+    margin-top: 2rem;
+  }
+
+  .who.text-center .title {
+    gap: 1.25rem;
+  }
+
+  .secTitle.xl.md {
+    max-width: 46rem;
+    font-size: clamp(2.75rem, 1.358rem + 2.826vw, 4.5rem);
+  }
+
+  .more-lectures .explore-card {
+    min-height: 13.5rem;
+  }
+
+  .reg-card .main-btn {
+    min-height: 3.5rem;
+  }
+
+  .lectures .info-band {
+    margin-top: 3rem;
+  }
+
+  .interest .form-panel {
+    padding: clamp(2rem, 0.608rem + 2.826vw, 3.5rem);
+  }
+
+  .interest .row {
+    --bs-gutter-y: 0;
+  }
+
+  .interest form > .row {
+    --bs-gutter-y: 1.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .course-hero .hero-txt {
+    width: 56.6%;
+  }
+
+  .course-hero .hero-side {
+    width: 43.4%;
+  }
+
+  .interest .container-fluid > .row {
+    --bs-gutter-x: 3.75rem;
   }
 }
 

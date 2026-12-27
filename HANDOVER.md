@@ -20,6 +20,9 @@
 | `what_is_aaflj.html` | جاهزة |
 | `testimonials.html` | جاهزة. الفيديو لسه: `data-video-src` فاضي |
 | `contact.html` | جاهزة |
+| `course_true_self.html` و `course_ethics.html` | جاهزين |
+| `lectures.html` و `lecture_*.html` (8) | جاهزة. الثمانية قالب واحد، فتبقى صفحة Blade واحدة |
+| `register_interest.html` | جاهزة |
 | `booking*.html` (9 صفحات) | جاهزة. الترتيب تحت في «الحجز» |
 | باقي الصفحات | لسه. اللينكات مكتوبة بأسمائها النهائية، فهتدّي 404 لحد ما تتبني |
 
@@ -37,13 +40,14 @@
 | `src/partials/footer.html` | الفوتر وفورم الاشتراك |
 | `src/partials/meditation.html` | سكشن التأمل المجاني بكل حالاته |
 | `src/partials/cta.html` | سكشن Begin today |
+| `src/partials/speaker.html` | سكشن Your speaker في المحاضرات |
 | `src/partials/preparing.html` | سكشن Preparing for your consultation |
 | `src/partials/sprite.html` | الأيقونات |
 
 ## الكروت (كل واحد loop في Blade)
 `stat-item` و `org-card` و `testimonial-card` و `offer-card`: الـ loop على الـ `col` كله.
 
-في صفحات الاستشارات: `service-card` و `package-item` و `price-card` و `other-card` بنفس الطريقة، ومعاهم `num-card` و `offer-item` و `explore-card` و `quote-card`، و `info-item` و `line-list li` و `check-list li` و `tr` بتتكرر مباشرة.
+في صفحات الاستشارات: `service-card` و `package-item` و `price-card` و `other-card` بنفس الطريقة، ومعاهم `num-card` و `offer-item` و `explore-card` و `quote-card` و `lecture-card`، و `info-item` و `line-list li` و `check-list li` و `tr` بتتكرر مباشرة.
 
 - `card dark`: الكارت الغامق (الباقة المميزة).
 - الجداول: كل `td` لازم يبقى عليه `data-label` باسم العمود، لأن الجدول بيتحول كروت على الموبايل. القيمة دي بتتترجم مع النصوص.
@@ -88,10 +92,11 @@
 ## Forms
 - التأمل والفوتر: `POST /meditations/subscribe`، الحقل `email`.
 - التواصل: `POST /contact`، الحقول `name` `email` `phone` `enquiry_type` `message` `agree`.
+- تسجيل الاهتمام: `POST /interest`، الحقول `program` `name` `email` `phone` `notes` `agree`. الفتح على برنامج معين: `register_interest.html?program=ethics`، والقيم هي `value` الـ `option`، واسم الملخص من `data-name`.
 - الـ action مبدئي. اختيارات `enquiry_type` محتاجة تأكيد من العميل: التصميم فيه أول اختيار بس.
 - خطأ السيرفر: `is-invalid` على الـ input، والرسالة اللي تحته بتظهر لوحدها.
 - الإرسال: `is-sending` على الـ form (الـ JS بيحطها).
-- النجاح: شيل `hidden` من `[data-form-success]`، وفي التأمل والتواصل احذف الـ form من الصفحة. الـ JS مابيظهرش نجاح من نفسه.
+- النجاح: شيل `hidden` من `[data-form-success]`، وفي التأمل والتواصل وتسجيل الاهتمام احذف الـ form من الصفحة. الـ JS مابيظهرش نجاح من نفسه.
 
 ## تفعيل العربي
 1. `<html lang="ar" dir="rtl">`

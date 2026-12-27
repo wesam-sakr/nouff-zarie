@@ -114,6 +114,23 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pageshow", update);
   }
 
+  /* ---------- Register interest ---------- */
+  const program = $("#program");
+  if (program) {
+    // register_interest.html?program=ethics
+    const wanted = new URLSearchParams(location.search).get("program");
+    const option = [...program.options].find((opt) => opt.value && opt.value === wanted);
+    if (option) option.selected = true;
+
+    const title = $("[data-program-name]");
+    const update = () => {
+      title.textContent = program.selectedOptions[0].dataset.name || title.dataset.programName;
+    };
+    program.addEventListener("change", update);
+    window.addEventListener("pageshow", update);
+    update();
+  }
+
   /* ---------- Navbar (mobile) ---------- */
   const navContent = $("#navbarContent");
   if (navContent) {
