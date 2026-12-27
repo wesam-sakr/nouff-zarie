@@ -45,7 +45,7 @@
 ## الملفات المشتركة
 | الملف | المحتوى |
 |---|---|
-| `src/partials/header.html` | الـ navbar. الصفحة الحالية من `nav:` في أول ملف الصفحة |
+| `src/partials/header.html` | الـ navbar. الصفحة الحالية من `nav:` في أول ملف الصفحة، ولينك الدروب داون بياخد `active` لوحده (وصفحات التفاصيل من `menu:`) |
 | `src/partials/footer.html` | الفوتر وفورم الاشتراك |
 | `src/partials/meditation.html` | سكشن التأمل المجاني بكل حالاته |
 | `src/partials/cta.html` | سكشن Begin today |

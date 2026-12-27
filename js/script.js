@@ -114,6 +114,12 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   }
 
+  // الميعاد: مفيش اختيار لتاريخ فات (والسيرفر لازم يتأكد كمان)
+  $$("[data-min-today]").forEach((field) => {
+    const now = new Date();
+    field.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  });
+
   // الدفع: بيانات الكارت مع اختيار الكارت بس
   const payMethods = $$('input[name="method"]');
   if (payMethods.length) {

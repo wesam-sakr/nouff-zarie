@@ -9,6 +9,7 @@
 //   <!--
 //   title: من نحن | هداف
 //   description: ...
+//   menu: lectures.html      ← لصفحات التفاصيل: لينك القسم اللي يتعلّم جوه الدروب داون
 //   nav: about                 ← اللينك اللي هياخد active في المنيو
 //   -->
 //   <!-- @section head -->  ... (اختياري: preload / سكريبت خاص بالصفحة)
@@ -79,6 +80,14 @@ const parsePage = (raw) => {
   return { meta, sections };
 };
 
+// اللينك اللي جوه الدروب داون: الصفحة نفسها، أو القسم بتاعها من menu: في أول ملف الصفحة
+const activeItem = (html, file, menu) =>
+  html.replace(/<a class="dropdown-item" href="([^"]+)">/g, (tag, href) =>
+    href === file || href === menu
+      ? `<a class="dropdown-item active" href="${href}" aria-current="${href === file ? "page" : "true"}">`
+      : tag
+  );
+
 const activeNav = (html, nav) =>
   // بيضيف active على الكلاسات الموجودة (nav-link)
   html.replace(/<(a|button)([^>]*?)\sdata-nav="([\w-]+)"([^>]*)>/g, (_, tag, before, key, after) => {
@@ -98,6 +107,7 @@ const build = () => {
     for (const [k, v] of Object.entries(sections)) ctx[k] = render(v, ctx);
     let html = render(layout, ctx);
     html = activeNav(html, meta.nav);
+    html = activeItem(html, basename(file), meta.menu);
     html = html.replace(/\n{3,}/g, "\n\n");
     writeFileSync(join(root, file), html);
   }

@@ -3910,6 +3910,9 @@ footer {
     white-space: normal;
   }
 
+  /* الموبايل: صفحات الخدمات بتعلّم على My Services لأن باقي لينكاتها مش ظاهرة */
+  .navbar .dropdown-item.active,
+  .navbar:not(:has(.more-menu .active)) .services-menu:has(.dropdown-btn.active) .dropdown-item,
   .navbar a.nav-link.active {
     color: var(--main);
   }
