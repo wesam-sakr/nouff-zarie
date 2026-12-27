@@ -1,0 +1,125 @@
+<!--
+title: Checkout | Nouff Zarie
+description: Enter your details and payment to complete your order.
+nav: books
+path: checkout.html
+cart: 1
+-->
+<!-- @section head -->
+<!-- صفحة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- checkout -->
+      <section class="shop booking" id="checkout" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="cart.html">Shopping Cart</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Checkout
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps shop-steps">
+            <p class="step-now">Step 2 of 3 · Checkout</p>
+            <ol aria-label="Order steps">
+              <!-- @include step name="1. Cart" -->
+              <!-- @include step name="2. Checkout" active="1" -->
+              <!-- @include step name="3. Confirmation" -->
+            </ol>
+          </div>
+          <div class="row g-3 align-items-end justify-content-between shop-head">
+            <div class="col-lg-7">
+              <p class="secName">Books</p>
+              <h1 class="heroTitle" id="page-heading">Checkout</h1>
+            </div>
+            <div class="col-lg-4">
+              <p class="heroDesc">Enter your details and payment to complete your order.</p>
+            </div>
+          </div>
+          <div class="row g-4 justify-content-between">
+            <div class="col-lg-7">
+              <!-- TODO(backend): action + CSRF. نجاح: redirect على order_confirmed. رفض البنك: شيل hidden من كل [data-declined]، وحطها على [data-pay-label]، و is-invalid على رقم الكارت مع رسالة: Your card was declined. Try another card or payment method. -->
+              <form class="booking-fields checkout-form" action="/orders/pay" method="POST" data-validate novalidate data-pay-modal="#payModal">
+                <div class="alert-box danger" role="alert" data-declined hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+                  <div>
+                    <p class="card-title">Your payment didn’t go through.</p>
+                    <p>Your bank declined the card and no money was taken. Check the card details or choose another payment method.</p>
+                  </div>
+                </div>
+                <fieldset>
+                  <legend class="booking-title">Customer information</legend>
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <label class="form-label" for="firstName">First name</label>
+                      <input class="form-control" id="firstName" name="first_name" type="text" autocomplete="given-name" aria-describedby="firstNameError" required />
+                      <p class="invalid-feedback" id="firstNameError">Please enter your first name.</p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="lastName">Last name</label>
+                      <input class="form-control" id="lastName" name="last_name" type="text" autocomplete="family-name" aria-describedby="lastNameError" required />
+                      <p class="invalid-feedback" id="lastNameError">Please enter your last name.</p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="email">Email address</label>
+                      <input class="form-control" id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="emailError" required />
+                      <p class="invalid-feedback" id="emailError">Please enter a valid email address.</p>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="phone">Phone number <span class="optional">(optional)</span></label>
+                      <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9٠-٩ \(\)\-]{7,20}" aria-describedby="phoneError" />
+                      <p class="invalid-feedback" id="phoneError">Please enter a valid phone number, or leave it empty.</p>
+                    </div>
+                  </div>
+                </fieldset>
+<!-- @include pay-methods legend="Payment" -->
+                <p class="pay-terms">By ordering you agree to the <a href="terms.html">Terms &amp; Disclaimer</a> and <a href="privacy.html">Privacy Policy</a>. Your ebook download link is emailed right after payment.</p>
+                <div class="btns-wrapper d-flex flex-wrap gap-3">
+                  <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label>Place Order &amp; Pay · 80 SAR</span><span data-declined hidden>Try again · 80 SAR</span></button>
+                  <a class="main-btn light" href="cart.html">Back to cart</a>
+                </div>
+              </form>
+            </div>
+            <aside class="col-lg-4" aria-label="Order summary">
+              <div class="order-summary bg-light-gray">
+                <img class="order-img" src="images/book-cover-lg.webp" alt="" width="476" height="764" loading="lazy" decoding="async" />
+                <h2 class="booking-title">Order summary</h2>
+                <dl>
+                  <div class="order-row">
+                    <dt>Bearers of One Heart × 1 <span class="optional">(80 SAR each)</span></dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                  <div class="order-row line">
+                    <dt>Subtotal</dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                  <div class="order-row line total">
+                    <dt>Total</dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                </dl>
+                <p class="order-note">Prices in SAR. Shown in your currency at payment when available.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <!-- بتظهر وقت إرسال الدفع بس. النتيجة بتيجي من السيرفر -->
+      <div class="modal fade pay-modal" id="payModal" tabindex="-1" aria-labelledby="payModalTitle" aria-describedby="payModalText" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content" role="status">
+            <span class="pay-spinner" aria-hidden="true"></span>
+            <h2 class="booking-title" id="payModalTitle">Confirming your payment…</h2>
+            <p id="payModalText">Your bank may ask you to verify this payment. Please keep this page open — it only takes a moment.</p>
+            <p class="pay-info"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secure payment · 80 SAR</p>
+          </div>
+        </div>
+      </div>

@@ -1,0 +1,125 @@
+<!--
+title: Order Confirmed | Nouff Zarie
+description: Your order is confirmed and your ebook is on its way.
+nav: books
+path: order_confirmed.html
+-->
+<!-- @section head -->
+<!-- صفحة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- order confirmed -->
+      <section class="shop booking" id="order" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="cart.html">Shopping Cart</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="checkout.html">Checkout</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Order Confirmation
+              </li>
+            </ol>
+          </nav>
+          <div class="booking-steps shop-steps">
+            <p class="step-now">Step 3 of 3 · Confirmation</p>
+            <ol aria-label="Order steps">
+              <!-- @include step name="1. Cart" -->
+              <!-- @include step name="2. Checkout" -->
+              <!-- @include step name="3. Confirmation" active="1" -->
+            </ol>
+          </div>
+          <div class="row g-3 align-items-end justify-content-between shop-head">
+            <div class="col-lg-7">
+              <p class="secName">Books</p>
+              <h1 class="heroTitle" id="page-heading">Thank you for your order</h1>
+            </div>
+            <div class="col-lg-4">
+              <p class="heroDesc">Your ebook is on its way to your inbox.</p>
+            </div>
+          </div>
+          <div class="row g-4 justify-content-between">
+            <div class="col-lg-7">
+              <div class="alert-box success">
+                <svg class="icon" aria-hidden="true"><use href="#i-done-circle" /></svg>
+                <div>
+                  <h2 class="card-title">Payment received · Order confirmed</h2>
+                  <p>Order <bdi>NZ-O-10482</bdi> · Paid with mada <bdi>•••• 4242</bdi></p>
+                </div>
+              </div>
+              <!-- TODO(backend): لينك الـ PDF ولينك الإيصال -->
+              <div class="btns-wrapper d-flex flex-wrap gap-3">
+                <a class="main-btn" href="#" data-ebook>Download Ebook (PDF)</a>
+                <a class="main-btn light" href="#" data-receipt>Download Receipt</a>
+              </div>
+              <h2 class="booking-title next-title">What happens next</h2>
+              <ol class="next-list">
+                <li>
+                  <span class="next-num" aria-hidden="true">01</span>
+                  <div>
+                    <h3 class="card-title">Receipt by email</h3>
+                    <p>Your receipt and order summary are sent to <bdi>sarah.ahmed@mail.com</bdi>.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="next-num" aria-hidden="true">02</span>
+                  <div>
+                    <h3 class="card-title">Your download</h3>
+                    <p>A secure link to the Bearers of One Heart PDF arrives in the same email.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="next-num" aria-hidden="true">03</span>
+                  <div>
+                    <h3 class="card-title">Keep your link</h3>
+                    <p>You can download the file again from the link in your email.</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="btns-wrapper d-flex flex-wrap gap-3">
+                <a class="main-btn" href="books.html">Continue Shopping</a>
+                <a class="main-btn light" href="index.html">Return Home</a>
+              </div>
+            </div>
+            <aside class="col-lg-4" aria-label="Order details">
+              <div class="order-number">
+                <p>Order number</p>
+                <p class="booking-title"><bdi>NZ-O-10482</bdi></p>
+                <p>16 December 2026</p>
+              </div>
+              <div class="order-summary bg-light-gray">
+                <img class="order-img" src="images/book-cover-lg.webp" alt="" width="476" height="764" loading="lazy" decoding="async" />
+                <h2 class="booking-title">Order summary</h2>
+                <dl>
+                  <div class="order-row">
+                    <dt>Bearers of One Heart × 1 <span class="optional">(Ebook)</span></dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                  <div class="order-row line">
+                    <dt>Subtotal</dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                  <div class="order-row">
+                    <dt>Delivery</dt>
+                    <dd>None — digital</dd>
+                  </div>
+                  <div class="order-row line total">
+                    <dt>Total</dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                </dl>
+                <p class="order-note">Paid in SAR.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>

@@ -26,7 +26,14 @@
 | `c_suite_program.html` | جاهزة |
 | `corporate_enquiry.html` | جاهزة |
 | `booking*.html` (9 صفحات) | جاهزة. الترتيب تحت في «الحجز» |
-| باقي الصفحات | لسه. اللينكات مكتوبة بأسمائها النهائية، فهتدّي 404 لحد ما تتبني |
+| `books.html` و `book.html` | جاهزين، ومعاهم حالة «قريبًا» |
+| `cart.html` و `checkout.html` و `order_confirmed.html` | جاهزين |
+| `art_shop.html` | جاهزة (المتجر لسه مافتحش) |
+| `articles.html` و `article_*.html` (5) | جاهزين. الخمسة قالب واحد |
+| `meditations.html` | جاهزة |
+| `terms.html` و `privacy.html` | جاهزين. القايمة الجانبية بتتعلّم لوحدها مع السكرول |
+| `404.html` | جاهزة. لازم ترجع status 404، واللينكات تبقى مطلقة |
+| `aaflj_questionnaire.html` | مالهاش تصميم. اللينك في `booking_confirmation.html` |
 
 ## الأسلوب
 - الـ layout كله Bootstrap: `container-fluid` و `row` و `col-*` والـ utilities. `css/style.css` للشكل بس.
@@ -84,6 +91,22 @@
 | `booking_payment` | `method` |
 
 الصفحات دي `noindex` ما عدا `booking.html`، فـ SEO في Lighthouse بيقل فيها وده مقصود.
+
+## الكتب والشراء
+`book` ← `cart` ← `checkout` ← `order_confirmed`
+
+- `cart: 1` في أول ملف الصفحة بيظهر أيقونة السلة في الهيدر. العدد في `cart-count` والـ `aria-label`.
+- `/orders/pay`: الحقول `first_name` `last_name` `email` `phone` `method`. بيانات الكارت من غير `name` زي الحجز (`src/partials/pay-methods.html` مشترك بينهم).
+- السعر لازم يتحسب من السيرفر.
+
+| الحالة | تتفعّل إزاي |
+|---|---|
+| الكتاب لسه مانزلش | في `books` و `book`: اخفي `[data-available]` وشيل `hidden` من `[data-coming]` |
+| بلّغني لما ينزل | `POST /books/notify`، الحقول `book` `email` `agree`. النجاح: احذف الـ form وشيل `hidden` من `[data-form-success]` |
+| السلة فاضية | اخفي `[data-cart-items]` وشيل `hidden` من كل `[data-cart-empty]` |
+| الدفع اترفض | زي الحجز: `[data-declined]` و `[data-pay-label]` |
+
+الـ forms اللي الـ action بتاعها لسه `.html` الـ JS بيفتح الصفحة على طول للمعاينة. أول ما يتحط route حقيقي بتتبعت عادي.
 
 ## لو المحتوى اتغير
 الصفحات متجربة بنصوص أطول وأقصر، وكلمة طويلة، وصور ناقصة، و 1 و 2 و 7 عناصر في كل صف، وعربي، على 7 مقاسات.

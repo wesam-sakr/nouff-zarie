@@ -1,0 +1,39 @@
+<!--
+title: Page not found | Nouff Zarie
+description: The page you are looking for does not exist or has been moved.
+nav: 
+path: 404.html
+-->
+<!-- @section head -->
+<meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- 404 -->
+      <!-- TODO(backend): الصفحة دي لازم ترجع status 404، واللينكات والملفات فيها تبقى مطلقة (asset / route) عشان تشتغل من أي مسار -->
+      <section class="not-found" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <div class="row gy-5 align-items-center justify-content-between">
+            <div class="col-lg-8">
+              <p class="secName">Error 404</p>
+              <h1 class="heroTitle" id="page-heading">This page has moved on</h1>
+              <p class="secDesc lg">The page you’re looking for doesn’t exist or has been moved. Let’s guide you back to where you need to be.</p>
+              <div class="btns-wrapper d-flex flex-wrap gap-3">
+                <a class="main-btn" href="index.html">Return Home</a>
+                <a class="main-btn light" href="my_services.html">Explore My Services</a>
+                <a class="main-btn light" href="contact.html">Contact Me</a>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <nav class="popular bg-light-gray" aria-labelledby="popular-title">
+                <h2 id="popular-title">Popular pages</h2>
+                <ul>
+                  <li><a href="about_me.html">About Me<svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+                  <li><a href="consultations.html">Consultations<svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+                  <li><a href="c_suite_program.html">C-Suite Leaders Assistance Program<svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+                  <li><a href="books.html">Books<svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+                  <li><a href="articles.html">Articles<svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>

@@ -3210,6 +3210,654 @@ footer {
   min-height: 9.625rem;
 }
 
+/* ------------- shop --------------- */
+.cart-btn {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: auto;
+  color: var(--darkColor);
+  font-size: 1.25rem;
+}
+
+.cart-count {
+  position: absolute;
+  top: 0.125rem;
+  inset-inline-end: 0;
+  min-width: 1.125rem;
+  padding-inline: 0.25rem;
+  border-radius: 1rem;
+  background: var(--main);
+  color: var(--white);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+.books,
+.shop {
+  padding-bottom: clamp(2.5rem, 1.608rem + 3.66vw, 6rem);
+}
+
+.heroTitle.sm {
+  font-size: clamp(2.5rem, 1.863rem + 2.614vw, 5rem);
+}
+
+.quote-title.main {
+  color: var(--main);
+}
+
+.book-txt .heroTitle {
+  margin-block: 1rem 0.5rem;
+}
+
+.book-txt .label-badge.sec {
+  display: inline-block;
+  border-color: var(--secLine);
+  background: var(--lightSec);
+  color: var(--secDark);
+}
+
+.book-txt .label-badge[hidden] {
+  display: none;
+}
+
+.book-author {
+  margin-block: 0.75rem 1.25rem;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.book-price {
+  margin-block: 1.5rem 2rem;
+  color: var(--main);
+  font-size: clamp(1.25rem, 1.186rem + 0.261vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.333;
+}
+
+.book-cover.lg {
+  border-radius: 1.25rem;
+}
+
+.buy-box {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  border: 1px solid var(--light);
+  border-radius: var(--border-radius);
+}
+
+.buy-box .booking-title {
+  margin-bottom: 1.5rem;
+  color: var(--main);
+}
+
+.notify-box {
+  max-width: 52.5rem;
+  margin-top: 2rem;
+}
+
+.notify-box .secDesc {
+  margin-block: 1.25rem 1.5rem;
+}
+
+.notify-box .booking-title {
+  margin-bottom: 0.5rem;
+}
+
+.notify-field {
+  max-width: 45.75rem;
+  margin-block: 1.25rem;
+}
+
+.author-img {
+  aspect-ratio: 1;
+  object-position: top;
+}
+
+.book-info dl {
+  margin-top: 0.5rem;
+}
+
+.book-info dt,
+.order-number p:first-child {
+  color: var(--gray);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.book-info dd {
+  margin: 0.5rem 0 0;
+  color: var(--darkColor);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* حالة فاضية */
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(3rem, 1.98rem + 4.183vw, 7rem);
+  text-align: center;
+}
+
+.empty-box[hidden] {
+  display: none;
+}
+
+.empty-box > .icon {
+  margin-bottom: 1.5rem;
+  color: #876d3e;
+  font-size: 2.5rem;
+}
+
+.empty-box .secTitle {
+  max-width: 28rem;
+}
+
+.empty-box p {
+  max-width: 70rem;
+  margin-block: 1rem 2rem;
+  font-size: clamp(1rem, 0.936rem + 0.261vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.empty-box.boxed {
+  max-width: 57.5rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 1.863rem + 2.614vw, 5rem) clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  border-radius: var(--border-radius);
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 2rem;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--main);
+  font-size: 2rem;
+}
+
+.first-look > .container-fluid > .secDesc {
+  margin-block: 1rem 2rem;
+}
+
+.look-txt .booking-title {
+  margin-block: 1rem;
+}
+
+.look-txt .secDesc {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+/* cart */
+.shop {
+  padding-top: 1.5rem;
+}
+
+.shop-head {
+  margin-bottom: 1.25rem;
+}
+
+.shop-head .secName {
+  display: none;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 1rem;
+  border: 1px solid var(--light);
+  border-radius: 1.5rem;
+}
+
+.cart-item + .cart-item {
+  margin-top: 1rem;
+}
+
+.cart-item > img {
+  grid-row: 1 / 4;
+  width: 5rem;
+  aspect-ratio: 120 / 192;
+  border: 1px solid var(--light);
+  border-radius: 0.875rem;
+  object-fit: contain;
+}
+
+.cart-txt p {
+  margin: 0;
+  color: var(--gray);
+  line-height: 1.625;
+}
+
+.cart-price {
+  margin: 0;
+  color: var(--darkColor);
+  font-weight: 500;
+}
+
+.cart-price,
+.cart-remove {
+  grid-column: 2;
+}
+
+.cart-remove {
+  align-self: end;
+}
+
+.cart-remove button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gray);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cart-remove button:hover {
+  color: var(--dangerText);
+}
+
+.cart-remove .icon {
+  font-size: 1rem;
+}
+
+.order-summary {
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  border-radius: var(--border-radius);
+  overflow-wrap: anywhere;
+}
+
+.order-img {
+  display: block;
+  width: 100%;
+  height: 12.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 1rem;
+  background: #fdfdfd;
+  object-fit: contain;
+}
+
+.order-summary dl {
+  margin: 1.5rem 0 1rem;
+}
+
+.order-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.order-row.line {
+  padding-top: 1rem;
+  border-top: 1px solid var(--light);
+}
+
+.order-row dt {
+  font-weight: 400;
+}
+
+.order-row dd {
+  margin: 0;
+  margin-inline-start: auto;
+  color: var(--darkColor);
+  font-weight: 500;
+}
+
+.order-row.total {
+  padding-bottom: 0;
+  font-size: 1.5rem;
+  line-height: 1.333;
+}
+
+.order-row.total dt {
+  color: var(--darkColor);
+  font-weight: 600;
+}
+
+.order-row.total dd {
+  color: var(--main);
+  font-weight: 600;
+}
+
+.order-note {
+  margin: 0;
+  color: var(--gray);
+  font-size: 0.875rem;
+}
+
+.order-note + .d-grid {
+  margin-top: 1.875rem;
+}
+
+.order-number {
+  margin-bottom: 1.5rem;
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+  border: 1px solid var(--light);
+  border-radius: var(--border-radius);
+}
+
+.order-number p {
+  margin: 0;
+  color: var(--gray);
+}
+
+.order-number .booking-title {
+  margin-block: 0.5rem;
+  color: var(--darkColor);
+}
+
+.shop .alert-box + .btns-wrapper {
+  margin-top: 2rem;
+}
+
+/* ------------- art shop / articles / meditations / legal / 404 --------------- */
+.empty-box.lined {
+  margin-top: 0;
+  margin-bottom: clamp(0.5rem, -1.03rem + 6.275vw, 6rem);
+  padding-block: clamp(2.5rem, 2.118rem + 1.569vw, 4rem);
+  border-block: 1px solid var(--light);
+}
+
+.articles {
+  padding-bottom: clamp(1rem, 0.363rem + 2.614vw, 3.5rem);
+}
+
+.latest-article {
+  position: relative;
+  margin-bottom: clamp(2rem, 1.235rem + 3.137vw, 5rem);
+}
+
+.latest-article img {
+  display: block;
+  width: 100%;
+  border-radius: var(--border-radius);
+  background: var(--activeMain);
+}
+
+.article-date {
+  margin: 0;
+  color: var(--secDark);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.latest-article .secTitle {
+  margin-block: 1rem 1.5rem;
+}
+
+.article-card {
+  gap: 1.5rem;
+  padding: var(--card-padding);
+}
+
+.article-card .booking-title {
+  min-width: 0;
+}
+
+.article-card .arrow-btn {
+  width: 3rem;
+  height: 3rem;
+}
+
+.article-head {
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.article-head .secName {
+  margin-bottom: 1rem;
+}
+
+.article-head .heroTitle {
+  max-width: 73rem;
+  text-wrap: balance;
+  margin-inline: auto;
+}
+
+.article-by {
+  margin-block: 1rem 0;
+  color: var(--gray);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.article-img {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  aspect-ratio: 350 / 220;
+  border-radius: var(--border-radius);
+  background: var(--activeMain);
+  object-fit: cover;
+}
+
+.article-txt {
+  max-width: 45rem;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 0.98rem + 4.183vw, 6rem) clamp(2.5rem, 1.735rem + 3.137vw, 6rem);
+  font-size: clamp(1rem, 0.936rem + 0.261vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.article-txt p {
+  margin-bottom: 1.5rem;
+}
+
+.article-txt .text-link {
+  margin-top: 1.5rem;
+}
+
+.related-row {
+  margin-top: 0;
+}
+
+.related-card {
+  --bs-card-bg: var(--white);
+  gap: 1rem;
+  padding: clamp(1.25rem, 1.059rem + 0.784vw, 2rem);
+}
+
+.recording,
+.planned {
+  padding-bottom: clamp(2.5rem, 1.608rem + 3.66vw, 6rem);
+}
+
+.planned .row {
+  margin-top: 0;
+}
+
+.planned .secName {
+  margin: 0;
+}
+
+/* terms / privacy */
+.page-head .label-badge.sec {
+  margin: 1rem 0 0;
+  border-color: var(--secLine);
+  background: var(--lightSec);
+  color: var(--secDark);
+}
+
+.toc-title {
+  margin-bottom: 1rem;
+  color: var(--darkColor);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.toc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--light);
+  border-radius: 1.5rem;
+  background: var(--white);
+  color: var(--darkColor);
+  font-weight: 500;
+}
+
+.toc-btn .icon {
+  transition: transform var(--transition);
+}
+
+.toc-btn:not(.collapsed) .icon {
+  transform: rotate(180deg);
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-inline-start: 1px solid var(--light);
+  color: var(--gray);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+}
+
+.toc a:hover,
+.toc a[aria-current] {
+  border-color: var(--main);
+  color: var(--main);
+}
+
+.legal-txt > section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--light);
+  scroll-margin-top: 1rem;
+}
+
+.legal-txt > section:first-child {
+  padding-top: 0;
+  border: 0;
+}
+
+.legal-txt .secName {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.legal-txt section .secTitle {
+  margin-bottom: 1.25rem;
+}
+
+.legal-txt :is(p:not(.secName), li) {
+  font-size: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  line-height: 1.5556;
+}
+
+.legal-txt section > :last-child {
+  margin-bottom: 0;
+}
+
+.legal-txt ul {
+  margin-bottom: 1rem;
+  padding-inline-start: 1.5rem;
+  list-style: disc;
+}
+
+.legal-txt li {
+  margin-bottom: 0.5rem;
+}
+
+.legal-txt section a {
+  color: var(--main);
+  text-decoration: underline;
+}
+
+.legal-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: 2rem;
+  padding: var(--card-padding);
+  border: 1px solid var(--light);
+  border-radius: var(--border-radius);
+}
+
+.legal-help .main-btn {
+  gap: 0.5rem;
+}
+
+/* 404 */
+.not-found {
+  padding-block: clamp(3rem, 0.069rem + 12.026vw, 11.5rem);
+}
+
+.not-found .secDesc {
+  max-width: none;
+  margin-block: 1rem 0;
+}
+
+.not-found .secName {
+  margin-bottom: 1.5rem;
+}
+
+.popular {
+  padding: var(--card-padding);
+  border-radius: var(--border-radius);
+}
+
+.popular h2 {
+  margin-bottom: 1rem;
+  color: var(--gray);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.333;
+}
+
+.popular a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--light);
+  color: var(--darkColor);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.popular a:hover,
+.popular .icon {
+  color: var(--main);
+}
+
 /* =========================================================
    Responsive
    ========================================================= */
@@ -4658,6 +5306,15 @@ footer {
   }
 
   .book-cover {
+    max-width: 22.5625rem;
+  }
+
+  .arch-img.author-img {
+    max-width: 29.25rem;
+    margin-inline: 0;
+  }
+
+  .checkout-form .pay-terms {
     max-width: none;
   }
 
@@ -4681,6 +5338,171 @@ footer {
 
   .book-txt {
     padding-inline-start: 3rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .buy-box .main-btn,
+  .notify-box .main-btn,
+  .empty-box .main-btn,
+  .look-txt .main-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .shop {
+    padding-top: 3.5rem;
+  }
+
+  .shop-head {
+    margin-bottom: 5.25rem;
+  }
+
+  .shop-head .secName {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .shop-steps {
+    margin-bottom: 2.5rem;
+  }
+
+  .shop .main-btn,
+  .buy-box .main-btn,
+  .book-txt .main-btn,
+  .empty-box .main-btn,
+  .look-txt .main-btn {
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+  }
+
+  .book-cover.lg {
+    max-width: 30rem;
+  }
+
+  .cart-list {
+    border-bottom: 1px solid var(--light);
+  }
+
+  .cart-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem 1.5rem;
+    padding: 2rem 0;
+    border: 0;
+    border-top: 1px solid var(--light);
+    border-radius: 0;
+  }
+
+  .cart-item + .cart-item {
+    margin: 0;
+  }
+
+  .cart-item > img {
+    grid-row: 1 / 3;
+    width: 7.5rem;
+  }
+
+  .cart-price {
+    grid-column: 3;
+  }
+
+  .cart-remove {
+    grid-column: 2 / 4;
+    justify-self: end;
+  }
+
+  .checkout-form {
+    gap: 3rem;
+  }
+
+  .checkout-form .card-panel {
+    margin-top: -1.5rem;
+  }
+
+  .first-look > .container-fluid > .secDesc {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cart-btn {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-inline: 0 1rem;
+    border: 1px solid var(--light);
+    border-radius: 50%;
+  }
+
+  .cart-btn:hover {
+    background: var(--lightMain);
+    color: var(--main);
+  }
+
+  .book-hero .book-txt {
+    padding-inline-start: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .legal-help .main-btn {
+    width: 100%;
+  }
+
+  .legal-help > div {
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .latest-article > .col-lg-4 {
+    padding-inline-start: clamp(1.5rem, 3vw, 4.25rem);
+  }
+
+  .article-card {
+    min-height: 13.5rem;
+  }
+
+  .article-head {
+    padding-top: 3.5rem;
+  }
+
+  .article-head .secName {
+    margin-bottom: 1.5rem;
+  }
+
+  .article-by {
+    margin-top: 1.5rem;
+  }
+
+  .article-img {
+    margin-top: 4rem;
+    aspect-ratio: 1640 / 703;
+  }
+
+  .related-row,
+  .planned .row {
+    margin-top: calc(2.5rem - var(--bs-gutter-y));
+  }
+
+  .toc {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+
+  .legal-txt {
+    padding-inline-start: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  .legal-txt > section {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .legal-help .main-btn {
+    min-height: 3.5rem;
+    padding-inline: 2rem;
   }
 }
 

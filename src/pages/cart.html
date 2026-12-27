@@ -1,0 +1,110 @@
+<!--
+title: Shopping Cart | Nouff Zarie
+description: Review your selected books before continuing to checkout.
+nav: books
+path: cart.html
+cart: 1
+-->
+<!-- @section head -->
+<!-- صفحة خاصة بالعميل، فمش محتاجة تظهر في البحث -->
+    <meta name="robots" content="noindex" />
+<!-- @section main -->
+      <!-- cart -->
+      <section class="shop" id="cart" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                Shopping Cart
+              </li>
+            </ol>
+          </nav>
+          <div class="row g-3 align-items-end justify-content-between shop-head">
+            <div class="col-lg-7">
+              <p class="secName">Books</p>
+              <h1 class="heroTitle" id="page-heading">Your shopping cart</h1>
+            </div>
+            <div class="col-lg-4">
+              <p class="heroDesc">Review your selected books before continuing to checkout.</p>
+            </div>
+          </div>
+
+          <!-- TODO(backend): لو السلة فاضية اخفي [data-cart-items] وشيل hidden من كل [data-cart-empty] -->
+          <div class="row g-4 justify-content-between" data-cart-items>
+            <div class="col-lg-7">
+              <ul class="cart-list">
+                <li class="cart-item">
+                  <img src="images/book-cover-lg.webp" alt="" width="476" height="764" />
+                  <div class="cart-txt">
+                    <h2 class="card-title mb-0"><a href="book.html">Bearers of One Heart</a></h2>
+                    <p>Nouff Zarie · Digital · 80 SAR</p>
+                  </div>
+                  <p class="cart-price">80 SAR</p>
+                  <!-- TODO(backend): action الحذف + CSRF -->
+                  <form class="cart-remove" action="/cart/remove" method="POST">
+                    <input type="hidden" name="book" value="bearers-of-one-heart" />
+                    <button type="submit" aria-label="Remove Bearers of One Heart"><svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>Remove</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+            <aside class="col-lg-4" aria-label="Order summary">
+              <div class="order-summary bg-light-gray">
+                <h2 class="booking-title">Order summary</h2>
+                <dl>
+                  <div class="order-row">
+                    <dt>Bearers of One Heart × 1 <span class="optional">(80 SAR each)</span></dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                  <div class="order-row line">
+                    <dt>Subtotal</dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                  <div class="order-row line total">
+                    <dt>Total</dt>
+                    <dd>80 SAR</dd>
+                  </div>
+                </dl>
+                <p class="order-note">Prices in SAR.</p>
+                <div class="d-grid gap-3">
+                  <a class="main-btn" href="checkout.html">Proceed to Checkout</a>
+                  <a class="main-btn light" href="books.html">Continue Shopping</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="empty-box boxed bg-light-main" data-cart-empty hidden>
+            <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg></span>
+            <h2 class="secTitle sm">Your cart is empty</h2>
+            <p>Explore the book collection and find something to accompany your journey of reflection and discovery.</p>
+            <a class="main-btn" href="books.html">Explore Books</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- you might also like: مع السلة الفاضية بس -->
+      <section class="first-look py-6" id="also-like" aria-labelledby="like-heading" data-cart-empty hidden>
+        <div class="container-fluid">
+          <div class="title">
+            <p class="secName">You might also like</p>
+            <h2 class="secTitle sm" id="like-heading">Something to accompany your journey</h2>
+          </div>
+          <p class="secDesc">While your cart is empty, take a look at Nouff’s new book.</p>
+          <div class="row gy-4 align-items-center">
+            <div class="col-lg-3">
+              <img class="book-cover" src="images/book-cover.webp" alt="Cover of Bearers of One Heart by Nouff Zarie" width="357" height="536" loading="lazy" decoding="async" />
+            </div>
+            <div class="col-lg-9 look-txt">
+              <p class="secName">New book</p>
+              <h3 class="booking-title">Bearers of One Heart</h3>
+              <p class="secDesc">Compassionate leadership for a world in transformation. Nouff Zarie’s book on leading with awareness, compassion and virtue.</p>
+              <a class="main-btn outline" href="book.html">View the book</a>
+            </div>
+          </div>
+        </div>
+      </section>

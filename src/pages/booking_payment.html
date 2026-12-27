@@ -58,57 +58,7 @@ path: booking_payment.html
                     <p>Your bank declined the card, so no money was taken and your appointment is still held for 15 minutes. Check the card details or choose another payment method.</p>
                   </div>
                 </div>
-                <fieldset>
-                  <legend class="booking-title">Payment method</legend>
-                  <div class="vstack gap-3">
-                    <label class="choice-card method">
-                      <input class="form-check-input" type="radio" name="method" value="card" checked />
-                      <svg class="icon" aria-hidden="true"><use href="#i-card" /></svg>
-                      <span class="method-txt">
-                        <span class="choice-title">Card or mada</span>
-                        <span class="choice-txt">Visa, Mastercard or mada debit card</span>
-                      </span>
-                      <span class="method-tags" aria-hidden="true"><span>VISA</span><span>Mastercard</span><span>mada</span></span>
-                    </label>
-                    <label class="choice-card method">
-                      <input class="form-check-input" type="radio" name="method" value="apple_pay" />
-                      <svg class="icon" aria-hidden="true"><use href="#i-device" /></svg>
-                      <span class="method-txt">
-                        <span class="choice-title">Apple Pay</span>
-                        <span class="choice-txt">Pay with Face ID or Touch ID</span>
-                      </span>
-                      <span class="method-tags" aria-hidden="true"><span>Apple Pay</span></span>
-                    </label>
-                  </div>
-                </fieldset>
-                <!-- TODO(backend): بيانات الكارت ماتعديش على السيرفر بتاعنا. استبدل الحقول دي بحقول بوابة الدفع،
-                     وعشان كده هي من غير name، فمش بتتبعت مع الـ form -->
-                <fieldset class="card-panel" data-panel="card">
-                  <legend class="visually-hidden">Card details</legend>
-                  <div class="row g-4">
-                    <div class="col-12">
-                      <label class="form-label" for="cardName">Name on card</label>
-                      <input class="form-control" id="cardName" type="text" autocomplete="cc-name" aria-describedby="cardNameError" required />
-                      <p class="invalid-feedback" id="cardNameError">Enter the name on your card</p>
-                    </div>
-                    <div class="col-12">
-                      <label class="form-label" for="cardNumber">Card number</label>
-                      <input class="form-control" id="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" pattern="[0-9٠-٩ ]{12,23}" aria-describedby="cardNumberError" required />
-                      <p class="invalid-feedback" id="cardNumberError">Check the card number and try again</p>
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label" for="cardExpiry">Expiry date</label>
-                      <input class="form-control" id="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" pattern="[0-9٠-٩]{2} ?/? ?[0-9٠-٩]{2}" aria-describedby="cardExpiryError" required />
-                      <p class="invalid-feedback" id="cardExpiryError">Enter the date as MM / YY</p>
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label" for="cardCvc">Security code <span class="d-none d-sm-inline">(CVC)</span></label>
-                      <input class="form-control" id="cardCvc" type="password" inputmode="numeric" autocomplete="cc-csc" pattern="[0-9٠-٩]{3,4}" aria-describedby="cardCvcError" required />
-                      <p class="invalid-feedback" id="cardCvcError">Enter the 3 or 4 digit code</p>
-                    </div>
-                  </div>
-                  <p class="secure-note"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secured by our licensed Saudi payment gateway. Card details are encrypted and never stored on this website.</p>
-                </fieldset>
+<!-- @include pay-methods -->
                 <p class="pay-terms">By paying you agree to the <a href="terms.html">Terms &amp; Disclaimer</a> and the <a href="session_preparation.html#policy">rescheduling and cancellation policy</a>: please give at least 48 hours’ notice to reschedule, and same-day cancellations or missed sessions are not refundable.</p>
                 <div class="btns-wrapper d-flex flex-wrap gap-3">
                   <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label>Pay 730 SAR</span><span data-declined hidden>Try again · 730 SAR</span></button>

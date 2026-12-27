@@ -12,6 +12,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return ok;
   };
 
+  // معاينة من غير سيرفر: لو الـ action لسه صفحة html بنفتحها على طول. أول ما يتبدل بـ route حقيقي الجزء ده بيقف لوحده
+  document.addEventListener("submit", (e) => {
+    const action = e.submitter?.getAttribute("formaction") || e.target.getAttribute("action") || "";
+    if (e.defaultPrevented || !/\.html$/.test(action)) return;
+    e.preventDefault();
+    location.href = action;
+  });
+
   $$("form[data-validate]").forEach((form) => {
     const fields = $$("input, select, textarea", form);
     form.addEventListener("submit", (e) => {
@@ -129,6 +137,30 @@ document.addEventListener("DOMContentLoaded", () => {
     summarySelect.addEventListener("change", update);
     window.addEventListener("pageshow", update);
     update();
+  }
+
+  /* ---------- On this page (terms / privacy) ---------- */
+  const toc = $("[data-toc]");
+  if (toc) {
+    const links = $$("a", toc);
+    const setActive = (id) =>
+      links.forEach((link) => {
+        if (link.hash === `#${id}`) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    // القسم اللي فوق في الشاشة هو اللي بيتعلّم في القايمة
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+      { rootMargin: "-15% 0px -75% 0px" }
+    );
+    links.forEach((link) => observer.observe($(link.hash)));
+    setActive(links[0].hash.slice(1));
+
+    // الموبايل: القايمة بتتقفل بعد الاختيار
+    toc.addEventListener("click", (e) => {
+      const list = $(".collapse", toc);
+      if (e.target.closest("a") && list.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(list).hide();
+    });
   }
 
   /* ---------- Navbar (mobile) ---------- */
