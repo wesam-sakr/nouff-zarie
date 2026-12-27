@@ -12,14 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return ok;
   };
 
-  // معاينة من غير سيرفر: لو الـ action لسه صفحة html بنفتحها على طول. أول ما يتبدل بـ route حقيقي الجزء ده بيقف لوحده
-  document.addEventListener("submit", (e) => {
-    const action = e.submitter?.getAttribute("formaction") || e.target.getAttribute("action") || "";
-    if (e.defaultPrevented || !/\.html$/.test(action)) return;
-    e.preventDefault();
-    location.href = action;
-  });
-
   $$("form[data-validate]").forEach((form) => {
     const fields = $$("input, select, textarea", form);
     form.addEventListener("submit", (e) => {
