@@ -278,7 +278,7 @@
                 <p class="form-error" role="alert" data-form-error hidden>Please choose a date and an available time before continuing.</p>
                 <div class="btns-wrapper d-flex flex-wrap gap-3">
                   <button class="main-btn" type="submit">Continue to personal details</button>
-                  <a class="main-btn light" href="booking.html?service=individual">Back</a>
+                  <a class="main-btn light" href="booking.html?service=individual" data-b-back>Back</a>
                 </div>
               </form>
             </div>
@@ -286,25 +286,25 @@
                         <!-- compact: compact = على الموبايل سطر مختصر فوق العنوان -->
             <aside class="col-lg-5 order-lg-1" aria-label="Your selection">
               <div class="booking-summary compact">
-                <img class="summary-img" src="images/booking-room.webp" alt="" width="612" height="287" loading="lazy" decoding="async" />
+                <img class="summary-img" data-b="img" src="images/booking-room.webp" alt="" width="612" height="287" loading="lazy" decoding="async" />
                 <div class="summary-body">
                   <p class="secName">Your selection</p>
                   
                   <svg class="icon summary-icon" aria-hidden="true"><use href="#i-video" /></svg>
                   
-                  <h2 class="booking-title">Individual Consciousness Consultation</h2>
-                  <p class="summary-time"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>About 90 minutes</p>
+                  <h2 class="booking-title" data-b="name">Individual Consciousness Consultation</h2>
+                  <p class="summary-time"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span data-b="duration">About 90 minutes</span></p>
                   <dl class="summary-list">
                     
                     <div class="summary-row">
                       <dt>Selection</dt>
-                      <dd>Online · First session</dd>
+                      <dd data-b="selection">Online · First session</dd>
                     </div>
                     
                     
                     <div class="summary-row total">
                       <dt>Total</dt>
-                      <dd>730 SAR</dd>
+                      <dd data-b="total">730 SAR</dd>
                     </div>
                   </dl>
                   

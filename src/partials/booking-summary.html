@@ -1,30 +1,30 @@
             <!-- {{mode}}: compact = على الموبايل سطر مختصر فوق العنوان -->
             <aside class="col-lg-5 {{order|order-lg-1}}" aria-label="Your selection">
               <div class="booking-summary {{mode|}}">
-                <img class="summary-img" src="images/{{img}}.webp" alt="" width="612" height="{{imgh|287}}" loading="lazy" decoding="async" />
+                <img class="summary-img" data-b="img" src="images/{{img}}.webp" alt="" width="612" height="{{imgh|287}}" loading="lazy" decoding="async" />
                 <div class="summary-body">
                   <p class="secName">Your selection</p>
                   <!-- @if icon -->
                   <svg class="icon summary-icon" aria-hidden="true"><use href="#{{icon}}" /></svg>
                   <!-- @endif -->
-                  <h2 class="booking-title">{{name}}</h2>
-                  <p class="summary-time"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>{{duration}}</p>
+                  <h2 class="booking-title" data-b="name">{{name}}</h2>
+                  <p class="summary-time"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span data-b="duration">{{duration}}</span></p>
                   <dl class="summary-list">
                     <!-- @if selection -->
                     <div class="summary-row">
                       <dt>Selection</dt>
-                      <dd>{{selection}}</dd>
+                      <dd data-b="selection">{{selection}}</dd>
                     </div>
                     <!-- @endif -->
                     <!-- @if appointment -->
                     <div class="summary-row stacked">
                       <dt>{{appointmentLabel|Appointment}}</dt>
-                      <dd>{{appointment}}</dd>
+                      <dd data-b="appointment">{{appointment}}</dd>
                     </div>
                     <!-- @endif -->
                     <div class="summary-row total">
                       <dt>Total</dt>
-                      <dd>{{total}}</dd>
+                      <dd data-b="total">{{total}}</dd>
                     </div>
                   </dl>
                   <!-- @if note -->
@@ -34,7 +34,7 @@
                   <p class="summary-note">Your appointment is confirmed as soon as payment is complete. A receipt is sent to your email.</p>
                   <!-- @endif -->
                   <!-- @if notePaid -->
-                  <p class="summary-note">Paid in full. Same-day cancellations, missed sessions and ending a package early are non-refundable. See the <a href="session_preparation.html#policy">rescheduling and cancellation policy</a>.</p>
+                  <p class="summary-note"><span data-b-full>Paid in full. </span>Same-day cancellations, missed sessions and ending a package early are non-refundable. See the <a href="session_preparation.html#policy">rescheduling and cancellation policy</a>.</p>
                   <!-- @endif -->
                 </div>
               </div>

@@ -284,7 +284,7 @@
 
                 <p class="pay-terms">By paying you agree to the <a href="terms.html">Terms &amp; Disclaimer</a> and the <a href="session_preparation.html#policy">rescheduling and cancellation policy</a>: please give at least 48 hours’ notice to reschedule, and same-day cancellations or missed sessions are not refundable.</p>
                 <div class="btns-wrapper d-flex flex-wrap gap-3">
-                  <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label>Pay 730 SAR</span><span data-declined hidden>Try again · 730 SAR</span></button>
+                  <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label><span data-b="pay">Pay 730 SAR</span></span><span data-declined hidden>Try again<span data-b-full> · <span data-b="total">730 SAR</span></span></span></button>
                   <a class="main-btn light" href="booking_review.html">Back to review</a>
                 </div>
               </form>
@@ -293,28 +293,28 @@
                         <!-- compact receipt: compact = على الموبايل سطر مختصر فوق العنوان -->
             <aside class="col-lg-5 order-lg-1" aria-label="Your selection">
               <div class="booking-summary compact receipt">
-                <img class="summary-img" src="images/booking-room.webp" alt="" width="612" height="287" loading="lazy" decoding="async" />
+                <img class="summary-img" data-b="img" src="images/booking-room.webp" alt="" width="612" height="287" loading="lazy" decoding="async" />
                 <div class="summary-body">
                   <p class="secName">Your selection</p>
                   
-                  <h2 class="booking-title">Individual Consciousness Consultation</h2>
-                  <p class="summary-time"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>About 90 minutes</p>
+                  <h2 class="booking-title" data-b="name">Individual Consciousness Consultation</h2>
+                  <p class="summary-time"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span data-b="duration">About 90 minutes</span></p>
                   <dl class="summary-list">
                     
                     <div class="summary-row">
                       <dt>Selection</dt>
-                      <dd>Online · First session</dd>
+                      <dd data-b="selection">Online · First session</dd>
                     </div>
                     
                     
                     <div class="summary-row stacked">
                       <dt>Appointment</dt>
-                      <dd>Tuesday, 22 December 2026, 12:00 (Riyadh time)</dd>
+                      <dd data-b="appointment">Tuesday, 22 December 2026, 12:00 (Riyadh time)</dd>
                     </div>
                     
                     <div class="summary-row total">
                       <dt>Total</dt>
-                      <dd>730 SAR</dd>
+                      <dd data-b="total">730 SAR</dd>
                     </div>
                   </dl>
                   
@@ -336,7 +336,7 @@
             <span class="pay-spinner" aria-hidden="true"></span>
             <h2 class="booking-title" id="payModalTitle">Confirming your payment…</h2>
             <p id="payModalText">Your bank may ask you to verify this payment. Please keep this page open — it only takes a moment.</p>
-            <p class="pay-info"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secure payment · 730 SAR</p>
+            <p class="pay-info"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secure payment<span data-b-full> · <span data-b="total">730 SAR</span></span></p>
           </div>
         </div>
       </div>

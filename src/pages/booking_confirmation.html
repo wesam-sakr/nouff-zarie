@@ -60,19 +60,19 @@ path: booking_confirmation.html
                 <dl class="row g-4">
                   <div class="col-md-6">
                     <dt>Session</dt>
-                    <dd>Individual Consciousness Consultation</dd>
+                    <dd data-b="name">Individual Consciousness Consultation</dd>
                   </div>
                   <div class="col-md-6">
                     <dt>Date &amp; time</dt>
-                    <dd>Tuesday, 22 December 2026, 12:00 (Riyadh time)</dd>
+                    <dd data-b="appointment">Tuesday, 22 December 2026, 12:00 (Riyadh time)</dd>
                   </div>
                   <div class="col-md-6">
                     <dt>Format</dt>
-                    <dd>Online · First session · About 90 minutes</dd>
+                    <dd data-b="format">Online · First session · About 90 minutes</dd>
                   </div>
                   <div class="col-md-6">
                     <dt>Paid</dt>
-                    <dd>730 SAR · mada <bdi>•••• 4242</bdi></dd>
+                    <dd><span data-b="paid">730 SAR</span> · <span data-b="method">mada <bdi>•••• 4242</bdi></span></dd>
                   </div>
                 </dl>
                 <!-- TODO(backend): لينك ملف .ics بميعاد الحجز الحقيقي (العينة: files/appointment.ics)، ولينك الإيصال الحقيقي بدل العينة (القالب: tools/receipt.html) -->
@@ -83,7 +83,7 @@ path: booking_confirmation.html
               </div>
 
               <!-- TODO(backend): الكارت ده بيظهر مع الـ Coaching بس -->
-              <div class="confirm-card bg-light-main">
+              <div class="confirm-card bg-light-main" data-b-coaching>
                 <p class="secName">Before your first session</p>
                 <h2 class="card-title lg">Complete your AAFLJ questionnaire</h2>
                 <p>This short questionnaire is based on my AAFLJ framework. It helps me prepare for your first session, so please complete it before we meet. The link is also in your confirmation email.</p>
@@ -96,7 +96,7 @@ path: booking_confirmation.html
                   <span class="next-num" aria-hidden="true">01</span>
                   <div>
                     <h3 class="card-title">Confirmation email</h3>
-                    <p>Your receipt and appointment details are on their way to <bdi>sarah.ahmed@mail.com</bdi>.</p>
+                    <p>Your receipt and appointment details are on their way to <bdi data-b="email">sarah.ahmed@mail.com</bdi>.</p>
                   </div>
                 </li>
                 <li>

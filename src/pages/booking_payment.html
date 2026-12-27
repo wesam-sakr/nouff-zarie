@@ -61,7 +61,7 @@ path: booking_payment.html
 <!-- @include pay-methods -->
                 <p class="pay-terms">By paying you agree to the <a href="terms.html">Terms &amp; Disclaimer</a> and the <a href="session_preparation.html#policy">rescheduling and cancellation policy</a>: please give at least 48 hours’ notice to reschedule, and same-day cancellations or missed sessions are not refundable.</p>
                 <div class="btns-wrapper d-flex flex-wrap gap-3">
-                  <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label>Pay 730 SAR</span><span data-declined hidden>Try again · 730 SAR</span></button>
+                  <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label><span data-b="pay">Pay 730 SAR</span></span><span data-declined hidden>Try again<span data-b-full> · <span data-b="total">730 SAR</span></span></span></button>
                   <a class="main-btn light" href="booking_review.html">Back to review</a>
                 </div>
               </form>
@@ -78,7 +78,7 @@ path: booking_payment.html
             <span class="pay-spinner" aria-hidden="true"></span>
             <h2 class="booking-title" id="payModalTitle">Confirming your payment…</h2>
             <p id="payModalText">Your bank may ask you to verify this payment. Please keep this page open — it only takes a moment.</p>
-            <p class="pay-info"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secure payment · 730 SAR</p>
+            <p class="pay-info"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secure payment<span data-b-full> · <span data-b="total">730 SAR</span></span></p>
           </div>
         </div>
       </div>
