@@ -55,9 +55,4 @@
     else if (nextPage[action]) setTimeout(() => (location.href = nextPage[action]), form.dataset.payModal ? 1500 : 0);
     else showSuccess(form);
   });
-
-  // ملفات لسه مش موجودة (الكتاب، التقويم): اللينك مايطلعش الصفحة لفوق
-  document.addEventListener("click", (e) => {
-    if (e.target.closest('a[href="#"]')) e.preventDefault();
-  });
 })();
