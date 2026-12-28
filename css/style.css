@@ -5683,8 +5683,26 @@ footer {
   }
 }
 
-/* الاسم في الهيرو: مقاسه ثابت والصورة بتصغر، فتحت 1850 بينزل للركن اللي تحت عشان مايغطيش الوش مهما كانت الصورة */
-@media (min-width: 992px) and (max-width: 1849.98px) {
+/* الهيرو من 1200 وطالع زي التصميم، والاسم بيصغر مع الصورة عشان مايغطيش الوش */
+@media (min-width: 1200px) {
+  .hero-img {
+    container-type: inline-size;
+  }
+
+  .hero-info {
+    width: min(20.125rem, 48.75%);
+    padding-block: clamp(0.5rem, 2.42cqi, 1rem);
+    padding-inline: clamp(0.5rem, 2.42cqi, 1rem) clamp(0.75rem, 3.48cqi, 1.4375rem);
+    font-size: clamp(0.6875rem, 2.12cqi, 0.875rem);
+  }
+
+  .hero-info .main {
+    font-size: clamp(0.8125rem, 2.42cqi, 1rem);
+  }
+}
+
+/* تابلت بالعرض: الصورة أصغر، فالاسم في الركن اللي تحت */
+@media (min-width: 992px) and (max-width: 1199.98px) {
   .hero-img {
     border-start-start-radius: var(--border-radius);
     border-end-start-radius: 0;
@@ -5698,8 +5716,8 @@ footer {
   }
 }
 
-/* لاب شاشته قصيرة (ويندوز بتكبير 125% أو 150%): الهيرو بيتلم عشان الزراير تبان من غير سكرول */
-@media (min-width: 992px) and (max-height: 800px) {
+/* تابلت بالعرض شاشته قصيرة: الهيرو بيتلم عشان الزراير تبان من غير سكرول */
+@media (min-width: 992px) and (max-width: 1199.98px) and (max-height: 800px) {
   .heroSec {
     padding-block: 2rem 3rem;
   }
@@ -5719,23 +5737,17 @@ footer {
     min-height: 30rem;
   }
 
-  .consult-card {
-    min-height: 20rem;
-  }
-
   .statistics {
     padding-block: 3.5rem 5rem;
   }
 }
 
-/* عمود النص في الهيرو ضيق هنا، فالعنوان بيصغر سنة بدل ما ينزل 3 سطور */
-@media (min-width: 1200px) and (max-width: 1535.98px) {
-  .heroSec .heroTitle {
-    font-size: clamp(3rem, 4.35vw, 5.5rem);
-  }
-}
-
+/* العنوان سطرين زي التصميم: هنا بس بيصغر سنة عشان ماينزلش 3 سطور */
 @media (min-width: 1200px) and (max-width: 1399.98px) {
+  .heroSec .heroTitle {
+    font-size: 4.35vw;
+  }
+
   .input-wrapper .form-control,
   .input-wrapper .form-control:focus {
     padding-inline: 1rem 0;
