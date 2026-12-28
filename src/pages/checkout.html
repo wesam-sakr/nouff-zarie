@@ -37,7 +37,8 @@ cart: data-has-items
           </div>
           <div class="row g-3 align-items-end justify-content-between shop-head">
             <div class="col-lg-7">
-              <p class="secName">Books</p>
+              <p class="secName" data-books-only>Books</p>
+              <p class="secName" data-art-only hidden>Shop</p>
               <h1 class="heroTitle" id="page-heading">Checkout</h1>
             </div>
             <div class="col-lg-4">
@@ -80,10 +81,19 @@ cart: data-has-items
                     </div>
                   </div>
                 </fieldset>
+
+                <!-- TODO(backend): يظهر (من غير hidden و disabled) لو السلة فيها لوحة. الاسم بيتكتب على الشهادة زي ما هو -->
+                <fieldset data-art-only hidden disabled>
+                  <legend class="booking-title">Certificate of authenticity</legend>
+                  <label class="form-label" for="certificateName">Name on the certificate</label>
+                  <input class="form-control" id="certificateName" name="certificate_name" type="text" maxlength="60" dir="auto" autocomplete="off" aria-describedby="certificateNameHelp certificateNameError" data-full-name="#firstName #lastName" required />
+                  <p class="invalid-feedback" id="certificateNameError">Please enter the name to print on the certificate.</p>
+                  <p class="form-help" id="certificateNameHelp">Your name is printed on the certificate exactly as you type it here.</p>
+                </fieldset>
 <!-- @include pay-methods legend="Payment" -->
-                <p class="pay-terms">By ordering you agree to the <a href="terms.html">Terms &amp; Disclaimer</a> and <a href="privacy.html">Privacy Policy</a>. Your ebook download link is emailed right after payment.</p>
+                <p class="pay-terms">By ordering you agree to the <a href="terms.html">Terms &amp; Disclaimer</a> and <a href="privacy.html">Privacy Policy</a>. <span data-books-only>Your ebook download link is emailed right after payment.</span><span data-art-only hidden>Your download links and certificates are emailed right after payment.</span></p>
                 <div class="btns-wrapper d-flex flex-wrap gap-3">
-                  <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label>Place Order &amp; Pay · 80 SAR</span><span data-declined hidden>Try again · 80 SAR</span></button>
+                  <button class="main-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span data-pay-label>Place Order &amp; Pay · <span data-total>80 SAR</span></span><span data-declined hidden>Try again · <span data-total>80 SAR</span></span></button>
                   <a class="main-btn light" href="cart.html">Back to cart</a>
                 </div>
               </form>
@@ -99,11 +109,11 @@ cart: data-has-items
                   </div>
                   <div class="order-row line">
                     <dt>Subtotal</dt>
-                    <dd>80 SAR</dd>
+                    <dd data-total>80 SAR</dd>
                   </div>
                   <div class="order-row line total">
                     <dt>Total</dt>
-                    <dd>80 SAR</dd>
+                    <dd data-total>80 SAR</dd>
                   </div>
                 </dl>
                 <p class="order-note">Prices in SAR. Shown in your currency at payment when available.</p>
@@ -119,7 +129,7 @@ cart: data-has-items
             <span class="pay-spinner" aria-hidden="true"></span>
             <h2 class="booking-title" id="payModalTitle">Confirming your payment…</h2>
             <p id="payModalText">Your bank may ask you to verify this payment. Please keep this page open — it only takes a moment.</p>
-            <p class="pay-info"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secure payment · 80 SAR</p>
+            <p class="pay-info"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Secure payment · <span data-total>80 SAR</span></p>
           </div>
         </div>
       </div>

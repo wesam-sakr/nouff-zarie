@@ -1,0 +1,162 @@
+<!--
+title: The Eye of Light | Nouff Zarie
+description: The Eye of Light, an original digital painting by Nouff Zarie. Limited edition of 22 downloads with a signed certificate, 850 SAR.
+nav: art
+path: artwork_the_eye_of_light.html
+-->
+<!-- @section head -->
+<script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nouffzarie.com/"}, {"@type": "ListItem", "position": 2, "name": "Art Shop", "item": "https://nouffzarie.com/art_shop.html"}, {"@type": "ListItem", "position": 3, "name": "The Eye of Light", "item": "https://nouffzarie.com/artwork_the_eye_of_light.html"}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Product", "name": "The Eye of Light", "description": "I was just happy, and I believed there is an eye of God always watching over me. I felt privileged.", "image": "https://nouffzarie.com/images/art/the-eye-of-light.webp", "category": "Digital painting", "brand": {"@type": "Person", "name": "Nouff Zarie"}, "offers": {"@type": "Offer", "price": "850", "priceCurrency": "SAR", "url": "https://nouffzarie.com/artwork_the_eye_of_light.html"}}
+    </script>
+<!-- @section main -->
+      <!-- artwork -->
+      <section class="consult-hero book-hero art-hero" aria-labelledby="page-heading">
+        <div class="container-fluid">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                <a href="art_shop.html">Art Shop</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <svg class="icon flip" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                The Eye of Light
+              </li>
+            </ol>
+          </nav>
+          <div class="row gx-lg-5 gy-4">
+            <div class="col-md-6">
+              <img class="art-img" src="images/art/the-eye-of-light.webp" alt="A white star shining through violet clouds on a dark background, painting by Nouff Zarie" width="800" height="600" fetchpriority="high" />
+            </div>
+            <div class="col-md-6 book-txt">
+              <span class="label-badge sec" data-available>Limited edition · 22 downloads only</span>
+              <span class="label-badge sec" data-sold-out hidden>Sold out</span>
+              <h1 class="heroTitle sm" id="page-heading">The Eye of Light</h1>
+              <p class="book-author">by Nouff Zarie · 2025</p>
+              <p class="secDesc lg">I was just happy, and I believed there is an eye of God always watching over me. I felt privileged.</p>
+              <dl class="details-list">
+                <div>
+                  <dt>Medium</dt>
+                  <dd>Original digital painting</dd>
+                </div>
+                <div>
+                  <dt>Includes</dt>
+                  <dd>The high-resolution file and a signed certificate of authenticity</dd>
+                </div>
+                <div>
+                  <dt>Recommended print sizes</dt>
+                  <dd>40 × 30 cm, 60 × 45 cm</dd>
+                </div>
+              </dl>
+
+              <div class="buy-box" data-available>
+                <p class="booking-title main">850 SAR</p>
+                <!-- TODO(backend): POST على السلة + CSRF. السعر والمتاح من السيرفر مش من الصفحة -->
+                <form class="d-flex flex-wrap gap-3" action="cart.html" method="POST" data-title="The Eye of Light" data-price="850" data-img="images/art/the-eye-of-light-480.webp">
+                  <input type="hidden" name="artwork" value="the-eye-of-light" />
+                  <button class="main-btn" type="submit">Add to Cart</button>
+                  <button class="main-btn light" type="submit" formaction="checkout.html">Buy Now</button>
+                </form>
+                <p class="form-help">For personal use only. Not for resale or reproduction.</p>
+              </div>
+
+              <!-- TODO(backend): بعد بيع 22 نسخة: اخفي [data-available] وشيل hidden من [data-sold-out] -->
+              <div class="alert-box" data-sold-out hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+                <div>
+                  <p class="card-title">This edition is complete.</p>
+                  <p>All 22 downloads of this painting have been sold. <a href="art_shop.html">See the other paintings</a>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- what you receive -->
+      <section class="receive bg-light-main py-6" id="receive" aria-labelledby="receive-heading">
+        <div class="container-fluid">
+          <h2 class="secTitle sm" id="receive-heading">What you receive</h2>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <div class="card voice-card h-100">
+                <h3 class="card-title mb-0">High-resolution file</h3>
+                <p class="mb-0">Sent to your email after payment, for you to print at the size you choose.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <div class="card voice-card h-100">
+                <h3 class="card-title mb-0">Signed certificate</h3>
+                <p class="mb-0">It shows the painting, your name, the date of sale and your edition number out of 22.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <div class="card voice-card h-100">
+                <h3 class="card-title mb-0">Personal use</h3>
+                <p class="mb-0">You may print this artwork, at any size, for personal use. It may not be resold, reproduced or shared.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- note for buyers -->
+      <section class="buyers-note py-6" id="note" aria-labelledby="note-heading">
+        <div class="container-fluid">
+          <div class="note-card bg-light-sec">
+            <p class="secName" id="note-heading">An important note for buyers</p>
+            <p class="quote-title">Every painting holds the energetic imprint of the person who created it. What the artist carried while painting stays in the work, and it comes home with you. Before you choose any painting, notice how you feel in front of it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- more paintings -->
+      <section class="more-art bg-light-gray py-6" id="more" aria-labelledby="more-heading">
+        <div class="container-fluid">
+          <div class="more-head">
+            <h2 class="secTitle sm" id="more-heading">More paintings</h2>
+            <a class="text-link" href="art_shop.html">See all paintings</a>
+          </div>
+          <div class="row g-4">
+            <div class="col-sm-6 col-lg-4">
+              <article class="card art-card h-100">
+                <div class="art-frame">
+                  <img src="images/art/intertwining-masculine-and-feminine-healing-480.webp" alt="Two ribbons, blue and violet, twining upward from a rainbow, painting by Nouff Zarie" width="360" height="480" loading="lazy" decoding="async" />
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title lg"><a class="stretched-link" href="artwork_intertwining_masculine_and_feminine_healing.html">Intertwining Masculine and Feminine Healing</a></h3>
+                  <p class="art-meta"><span>Limited edition of 22</span><span class="art-price">600 SAR</span></p>
+                </div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+              <article class="card art-card h-100">
+                <div class="art-frame">
+                  <img src="images/art/possibility-of-divine-balance-480.webp" alt="Blue and rose rays crossing at a soft golden light, painting by Nouff Zarie" width="480" height="360" loading="lazy" decoding="async" />
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title lg"><a class="stretched-link" href="artwork_possibility_of_divine_balance.html">Possibility of Divine Balance</a></h3>
+                  <p class="art-meta"><span>Limited edition of 22</span><span class="art-price">500 SAR</span></p>
+                </div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+              <article class="card art-card h-100">
+                <div class="art-frame">
+                  <img src="images/art/the-healing-water-480.webp" alt="A pale sun above calm blue water, painting by Nouff Zarie" width="480" height="360" loading="lazy" decoding="async" />
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title lg"><a class="stretched-link" href="artwork_the_healing_water.html">The Healing Water</a></h3>
+                  <p class="art-meta"><span>Limited edition of 22</span><span class="art-price">550 SAR</span></p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>

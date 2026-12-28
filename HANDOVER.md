@@ -28,7 +28,7 @@
 | `booking*.html` (9 صفحات) | جاهزة. الترتيب تحت في «الحجز» |
 | `books.html` و `book.html` | جاهزين، ومعاهم حالة «قريبًا» |
 | `cart.html` و `checkout.html` و `order_confirmed.html` | جاهزين |
-| `art_shop.html` | جاهزة (المتجر لسه مافتحش) |
+| `art_shop.html` و `artwork_*.html` (11) | جاهزة. الـ 11 قالب واحد، فتبقى صفحة Blade واحدة. مالهاش تصميم في Figma، فاتعملت بنفس شكل صفحات الكتب |
 | `articles.html` و `article_*.html` (5) | جاهزين. الخمسة قالب واحد |
 | `meditations.html` | جاهزة |
 | `terms.html` و `privacy.html` | جاهزين. القايمة الجانبية بتتعلّم لوحدها مع السكرول |
@@ -96,7 +96,7 @@
 `book` ← `cart` ← `checkout` ← `order_confirmed`
 
 - أيقونة السلة موجودة في هيدر كل الصفحات ومعاها `hidden`. لو السلة فيها حاجة: شيل `hidden` من الاتنين (ديسكتوب وموبايل) وحط العدد في `cart-count` والـ `aria-label`. في السلة والدفع بتظهر دايمًا (`cart:` في أول ملف الصفحة).
-- `/orders/pay`: الحقول `first_name` `last_name` `email` `phone` `method`. بيانات الكارت من غير `name` زي الحجز (`src/partials/pay-methods.html` مشترك بينهم).
+- `/orders/pay`: الحقول `first_name` `last_name` `email` `phone` `method`، ومع اللوحات `certificate_name`. بيانات الكارت من غير `name` زي الحجز (`src/partials/pay-methods.html` مشترك بينهم).
 - السعر لازم يتحسب من السيرفر.
 
 | الحالة | تتفعّل إزاي |
@@ -105,6 +105,21 @@
 | بلّغني لما ينزل | `POST /books/notify`، الحقول `book` `email` `agree`. النجاح: احذف الـ form وشيل `hidden` من `[data-form-success]` |
 | السلة فاضية | اخفي `[data-cart-items]` وشيل `hidden` من كل `[data-cart-empty]` |
 | الدفع اترفض | زي الحجز: `[data-declined]` و `[data-pay-label]` |
+
+## متجر اللوحات
+`art_shop` ← `artwork_*` ← `cart` ← `checkout` ← `order_confirmed`
+
+- **الملفات الأصلية والشهادات الموقّعة مش في المشروع ده، ومايتحطوش في `public` ولا في git.** اللي في `images/art/` معاينات صغيرة بس (أكبر ضلع 800px).
+- كل لوحة 22 نسخة. رقم النسخة بيتحجز جوه transaction بعد تأكيد الدفع، ومعاه unique على (اللوحة، الرقم)، عشان مايتباعش نفس الرقم مرتين.
+- بعد الدفع: شهادة PDF بالاسم والتاريخ ورقم النسخة، وإيميل فيه الشهادة ولينك تحميل مؤقت خاص بالطلب.
+- المتجر مايفتحش غير بعد بيعة تجريبية تتبعت لنوف وتوافق عليها.
+- السلة ممكن يبقى فيها أكتر من منتج. الكمية دايمًا 1 لأنها ملفات رقمية.
+
+| الحالة | تتفعّل إزاي |
+|---|---|
+| المتجر لسه مافتحش | في `art_shop`: اخفي `[data-available]` وشيل `hidden` من `[data-coming]` |
+| الـ 22 نسخة خلصوا | في `artwork_*`: اخفي `[data-available]` وشيل `hidden` من `[data-sold-out]`. وفي الكارت: `<span class="label-badge sec">Sold out</span>` جوه `art-frame` |
+| الطلب فيه لوحة | في السلة والدفع والتأكيد: شيل `hidden` من `[data-art-only]` (والـ `disabled` من الـ fieldset) واخفي `[data-books-only]` |
 
 ## المعاينة من غير باك إند
 `js/preview.js` بيكمّل الـ forms على `github.io` والجهاز المحلي بس: بيفتح صفحة التأكيد أو بيظهر رسالة النجاح، ومابيبعتش حاجة. وبينقل اختيار الحجز بين الخطوات. `[data-b]` بيحدد كل مكان محتاج بيانات الحجز (الاسم، المدة، الميعاد، السعر…)، فمكانه هيتكتب من السيرفر. **احذف الملف والـ script بتاعه لما تربط الـ forms.**
@@ -140,7 +155,7 @@
 - الصور متاخدة من Figma بمقاس 1x. `video-poster*.webp` جواها زرار التشغيل والنص مطبوعين، ولازم تتبدل بالأصل قبل النشر.
 
 ## ملفات التحميل
-كل اللي في `files/` عينات. `appointment.ics` ميعاد المثال بتوقيت UTC. `ebook-sample.pdf` غلاف بس: **ملف الكتاب الحقيقي مايتحطش في مكان public**، وينزل بلينك مؤقت بعد الدفع.
+كل اللي في `files/` عينات. `appointment.ics` ميعاد المثال بتوقيت UTC. `certificate-sample.pdf` من غير توقيع نوف عن قصد. `ebook-sample.pdf` غلاف بس: **ملف الكتاب الحقيقي مايتحطش في مكان public**، وينزل بلينك مؤقت بعد الدفع.
 
 `files/receipt-*.pdf` عينة ببيانات المثال ومكتوب عليها Sample. القالب `tools/receipt.html`: حوّله لـ Blade وطلّع منه الـ PDF بالبيانات الحقيقية، وبدّل اللينك في `[data-receipt]`.
 

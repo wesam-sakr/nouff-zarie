@@ -33,41 +33,147 @@
     box.scrollIntoView({ block: "center" });
   };
 
-  // السلة بتتحفظ في المتصفح: "1" فيها الكتاب، "0" اتفضّت. الحفظ ممكن يكون مقفول
-  const cart = {
+  // السلة بتتحفظ في المتصفح: قايمة المنتجات. null = أول زيارة، فالصفحة بتفضل زي التصميم
+  const store = (key, area) => ({
     get: () => {
       try {
-        return localStorage.getItem("nz-cart");
+        const data = JSON.parse(area().getItem(key));
+        return Array.isArray(data) ? data : null;
       } catch {
         return null;
       }
     },
     set: (value) => {
       try {
-        localStorage.setItem("nz-cart", value);
+        area().setItem(key, JSON.stringify(value));
       } catch {}
     },
+  });
+  const cart = store("nz-cart", () => localStorage);
+  const order = store("nz-order", () => sessionStorage);
+
+  const sar = (value) => `${value.toLocaleString("en-US")} SAR`;
+  const toggle = (selector, show) =>
+    document.querySelectorAll(selector).forEach((el) => {
+      el.hidden = !show;
+      if (el.matches("fieldset")) el.disabled = !show;
+    });
+
+  const addToCart = (form) => {
+    const type = form.elements.artwork ? "artwork" : "book";
+    const item = {
+      id: form.elements[type].value,
+      type,
+      title: form.dataset.title,
+      price: Number(form.dataset.price),
+      img: form.dataset.img,
+      url: location.pathname.split("/").pop(),
+    };
+    // ملف رقمي: نفس المنتج مابيتكررش
+    cart.set([...(cart.get() || []).filter((el) => el.id !== item.id), item]);
+  };
+
+  // الصف الأول في الـ HTML هو القالب، زي ما الباك إند هيعمل loop
+  const repeat = (template, items, fill) => {
+    template.parentElement.querySelectorAll(".is-copy").forEach((el) => el !== template && el.remove());
+    const rows = items.map((item) => {
+      const row = template.cloneNode(true);
+      row.classList.add("is-copy");
+      row.classList.remove("has-thumb");
+      row.querySelector(".order-thumb")?.remove();
+      fill(row, item);
+      return row;
+    });
+    template.replaceWith(...rows);
+  };
+
+  const showItems = (items) => {
+    const total = sar(items.reduce((sum, item) => sum + item.price, 0));
+    document.querySelectorAll("[data-total]").forEach((el) => (el.textContent = total));
+
+    const cartItem = document.querySelector("[data-cart-items] .cart-item");
+    if (cartItem)
+      repeat(cartItem, items, (row, item) => {
+        row.querySelector("img").src = item.img;
+        row.querySelector("a").textContent = item.title;
+        row.querySelector("a").href = item.url;
+        row.querySelector(".cart-txt p").textContent =
+          item.type === "artwork" ? "Nouff Zarie · Limited edition of 22 · Signed certificate" : `Nouff Zarie · Digital · ${sar(item.price)}`;
+        row.querySelector(".cart-price").textContent = sar(item.price);
+        row.querySelector("button").setAttribute("aria-label", `Remove ${item.title}`);
+        row.querySelector("input").value = item.id;
+      });
+
+    const line = document.querySelector(".order-row");
+    if (line)
+      repeat(line, items, (row, item) => {
+        const label = document.createElement("span");
+        label.className = "optional";
+        label.textContent = item.type === "artwork" ? "(Painting)" : "(Ebook)";
+        row.querySelector("dt").replaceChildren(`${item.title} × 1 `, label);
+        row.querySelector("dd").textContent = sar(item.price);
+        if (items.length < 2) return;
+        const thumb = new Image();
+        thumb.src = item.img;
+        thumb.alt = "";
+        thumb.className = "order-thumb";
+        row.classList.add("has-thumb");
+        row.prepend(thumb);
+      });
+
+    // صورة كبيرة لمنتج واحد، وصور صغيرة لو أكتر
+    const big = document.querySelector(".order-img");
+    if (big && items.length === 1) big.src = items[0].img;
+    if (big) big.hidden = items.length > 1;
+
+    const list = document.querySelector(".file-list");
+    const special = items.some((item) => item.type === "artwork");
+    if (list) {
+      const templates = Object.fromEntries([...list.children].map((el) => [el.dataset.file, el]));
+      const name = items[0].certificate;
+      list.replaceChildren(
+        ...items.map((item) => {
+          const row = templates[item.type].cloneNode(true);
+          row.querySelector("img").src = item.img;
+          row.querySelector("h3").textContent = item.title;
+          if (item.type === "artwork") {
+            row.querySelector("[data-painting]").href = item.img.replace("-480", "");
+            if (name) row.querySelector("[data-certificate-name]").textContent = name;
+          }
+          return row;
+        })
+      );
+    }
+    toggle("[data-art-only]", special);
+    toggle("[data-books-only]", !special);
   };
 
   const showCart = () => {
-    const state = cart.get();
-    if (!state) return;   // أول زيارة: الصفحة زي التصميم
-    const full = state === "1";
+    const items = cart.get();
+    const confirmed = document.querySelector(".file-list");
+    if (confirmed && order.get()?.length) showItems(order.get());
+    if (!items) return;
     const cartPage = document.querySelector("[data-cart-items]");
+    const count = items.length;
     document.querySelectorAll(".cart-btn").forEach((el) => {
-      el.hidden = !full && !cartPage;
-      el.setAttribute("aria-label", full ? "Shopping cart, 1 item" : "Shopping cart, empty");
+      el.hidden = !count && !cartPage;
+      el.setAttribute("aria-label", count ? `Shopping cart, ${count} ${count === 1 ? "item" : "items"}` : "Shopping cart, empty");
+      const badge = el.querySelector(".cart-count");
+      badge.textContent = count;
+      // الكمبيوتر من غير رقم في التصميم، فبيظهر من أول منتجين
+      badge.hidden = !count || (el.classList.contains("d-xl-flex") && count < 2);
     });
-    document.querySelectorAll(".cart-count").forEach((el) => (el.hidden = !full));
+    if (count && !confirmed) showItems(items);
     if (!cartPage) return;
-    cartPage.hidden = !full;
-    document.querySelectorAll("[data-cart-empty]").forEach((el) => (el.hidden = full));
+    cartPage.hidden = !count;
+    document.querySelectorAll("[data-cart-empty]").forEach((el) => (el.hidden = Boolean(count)));
   };
 
-  const emptyCart = () => {
-    cart.set("0");
+  const removeItem = (id) => {
+    const left = (cart.get() || []).filter((item) => item.id !== id);
+    cart.set(left);
     showCart();
-    const title = document.querySelector("[data-cart-empty] h2");
+    const title = document.querySelector(left.length ? "#page-heading" : "[data-cart-empty] h2");
     title.tabIndex = -1;
     title.focus();
   };
@@ -196,10 +302,14 @@
     e.preventDefault();
 
     saveBooking(form);
-    if (form.elements.book && action.endsWith(".html")) cart.set("1");
-    if (action === "/orders/pay") cart.set("0");
+    if ((form.elements.book || form.elements.artwork) && action.endsWith(".html")) addToCart(form);
+    if (action === "/orders/pay") {
+      const name = form.elements.certificate_name;
+      order.set((cart.get() || []).map((item) => ({ ...item, certificate: name.disabled ? "" : name.value })));
+      cart.set([]);
+    }
     if (action.endsWith(".html")) location.href = action;
-    else if (action === "/cart/remove") emptyCart();
+    else if (action === "/cart/remove") removeItem(form.elements.book.value);
     else if (nextPage[action]) setTimeout(() => (location.href = nextPage[action]), form.dataset.payModal ? 1500 : 0);
     else showSuccess(form);
   });

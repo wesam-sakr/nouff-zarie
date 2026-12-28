@@ -6,7 +6,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Shopping Cart | Nouff Zarie</title>
-    <meta name="description" content="Review your selected books before continuing to checkout." />
+    <meta name="description" content="Review your order before continuing to checkout." />
     <meta name="theme-color" content="#ffffff" />
     <!-- TODO(backend): أكّد الدومين، وضيف hreflang (ar / en / x-default) لما اللغة التانية تتفعّل -->
     <link rel="canonical" href="https://nouffzarie.com/cart.html" />
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="NZ Consciousness Consultancy" />
     <meta property="og:title" content="Shopping Cart | Nouff Zarie" />
-    <meta property="og:description" content="Review your selected books before continuing to checkout." />
+    <meta property="og:description" content="Review your order before continuing to checkout." />
     <meta property="og:url" content="https://nouffzarie.com/cart.html" />
     <meta property="og:image" content="https://nouffzarie.com/images/og-portrait.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -146,7 +146,7 @@
                   </ul>
                 </li>
               </ul>
-              <a class="cart-btn d-none d-xl-flex" href="cart.html" data-has-items aria-label="Shopping cart, 1 item"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg></a>
+              <a class="cart-btn d-none d-xl-flex" href="cart.html" data-has-items aria-label="Shopping cart, 1 item"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg><span class="cart-count" aria-hidden="true" hidden>1</span></a>
               <a class="main-btn" href="booking.html">Book a free consultation call</a>
             </div>
           </div>
@@ -171,15 +171,17 @@
           </nav>
           <div class="row g-3 align-items-end justify-content-between shop-head">
             <div class="col-lg-7">
-              <p class="secName">Books</p>
+              <p class="secName" data-books-only>Books</p>
+              <p class="secName" data-art-only hidden>Shop</p>
               <h1 class="heroTitle" id="page-heading">Your shopping cart</h1>
             </div>
             <div class="col-lg-4">
-              <p class="heroDesc">Review your selected books before continuing to checkout.</p>
+              <p class="heroDesc"><span data-books-only>Review your selected books before</span><span data-art-only hidden>Review your selection before</span> continuing to checkout.</p>
             </div>
           </div>
 
-          <!-- TODO(backend): لو السلة فاضية اخفي [data-cart-items] وشيل hidden من كل [data-cart-empty] -->
+          <!-- TODO(backend): loop على cart-item و order-row. كل منتج رقمي فالكمية 1 دايمًا. لو فيه لوحة: شيل hidden من كل [data-art-only] واخفي [data-books-only].
+               لو السلة فاضية اخفي [data-cart-items] وشيل hidden من كل [data-cart-empty] -->
           <div class="row g-4 justify-content-between" data-cart-items>
             <div class="col-lg-7">
               <ul class="cart-list">
@@ -208,17 +210,18 @@
                   </div>
                   <div class="order-row line">
                     <dt>Subtotal</dt>
-                    <dd>80 SAR</dd>
+                    <dd data-total>80 SAR</dd>
                   </div>
                   <div class="order-row line total">
                     <dt>Total</dt>
-                    <dd>80 SAR</dd>
+                    <dd data-total>80 SAR</dd>
                   </div>
                 </dl>
                 <p class="order-note">Prices in SAR.</p>
                 <div class="d-grid gap-3">
                   <a class="main-btn" href="checkout.html">Proceed to Checkout</a>
-                  <a class="main-btn light" href="books.html">Continue Shopping</a>
+                  <a class="main-btn light" href="books.html" data-books-only>Continue Shopping</a>
+                  <a class="main-btn light" href="art_shop.html" data-art-only hidden>Continue Shopping</a>
                 </div>
               </div>
             </aside>
@@ -227,8 +230,11 @@
           <div class="empty-box boxed bg-light-main" data-cart-empty hidden>
             <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag" /></svg></span>
             <h2 class="secTitle sm">Your cart is empty</h2>
-            <p>Explore the book collection and find something to accompany your journey of reflection and discovery.</p>
-            <a class="main-btn" href="books.html">Explore Books</a>
+            <p>Explore the books and paintings and find something to accompany your journey of reflection and discovery.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a class="main-btn" href="books.html">Explore Books</a>
+              <a class="main-btn light" href="art_shop.html">Explore Paintings</a>
+            </div>
           </div>
         </div>
       </section>

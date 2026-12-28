@@ -40,11 +40,12 @@ path: order_confirmed.html
           </div>
           <div class="row g-3 align-items-end justify-content-between shop-head">
             <div class="col-lg-7">
-              <p class="secName">Books</p>
+              <p class="secName" data-books-only>Books</p>
+              <p class="secName" data-art-only hidden>Shop</p>
               <h1 class="heroTitle" id="page-heading">Thank you for your order</h1>
             </div>
             <div class="col-lg-4">
-              <p class="heroDesc">Your ebook is on its way to your inbox.</p>
+              <p class="heroDesc"><span data-books-only>Your ebook is on its way to your inbox.</span><span data-art-only hidden>Your downloads are on their way to your inbox.</span></p>
             </div>
           </div>
           <div class="row g-4 justify-content-between">
@@ -57,8 +58,33 @@ path: order_confirmed.html
                 </div>
               </div>
               <!-- TODO(backend): لينك الكتاب بعد الدفع بس: لينك مؤقت خاص بالطلب، والملف مايتحطش في public. ولينك الإيصال الحقيقي بدل العينة (القالب: tools/receipt.html) -->
+              <!-- TODO(backend): لو الطلب فيه لوحة أو أكتر من منتج: loop هنا بدل زرار الكتاب. اللينكات مؤقتة وخاصة بالطلب (signed)،
+                   ورقم النسخة من السيرفر. الملفات دي عينات: الأصلي والشهادة الموقّعة مايتحطوش في public -->
+              <ul class="cart-list file-list" data-art-only hidden>
+                <li class="cart-item" data-file="artwork">
+                  <img src="images/art/epiphany-of-eternal-love-480.webp" alt="" width="480" height="360" />
+                  <div class="cart-txt">
+                    <h3 class="card-title mb-0">Epiphany of Eternal Love</h3>
+                    <p>Edition No. <bdi>1</bdi> of 22 · Certificate issued to <bdi data-certificate-name>Sarah Ahmed</bdi></p>
+                  </div>
+                  <div class="file-btns">
+                    <a class="main-btn" href="images/art/epiphany-of-eternal-love.webp" download data-painting>Download Painting</a>
+                    <a class="main-btn light" href="files/certificate-sample.pdf" download="certificate-sample.pdf" data-certificate>Download Certificate</a>
+                  </div>
+                </li>
+                <li class="cart-item" data-file="book">
+                  <img src="images/book-cover-lg.webp" alt="" width="476" height="764" />
+                  <div class="cart-txt">
+                    <h3 class="card-title mb-0">Bearers of One Heart</h3>
+                    <p>Ebook (PDF)</p>
+                  </div>
+                  <div class="file-btns">
+                    <a class="main-btn" href="files/ebook-sample.pdf" download="bearers-of-one-heart-sample.pdf">Download Ebook (PDF)</a>
+                  </div>
+                </li>
+              </ul>
               <div class="btns-wrapper d-flex flex-wrap gap-3">
-                <a class="main-btn" href="files/ebook-sample.pdf" download="bearers-of-one-heart-sample.pdf" data-ebook>Download Ebook (PDF)</a>
+                <a class="main-btn" href="files/ebook-sample.pdf" download="bearers-of-one-heart-sample.pdf" data-ebook data-books-only>Download Ebook (PDF)</a>
                 <a class="main-btn light" href="files/receipt-order.pdf" download="receipt-NZ-O-10482.pdf" data-receipt>Download Receipt</a>
               </div>
               <h2 class="booking-title next-title">What happens next</h2>
@@ -74,7 +100,7 @@ path: order_confirmed.html
                   <span class="next-num" aria-hidden="true">02</span>
                   <div>
                     <h3 class="card-title">Your download</h3>
-                    <p>A secure link to the Bearers of One Heart PDF arrives in the same email.</p>
+                    <p><span data-books-only>A secure link to the Bearers of One Heart PDF arrives in the same email.</span><span data-art-only hidden>Secure links to your files, with your signed certificate of authenticity, arrive in the same email.</span></p>
                   </div>
                 </li>
                 <li>
@@ -86,7 +112,8 @@ path: order_confirmed.html
                 </li>
               </ol>
               <div class="btns-wrapper d-flex flex-wrap gap-3">
-                <a class="main-btn" href="books.html">Continue Shopping</a>
+                <a class="main-btn" href="books.html" data-books-only>Continue Shopping</a>
+                <a class="main-btn" href="art_shop.html" data-art-only hidden>Continue Shopping</a>
                 <a class="main-btn light" href="index.html">Return Home</a>
               </div>
             </div>
@@ -106,7 +133,7 @@ path: order_confirmed.html
                   </div>
                   <div class="order-row line">
                     <dt>Subtotal</dt>
-                    <dd>80 SAR</dd>
+                    <dd data-total>80 SAR</dd>
                   </div>
                   <div class="order-row">
                     <dt>Delivery</dt>
@@ -114,7 +141,7 @@ path: order_confirmed.html
                   </div>
                   <div class="order-row line total">
                     <dt>Total</dt>
-                    <dd>80 SAR</dd>
+                    <dd data-total>80 SAR</dd>
                   </div>
                 </dl>
                 <p class="order-note">Paid in SAR.</p>

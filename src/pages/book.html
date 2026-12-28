@@ -48,7 +48,7 @@ path: book.html
               <div class="buy-box" data-available>
                 <p class="booking-title main">80 SAR</p>
                 <!-- TODO(backend): POST على السلة + CSRF، و Buy Now يروح على checkout على طول -->
-                <form class="d-flex flex-wrap gap-3" action="cart.html" method="POST">
+                <form class="d-flex flex-wrap gap-3" action="cart.html" method="POST" data-title="Bearers of One Heart" data-price="80" data-img="images/book-cover-lg.webp">
                   <input type="hidden" name="book" value="bearers-of-one-heart" />
                   <button class="main-btn" type="submit">Add to Cart</button>
                   <button class="main-btn light" type="submit" formaction="checkout.html">Buy Now</button>

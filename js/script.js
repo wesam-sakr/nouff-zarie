@@ -112,6 +112,19 @@ document.addEventListener("DOMContentLoaded", () => {
     field.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   });
 
+  // الاسم على الشهادة: بيتملي من الاسم الأول والأخير لحد ما العميل يغيّره بإيده
+  const fullName = $("[data-full-name]");
+  if (fullName) {
+    const parts = $$(fullName.dataset.fullName.split(" ").join(","));
+    let typed = false;
+    fullName.addEventListener("input", () => (typed = true));
+    parts.forEach((part) =>
+      part.addEventListener("input", () => {
+        if (!typed) fullName.value = parts.map((el) => el.value.trim()).filter(Boolean).join(" ");
+      })
+    );
+  }
+
   // الدفع: بيانات الكارت مع اختيار الكارت بس
   const payMethods = $$('input[name="method"]');
   if (payMethods.length) {
