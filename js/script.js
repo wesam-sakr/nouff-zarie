@@ -161,6 +161,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* ---------- Reveal on scroll ---------- */
+  // تلقائي على كل الأقسام من غير كلاسات في الـ HTML. لو الـ JS وقف كل حاجة بتفضل باينة
+  // الفورمز والسلة والنصوص الطويلة من غير حركة عشان مانعطلش اللي بيكتب أو بيقرأ
+  const calm = ".booking, .shop, .legal, .contact, .article-txt, .modal";
+  if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const parts = $$("main section > .container-fluid")
+      .filter((box) => !box.closest(calm))
+      .flatMap((box) => [...box.children])
+      .flatMap((el) => (el.matches(".row") ? [...el.children] : [el]))
+      .filter((el) => el.getBoundingClientRect().top > innerHeight);
+
+    const show = (el) => {
+      el.classList.add("is-visible");
+      setTimeout(() => el.classList.remove("reveal", "is-visible"), 1800);
+    };
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries
+          .filter((entry) => entry.isIntersecting || entry.boundingClientRect.top < 0)
+          .forEach(({ target }) => {
+            seen.unobserve(target);
+            show(target);
+          }),
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    parts.forEach((el) => {
+      // الكروت اللي في نفس الصف بتيجي ورا بعض
+      const column = el.parentElement.matches(".row") ? [...el.parentElement.children].filter((x) => x.offsetTop === el.offsetTop).indexOf(el) : 0;
+      el.style.setProperty("--i", Math.min(column, 4));
+      $$(".aaflj li, .framework-list li", el).forEach((li, n) => li.style.setProperty("--n", n));
+      el.classList.add("reveal");
+      seen.observe(el);
+    });
+    // الطباعة، أو تصوير الصفحة كلها من Edge (بياخد الـ focus): كله يبان على طول
+    const showAll = () => $$(".reveal").forEach((el) => el.classList.remove("reveal", "is-visible"));
+    window.addEventListener("beforeprint", showAll);
+    window.addEventListener("blur", showAll);
+  }
+
   /* ---------- Navbar (mobile) ---------- */
   const navContent = $("#navbarContent");
   if (navContent) {
